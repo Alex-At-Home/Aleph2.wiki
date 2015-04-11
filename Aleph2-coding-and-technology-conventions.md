@@ -15,7 +15,7 @@ Use guice for dependency injection of shared services
 All database objects should be representing as "pojos" (referred henceforth, not quite accurately, as "beans"):
 * default constructor (plus user constructor)
 * all fields private
-* getters and setters should be in the format "_<fieldname>()"/"_<fieldname>(T t)"
+* getters and setters should be in the format `"_<fieldname>()"/"_<fieldname>(T t)"`
 
 In addition:
 * immutable (no setters - use data_model.util.ObjectUtils to clone)
