@@ -34,7 +34,7 @@ In interfaces and beans, all function names should be "Drinking Camel Case" eg `
 
 # Project names in contrib
 
-Projects should be called `aleph2_<function>_<technology>`, eg `aleph2_<function>_<technology>`
+Projects should be called `aleph2_<function>_<technology>`, eg `aleph2_archive_layer_hdfs`, `aleph2_search_index_layer_elasticsearch` etc.
 
 # Testing
 
