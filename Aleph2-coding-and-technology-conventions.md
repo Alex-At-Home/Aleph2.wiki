@@ -24,7 +24,7 @@ All database objects should be representing as "pojos" (referred henceforth, not
 * getters and setters should be in the format `"_<fieldname>()"/"_<fieldname>(T t)"`
 
 In addition:
-* immutable (no setters - use data_model.util.ObjectUtils to clone)
+* immutable (no setters - use data_model.util.ObjectUtils to clone; all collections should be passed through collection.unmodifiableXXX) (more work is needed on handling collection-of-collections immutability)
 * minimize nesting
 * fields should be "JSON-izable", eg lists, sets, and linkedhashmaps
 
