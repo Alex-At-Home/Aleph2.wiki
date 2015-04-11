@@ -12,6 +12,10 @@ Use guice for dependency injection of shared services
 
 Access Layer applications should use the JAX-RS standard and will run in Tomcat7/8. They should use guice (the data_model will provide a utility for injecting the Aleph2 services) via guice-servlet.
 
+null should be avoided - use Optional instead. Use the @NonNull annotation where possible.
+
+Futures should be used where possible.
+
 # Beans
 
 All database objects should be representing as "pojos" (referred henceforth, not quite accurately, as "beans"):
