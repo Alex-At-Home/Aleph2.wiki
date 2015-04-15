@@ -29,4 +29,20 @@ Data is imported into Aleph2 via "**buckets**" (`DataBucketBean`). Buckets combi
 Harvesting configuration consists of 3 different parts:
 * A "**Harvest Technology**" a JVM JAR implementing `IHarvestTechologyModule` whose callbacks are invoked 
 whenever pre-defined actions occur on a bucket (eg it is created). The Harvester is then free to do whatever processing it wants (typically launching or re-configuring external processes such as Hadoop/Flume/Logstash/a web crawler) to ingest objects using either the HDFS file interface (for batch operations), or functionality provided by an injected `IHarvestContext` object for streaming operations.
-* A set of "**Harvest Module**" JVM JARs
+* Optionally, a set of "**Harvest Module**" JVM JARs whose format is defined by the author of the "Harvest Technology". Aleph2 enables the upload/access-permissions/discovery/retrieval of "Harvest Module" "**Libraries**". These libraries will typically provide deframing of the data from its transport layer and JSON-ification.
+* A list of "Harvest Technology"-specific JSON configuration objects
+
+As data is harvested, its enrichment can take one of two forms:
+* Streaming enrichment, where each object is processed as soon as it is received
+* Batch enrichment, where enrichment is performed on sets of objects (which is more efficient but introduces latency, ie is not suitable for alerting)
+
+Typically only one of the two is used, though both are supported (eg you could want to take log records, perform batch processing on them and then store them efficiently, but also perform a smaller set of enrichment processes in near-real-time, discarding most objects but broadcasting "alerts" to listeners - pub/sub is described below).
+
+Enrichment consists of 2 list of 2-tuples, one for batch and one for streaming:
+* A list of JVM JARs obtained from the "**Enrichment Module**" "Library". One of the JARs in this list must implement `IEnrichmentBatchModule` or `IEnrichmentStreamingModule`. (The others can be in arbitrary format and can be used to provide functional libraries - eg the Stanford NLP set of JARs, internal utilities etc)
+* A JSON configuration object passed into the module at startup.
+
+Like for the harvester, enrichment modules have an `IEnrichmentModuleContext` injected, enabling interaction with the core framework (eg to filter objects, log errors, etc).
+
+At the end of the enrichment stage (whether batch of streaming), the extracted, transformed and enriched object is 
+automatically passed to each of the data services defined in its schema for storage and indexing. It can also be broadcast across an "object bus" for analytics or API listeners to process - this is described below
