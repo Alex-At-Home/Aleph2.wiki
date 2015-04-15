@@ -19,12 +19,19 @@ Aleph2 describes a set of logical ways ("**data services**") in which data can b
 
 How an object is handled by these Aleph2 data services is defined by its "**schema**" (`DataSchemaBean`). The schema describes the different properties relative to each service - for example: which columns should be stored in columnar fashion, how the graph should be constructed from the objects, for how long objects should be stored, etc.
 
-# Importing data
+# Import
 
 Data is imported into Aleph2 via "**buckets**" (`DataBucketBean`). Buckets combine the following aspects of data ingest:
 * The data schema to be applied to all objects in this bucket
 * "**Harvesting**" - taking serialized data from whatever transport layer, and returning a set of (possibly opaque - but usually JSON) objects 
 * "**Enrichment**" - taking the data from the harvest, filtering unwanted objects, formatting/creating the desired fields, applying internal or external functionality (eg geo-location, natural processing, lookups via other buckets, arbitrary business logic etc)
+
+Data buckets also have standard metadata:
+* A set of access rights, as described below under "Security". 
+* Grouping metadata, they can be grouped in a number of different ways:
+** Each bucket has a filesystem hierarchy (that actually physically maps onto where data is stored in the "Storage Service" ie HDFS) - multiple buckets can be referenced by parent folders.
+** Each bucket can also be assigned a non-unique alias, which can then refer to multiple buckets
+** Finally a specific "multi-bucket" can be created that is a collection of other buckets.
 
 Harvesting configuration consists of 3 different parts:
 * A "**Harvest Technology**" a JVM JAR implementing `IHarvestTechologyModule` whose callbacks are invoked 
@@ -36,13 +43,66 @@ As data is harvested, its enrichment can take one of two forms:
 * Streaming enrichment, where each object is processed as soon as it is received
 * Batch enrichment, where enrichment is performed on sets of objects (which is more efficient but introduces latency, ie is not suitable for alerting)
 
+(Streaming enrichment will use the Storm framework, Batch enrichment will use the Hadoop framework).
+
 Typically only one of the two is used, though both are supported (eg you could want to take log records, perform batch processing on them and then store them efficiently, but also perform a smaller set of enrichment processes in near-real-time, discarding most objects but broadcasting "alerts" to listeners - pub/sub is described below).
 
-Enrichment consists of 2 list of 2-tuples, one for batch and one for streaming:
+Enrichment consists of two lists (one for batch and one for streaming) of sets of artefacts:
 * A list of JVM JARs obtained from the "**Enrichment Module**" "Library". One of the JARs in this list must implement `IEnrichmentBatchModule` or `IEnrichmentStreamingModule`. (The others can be in arbitrary format and can be used to provide functional libraries - eg the Stanford NLP set of JARs, internal utilities etc)
 * A JSON configuration object passed into the module at startup.
+* The dependencies between the modules (which for batch processing can be used to enrich the objects in parallel)
 
 Like for the harvester, enrichment modules have an `IEnrichmentModuleContext` injected, enabling interaction with the core framework (eg to filter objects, log errors, etc).
 
 At the end of the enrichment stage (whether batch of streaming), the extracted, transformed and enriched object is 
-automatically passed to each of the data services defined in its schema for storage and indexing. It can also be broadcast across an "object bus" for analytics or API listeners to process - this is described below
+automatically passed to each of the data services defined in its schema for storage and indexing. It can also be broadcast across an "object bus" for analytics or API listeners to process - this is described below.
+
+Note finally that a bucket can be generated with no harvest/enrichment. This can point to an existing collection in the database, or just an empty bucket that can then be populated manually or via analytic threads (discussed below).
+
+# Analytics
+
+Conceptually, an "**Analytic Thread**" (`AnalyticThreadBean`) takes data from one or more populated buckets, applies arbitrary further processing via user-defined technologies (eg Hadoop, Spark, Storm, Mahout, Gephi).
+
+Each "Analytic Thread" comprises the following:
+* The name of an "**Analytic Technology**", JVM JAR implementing `IAnalyticsTechologyModule` whose callbacks are invoked whenever a pre-defined action occurs (eg: user interaction, another analytic thread completes, a bucket obtains more data, on a regular schedule). The analytic technology will be responsible for queuing the desired analytics (defined by the remaining items on this list)
+* A set of inputs together with associated queries (in the "language" of whichever "Data Service" is being used - eg this could be "search term" queries, temporal queries, geo-spatial queries, "graph" queries etc)
+* A list of the following sub-objects:
+** A list of "**Analytic Modules**", JVM JARs managed by the Aleph2 "Library" whose format is defined by the corresponding "Analytic Technology"
+** A configuration object describing the details of the analytics (input/output/etc)
+** A set of dependencies within the analytic thread (eg run module1, then module2 etc)
+
+The "Analytic Thread" will then run over the specified data and dump the output into one of more buckets with the appropriate data schemas. The output can treat existing data in the output buckets in one of the following ways:
+* Wipe and start again each time
+* Add data incrementally
+* Merge with existing data
+
+Instead of taking data "**At Rest**" from a bucket, objects can be streamed "**In Flight**" for real-time or near-real time analytics and alerting. The analytic thread in this case registers a bucket name and the pipeline stage (before enrichment, after enrichment, or after the named enrichment module ie "in the middle").
+
+TODO some concrete examples
+
+# Access
+
+TODO
+
+# Security
+
+Security in Aleph2 is delegated to a separate service, typically invoking an existing security scheme (eg Kerberos, IKANOWv1)
+
+The following concepts are used:
+* 
+
+TODO
+
+# Libraries
+
+In the above overview, the following "plugin functionality" could be configured from libraries (`SharedLibraryBean`):
+* Harvest Technologies
+* Harvest Modules
+* Enrichment Modules
+* Analytic Technologies
+* Analytic Modules
+* Access Modules
+
+Aleph2 provides a library upload, storage, and retrieval service. Libraries are tagged for discovery and have access tokens assigned to them to restrict who can use them. This means, for example, that different analytics or APIs can be restricted based on "user group" (eg commercial tiers for SaaS, by division in a large organization, etc).
+
+Currently only admins will be able to upload libraries for security reasons. The admin then sets the access tokens to decide who can use them.
