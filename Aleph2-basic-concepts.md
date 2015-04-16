@@ -43,7 +43,7 @@ As data is harvested, its enrichment can take one of two forms:
 * Streaming enrichment, where each object is processed as soon as it is received
 * Batch enrichment, where enrichment is performed on sets of objects (which is more efficient but introduces latency, ie is not suitable for alerting)
 
-(Streaming enrichment will use the Storm framework, Batch enrichment will use the Hadoop framework).
+(Streaming enrichment will use the Storm framework together with Kafka for messaging; Batch enrichment will use the Hadoop (YARN)/Spark framework).
 
 Typically only one of the two is used, though both are supported (eg you could want to take log records, perform batch processing on them and then store them efficiently, but also perform a smaller set of enrichment processes in near-real-time, discarding most objects but broadcasting "alerts" to listeners - pub/sub is described below).
 
