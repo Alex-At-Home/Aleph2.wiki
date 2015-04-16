@@ -29,9 +29,9 @@ Data is imported into Aleph2 via "**buckets**" (`DataBucketBean`). Buckets combi
 Data buckets also have standard metadata:
 * A set of access rights, as described below under "Security". 
 * Grouping metadata, they can be grouped in a number of different ways:
-** Each bucket has a filesystem hierarchy (that actually physically maps onto where data is stored in the "Storage Service" ie HDFS) - multiple buckets can be referenced by parent folders.
-** Each bucket can also be assigned a non-unique alias, which can then refer to multiple buckets
-** Finally a specific "multi-bucket" can be created that is a collection of other buckets.
+  * Each bucket has a filesystem hierarchy (that actually physically maps onto where data is stored in the "Storage Service" ie HDFS) - multiple buckets can be referenced by parent folders.
+  * Each bucket can also be assigned a non-unique alias, which can then refer to multiple buckets
+  * Finally a specific "multi-bucket" can be created that is a collection of other buckets.
 
 Harvesting configuration consists of 3 different parts:
 * A "**Harvest Technology**" a JVM JAR implementing `IHarvestTechologyModule` whose callbacks are invoked 
@@ -67,9 +67,9 @@ Each "Analytic Thread" comprises the following:
 * The name of an "**Analytic Technology**", JVM JAR implementing `IAnalyticsTechologyModule` whose callbacks are invoked whenever a pre-defined action occurs (eg: user interaction, another analytic thread completes, a bucket obtains more data, on a regular schedule). The analytic technology will be responsible for queuing the desired analytics (defined by the remaining items on this list)
 * A set of inputs together with associated queries (in the "language" of whichever "Data Service" is being used - eg this could be "search term" queries, temporal queries, geo-spatial queries, "graph" queries etc)
 * A list of the following sub-objects:
-** A list of "**Analytic Modules**", JVM JARs managed by the Aleph2 "Library" whose format is defined by the corresponding "Analytic Technology"
-** A configuration object describing the details of the analytics (input/output/etc)
-** A set of dependencies within the analytic thread (eg run module1, then module2 etc)
+  * A list of "**Analytic Modules**", JVM JARs managed by the Aleph2 "Library" whose format is defined by the corresponding "Analytic Technology"
+  * A configuration object describing the details of the analytics (input/output/etc)
+  * A set of dependencies within the analytic thread (eg run module1, then module2 etc)
 
 The "Analytic Thread" will then run over the specified data and dump the output into one of more buckets with the appropriate data schemas. The output can treat existing data in the output buckets in one of the following ways:
 * Wipe and start again each time
