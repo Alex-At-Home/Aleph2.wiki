@@ -86,8 +86,8 @@ TODO
 
 In addition to its imported or analytics-derived data, "Data Buckets" will have 3 manually generated set of associated artefacts:
 * "**Related Documents**" - (TODO) "Office" documents/PDFs/web pages related to the data within the bucket. This store will be accessed separately to the standard bucket data, but will be searchable.
-* "Spreadsheets" - (TODO) some abstraction of an Excel spreadsheet that enables "macros" to be inserted from the different data services associated with the bucket (eg columnar operations)
-* "Knowledge Graph" - (TODO) uses the graph db service (if enabled) to enable users to build or modify the graph db representation of the data within the bucket.
+* "**Spreadsheets**" - (TODO) some abstraction of an Excel spreadsheet that enables "macros" to be inserted from the different data services associated with the bucket (eg columnar operations)
+* "**Knowledge Graph**" - (TODO) uses the graph db service (if enabled) to enable users to build or modify the graph db representation of the data within the bucket.
 
 # Security
 
