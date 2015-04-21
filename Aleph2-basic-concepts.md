@@ -10,12 +10,13 @@ Units of data in Aleph2 are called "**objects**". This includes things as divers
 * business transactions
 
 Aleph2 describes a set of logical ways ("**data services**") in which data can be stored, index, and retrieved eg:
-* Document DB: As an annotated "document" (a JSON object with a formatted sub-object describing entities, associations between entities, user comments etc)
+* Document: As an annotated "document" (a JSON object with a formatted sub-object describing entities, associations between entities, user comments etc)
 * Search Index: As a searchable object
-* Columnar DB: As a related set of columns
-* Graph DB: As a collection of nodes and edges
+* Columnar: As a related set of columns
+* Graph: As a collection of nodes and edges
 * Storage Layer: As a set of "opaque" objects within a file
 * Temporal/Geo-spatial: enables time and geo-specific processing
+* Data warehouse: a relational view of the data well-suited to traditional OLAP-type processing
 
 How an object is handled by these Aleph2 data services is defined by its "**schema**" (`DataSchemaBean`). The schema describes the different properties relative to each service - for example: which columns should be stored in columnar fashion, how the graph should be constructed from the objects, for how long objects should be stored, etc.
 
