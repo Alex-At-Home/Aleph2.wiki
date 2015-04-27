@@ -1,0 +1,1 @@
+TODO merge shared (use distributed FS), local (local to each node), and custom (enables specific nodes to have custom config for specified fields, others taken from local/shared)
