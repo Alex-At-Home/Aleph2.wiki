@@ -92,13 +92,15 @@ In addition to its imported or analytics-derived data, "Data Buckets" will have 
 
 # Security
 
+TODO - more details needed
+
 Security in Aleph2 is delegated to a separate service, typically invoking an existing security scheme (eg Kerberos, IKANOWv1, OAuth2)
 
 The following concepts are used:
 * Each artefact (library object, bucket, analytic thread) will be tagged with a map of "user group" tokens (`String`s) to CRUD permissions. This will be encapsulated in a `AuthorizationBean`
 * A "user group" will be stored externally, and will be assumed to be a set of "user ids", also stored externally. In both cases there is assumed to be a cluster-unique representation as a `String`
 
-TODO
+Another import security concept is that each bucket corresponds to an actual location in the distributed filesystem (not every directory is a bucket - though it can always be referenced as a multi-bucket - but every bucket is a directory). ACLs will be used to restrict access to file systems based on user group settings.
 
 # Libraries
 
