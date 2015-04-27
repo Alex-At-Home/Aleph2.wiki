@@ -2,6 +2,10 @@ TODO in progress
 
 # Distributed filesystem layout
 
+## Library
+
+TODO descriptions
+
 * `/app/aleph2/`
   * `library/`
     * `access/`
@@ -16,4 +20,38 @@ TODO in progress
         * `tech/`
         * `module/`
 
+## Shared configuration
+
+TODO descriptions
+
+* `/app/aleph2/`
+  * `config/`
+    * `services/`
+      * `<service_name>/`
+    * `library/`
+      * `<technology_name>/`
+      * `<module_name>/`
+    * `managers/`
+      * `<manager_name>/`
+
+## Buckets and data
+
+TODO descriptions
+
+* `/app/aleph2/`
+  * `data/`
+    * `<misc path>/`
+      * `<bucket_name>/`
+        * `library/`
+          * (see "global" library, above)
+        * `assets/`
+          * TODO docs, spreadsheets, knowledge graph, 
+        * `import/`
+          * `temp/`
+          * `stored/`
+            * TODO timeslices
+          * `ready/`
+
 # Local filesystem layout
+
+TODO
