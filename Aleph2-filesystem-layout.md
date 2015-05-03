@@ -42,15 +42,16 @@ TODO descriptions
   * `data/`
     * `<misc path>/`
       * `<bucket_name>/`
-        * `library/`
-          * (see "global" library, above)
-        * `assets/`
-          * TODO docs, spreadsheets, knowledge graph, 
-        * `import/`
-          * `temp/`
-          * `stored/`
-            * TODO timeslices
-          * `ready/`
+        * managed_bucket/
+          * `library/`
+            * (see "global" library, above)
+          * `assets/`
+            * TODO docs, spreadsheets, knowledge graph, 
+          * `import/`
+            * `temp/`
+            * `stored/`
+              * TODO timeslices
+            * `ready/`
 
 # Local filesystem layout
 
