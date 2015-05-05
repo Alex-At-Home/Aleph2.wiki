@@ -3,12 +3,13 @@ Aleph2 will support a large number of technologies via its interface "plug ins".
 This page lists the mandatory and supported technologies.
 
 Core technologies:
-* YARN
-* Zookeeper
-* Kafka
-* Storm
-* Hadoop MapReduce v2
-* TODO Tomcat, Play, or both?
+* YARN (framework on which all the apache distributed processes run)
+* Zookeeper/Curator (synchronization, akka seeding)
+* Akka (actor framework for distributing control logic across cluster)
+* Kafka (data messaging)
+* Storm (stream processing)
+* Hadoop MapReduce v2 (batch processing)
+* TODO Tomcat, Play, or both? (API)
 
 Support database/index technologies
 * MongoDB (TODO)
