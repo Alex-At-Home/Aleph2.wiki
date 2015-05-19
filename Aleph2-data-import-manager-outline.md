@@ -2,6 +2,7 @@
 
 * Loop over the "bucket" directories - check the `managed_bucket/import/ready/` directory for files
   * grab the corresponding bucket from the management_db_service
+     * (using the path -> bucket.full_name)
      * (ignore any bucket-like directories that don't match a registered bucket - cache the registered buckets)
   * (would be nicest to distribute the checking across the cluster using actors - the simpler alternative is for each node to do the checking and then use Curator/Zookeeper to "lock" the bucket)
   * (These correspond to files coming from a harvester. They will be one of:
