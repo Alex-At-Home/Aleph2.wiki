@@ -11,6 +11,9 @@
     * JSON/XML/*SV container files)
   * For each bucket, (check the shared lock and if it's free) launch a local actor to handle the bucket as described below
 * For each bucket, launch the set 0+ of batch enrichment tasks registered in Hadoop
+  * The bucket we grabbed from the DB in "step 1" tells you:
+      * The data schema (ie which DBs/FS to write to and what options)
+      * The enrichment pipeline (that we're going to ignore in phase 1)
   * (all sorts of complications involving multiple/inter-dependent enrichments, to be considered and implemented iteratively - eg starting with one)
   * (need to figure out how to move "approximately atomically" the files into `managed_bucket/stored/` once the enrichment stage is complete, maybe include the move in the common mapper described below?)
   * In addition to the user enrichment tasks, the final stage is a common "storage and indexing" mapper
