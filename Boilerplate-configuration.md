@@ -1,6 +1,8 @@
 * Global
-   * `globals.local_root_dir` will usually be `/opt/aleph2-home`
-   * TODO
+   * `globals.local_root_dir` will usually be `/opt/aleph2-home` - all the configuration files of the Aleph2 system are assumed to be below this directory
+   * `globals.local_cached_jar_dir` is a location where shared library bundles (eg JARs) are cached locally (default `/opt/aleph2-home/cached-jars/`)
+   * `globals.distributed_root_dir` will usually be '/apps/aleph2' - all of the distributed/shares configuration and data files on the distributed filesystem in the cluster (typically HDFS) are assumed to be below this directory
+   * `globals.local_yarn_config_dir` is the directory where the system assumes that all Hadoop/YARN-related configuration files ("*-site.xml") are to be found
 
 * Core Distributed Services
    * `service.CoreDistributedServices.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.shared_services.ICoreDistributedServices`
@@ -12,7 +14,7 @@
    * `service.ManagementDbService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.shared_services.IManagementDbService`
    * `service.ManagementDbService.service` - should always be `com.ikanow.aleph2.management_db.mongodb.services.MongoDbMangementDbService`
       * For system testing can use `com.ikanow.aleph2.management_db.mongodb.services.MockMongoDbMangementDbService`
-   * `ManagementDbService.connection_string` - TODO
+   * `MongoDbMangementDbService.mongodb_connection` - the connection string for the database, eg "localhost:27017"
 
 * Core Management DB
    * `service.CoreManagementDbService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.shared_services.IManagementDbService`
