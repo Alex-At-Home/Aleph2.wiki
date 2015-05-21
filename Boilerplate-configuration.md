@@ -14,7 +14,7 @@
    * `service.ManagementDbService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.shared_services.IManagementDbService`
    * `service.ManagementDbService.service` - should always be `com.ikanow.aleph2.management_db.mongodb.services.MongoDbMangementDbService`
       * For system testing can use `com.ikanow.aleph2.management_db.mongodb.services.MockMongoDbMangementDbService`
-   * `MongoDbMangementDbService.mongodb_connection` - the connection string for the database, eg "localhost:27017"
+   * `MongoDbCrudService.mongodb_connection` - the connection string for the database, eg "localhost:27017"
 
 * Core Management DB
    * `service.CoreManagementDbService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.shared_services.IManagementDbService`
