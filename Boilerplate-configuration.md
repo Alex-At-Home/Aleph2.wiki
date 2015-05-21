@@ -1,3 +1,7 @@
+* Global
+   * `local_root_dir` will usually be `/opt/aleph2-home`
+   * TODO
+
 * Core Distributed Services
    * `CoreDistributedServices.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.shared_services.ICoreDistributedServices`
    * `CoreDistributedServices.service` - for production, should be `com.ikanow.aleph2.management_db.services.CoreDistributedServices`
