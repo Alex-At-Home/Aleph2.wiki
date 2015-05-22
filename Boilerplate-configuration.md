@@ -18,4 +18,4 @@
 
 * Core Management DB
    * `service.CoreManagementDbService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.shared_services.IManagementDbService`
-   * `service.CoreManagementDbService.service` - should always be `com.ikanow.aleph2.management_db.mongodb.services.CoreMangementDbService`
+   * `service.CoreManagementDbService.service` - should always be `com.ikanow.aleph2.management_db.services.CoreManagementDbService`
