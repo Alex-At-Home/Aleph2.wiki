@@ -13,6 +13,7 @@ The purpose of this page is to describe how the logical Aleph2 concepts are mapp
 * Data bucket statuses: `aleph2_data_import.bucket_status`
 * Harvest technology datastores: `aleph2_data_stores_<n>.harvest_tech_<id>`
 * Harvest module datastores: `aleph2_data_stores_<n>.harvest_module_<id>`
+* Data bucket action retry queue: `aleph2_retry_store.BucketActionRetryMessage`
 
 ## Data analytics
 
