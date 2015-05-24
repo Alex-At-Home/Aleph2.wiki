@@ -43,6 +43,13 @@ TODO descriptions
     * `<misc path>/`
       * `<bucket_name>/`
         * managed_bucket/
+          * `logs/`
+            * `harvest/`
+              * TODO timeslices
+            * `enrichment/`
+              * TODO timeslices
+            * `storage/`
+              * TODO timeslices
           * `library/`
             * (see "global" library, above)
           * `assets/`
