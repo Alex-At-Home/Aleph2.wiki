@@ -42,7 +42,7 @@ TODO descriptions
   * `data/`
     * `<misc path>/`
       * `<bucket_name>/`
-        * managed_bucket/
+        * `managed_bucket/`
           * `logs/`
             * `harvest/`
               * TODO timeslices
@@ -57,7 +57,12 @@ TODO descriptions
           * `import/`
             * `temp/`
             * `stored/`
-              * TODO timeslices
+              * `raw/` 
+                * TODO timeslices
+              * `json/` 
+                * TODO timeslices
+              * `processed/` 
+                * TODO timeslices
             * `ready/`
 
 # Local filesystem layout
