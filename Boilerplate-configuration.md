@@ -19,3 +19,6 @@
 * Core Management DB
    * `service.CoreManagementDbService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.shared_services.IManagementDbService`
    * `service.CoreManagementDbService.service` - should always be `com.ikanow.aleph2.management_db.services.CoreManagementDbService`
+
+* MongoDB CRUD service
+  * `MockMongoDbCrudServiceFactory.one_per_thread`: defaults to true, get a separate mock MongoDB instance per thread - useful for unit testing where each test might run on a different thread. To use within a multi-threaded test, set to false instead.
