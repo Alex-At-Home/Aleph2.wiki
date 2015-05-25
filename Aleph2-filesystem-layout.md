@@ -67,4 +67,8 @@ TODO descriptions
 
 # Local filesystem layout
 
-TODO
+* `/opt/aleph2-home` - the root (can be overridden from "globals" configuration)
+  * `config/` - Mirror of distributed config directory structure, see above
+  * `lib/` - All the core and contrib classes
+  * `yarn-config/` - Location of all *-site.xml files for Hadoop ecosystem configuration (can be separately overridden from "globals" configuration)
+  * `cached-jars/` - Location of cached library JARs (can be separately overridden from "globals" configuration)
