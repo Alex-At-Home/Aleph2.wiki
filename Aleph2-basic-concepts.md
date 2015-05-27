@@ -1,6 +1,6 @@
 # Data
 
-Units of data in Aleph2 are called "**objects**". This includes things as diverse as:
+Units of data in Aleph2 are called "**data objects**". This includes things as diverse as:
 * web pages - whether raw or annotated by natural language processing
 * video files
 * log records - individual or aggregated
