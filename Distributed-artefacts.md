@@ -1,11 +1,13 @@
 # Zookeeper locks
 
-* TODO the data import manager registration
-* `/app/aleph2/locks/v1/sources` - ensures only one process is monitoring the v1 database at a time
+* `/app/aleph2/bucket_actions/` - the path to which data import managers add their hostname to join the cluster
+* `/app/aleph2/locks/v1/sources` - ensures only one process is monitoring the v1 source database at a time
+* `/app/aleph2/locks/v1/library_jars` - ensures only one process is monitoring the v1 shared file database at a time
 
 # Actor messages buses
 
-* TODO the data bucket message bus
+* `/app/aleph2/bucket_actions` - the message bus to which distributed bucket actions are broadcast
+
 
 # Actor paths
 
@@ -13,3 +15,4 @@
 
 # Data queues
 
+*TODO
