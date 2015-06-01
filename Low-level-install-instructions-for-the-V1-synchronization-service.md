@@ -38,8 +38,8 @@ Inside `/opt/aleph2-home/libs`, run `runuser tomcat -c "java -classpath '/opt/al
 # Obtaining the Aleph2 JARs
 
 In each of Aleph2 and Aleph2-contrib, from the top-level directory:
-* mvn -e clean install -Dmaven.test.skip=true
-* mvn -e clean package -Dmaven.test.skip=true -Daleph2.scope=provided
+* mvn -e clean install -Dmaven.test.skip=true [-Daleph2.version=<DESIRED VERSION ID>]
+* mvn -e clean package -Dmaven.test.skip=true -Daleph2.scope=provided [-Daleph2.version=<DESIRED VERSION ID>]
 
 _NOTE: there are currently some issues with circular test dependencies in this build - if Aleph2 fails at the management_db_service, go install Aleph2-contrib, which should work, and then come back and repeat the Aleph2 build again._
 
