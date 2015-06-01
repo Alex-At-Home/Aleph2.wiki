@@ -8,6 +8,7 @@ Create the following directory structure:
 * `/opt/aleph2-home`
   * `/opt/aleph2-home/bin`
   * `/opt/aleph2-home/libs`
+  * `/opt/aleph2-home/logs`
   * `/opt/aleph2-home/config`
   * `/opt/aleph2-home/cached-jars`
   * `/opt/aleph2-home/yarn-config`
@@ -28,11 +29,11 @@ Using `runuser hdfs -s /bin/sh -c "hadoop fs -ls mkdir <dir>"`, create the follo
     * `/app/aleph2/library`
     * `/app/aleph2/data`
 
-"Chown" /app/aleph2 recursively to tomcat.tomcat (`runuser hdfs -s /bin/sh -c "hadoop fs -chown tomcat.tomcat /app/aleph2"`, using `sudo` if necessary)
+"Chown" /app/aleph2 recursively to tomcat (`runuser hdfs -s /bin/sh -c "hadoop fs -chown tomcat /app/aleph2"`, using `sudo` if necessary)
 
-# Run the synchonrization service
+# Run the synchronization service
 
-Inside `/opt/aleph2-home/libs`, run `java -classpath './*' com.ikanow.aleph2.data_import_manager.harvest.modules.IkanowV1SynchronizationModule ../config/v1_sync_service.properties`
+Inside `/opt/aleph2-home/libs`, run `runuser tomcat -c "java -classpath '/opt/aleph2-home/config/:./*' com.ikanow.aleph2.data_import_manager.harvest.modules.IkanowV1SynchronizationModule ../config/v1_sync_service.properties"`
 
 # Obtaining the Aleph2 JARs
 
