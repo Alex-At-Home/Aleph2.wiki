@@ -37,8 +37,8 @@ In each of Aleph2 and Aleph2-contrib, from the top-level directory:
 This generates a `target` directory in each project directory with a JAR called <project-name>-<version-number>-SNAPSHOT-shaded.jar.
 
 These JARs should be copied into the `/opt/aleph2-home/libs` directory, eg:
-* `/cygdrive/c/cygwin/bin/find ~/github/Aleph2  -name "*-SNAPSHOT-shaded.jar" -exec scp '{}' ec2-USER@HOST:/opt/aleph2-home/libs/ \;
-* `/cygdrive/c/cygwin/bin/find ~/github/Aleph2-contrib -name "*-SNAPSHOT-shaded.jar" -exec scp '{}' ec2-USER@HOST:/opt/aleph2-home/libs/ \;
+* `/cygdrive/c/cygwin/bin/find ~/github/Aleph2  -name "*-SNAPSHOT-shaded.jar" -exec scp '{}' ec2-USER@HOST:/opt/aleph2-home/libs/ \;`
+* `/cygdrive/c/cygwin/bin/find ~/github/Aleph2-contrib -name "*-SNAPSHOT-shaded.jar" -exec scp '{}' ec2-USER@HOST:/opt/aleph2-home/libs/ \;`
 
 # Configuration file
 
