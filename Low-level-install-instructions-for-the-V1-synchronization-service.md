@@ -1,0 +1,37 @@
+# Overview
+
+All of this will be provided via RPM. This is just an interim/internal page to capture the steps before that happens.
+
+# Configuring the local file system
+
+Create the following directory structure:
+* `/opt/aleph2-home`
+  * `/opt/aleph2-home/bin`
+  * `/opt/aleph2-home/libs`
+  * `/opt/aleph2-home/config`
+  * `/opt/aleph2-home/cached-jars`
+  * `/opt/aleph2-home/yarn-config`
+
+Then populate the directories:
+* Copy the aleph2 JARs into `/opt/aleph2-home/libs` (see below for how to get them)
+* Copy the configuration file (see below) into `/opt/aleph2-home/config`
+
+"Chown" `/opt/aleph2-home` recursively to tomcat.tomcat (`chown -R tomcat.tomcat /opt/aleph2-home/`, using `sudo` if necessary)
+
+# Configuring the distributed file system
+
+Using `runuser hdfs -s /bin/sh -c "hadoop fs -ls mkdir <dir>"`, create the following directory structure:
+* `/app` 
+  * `/app/aleph2`
+    * `/app/aleph2/library`
+    * `/app/aleph2/data`
+
+"Chown" /app/aleph2 recursively to tomcat.tomcat (`runuser hdfs -s /bin/sh -c "hadoop fs -chown tomcat.tomcat /app/aleph2"`, using `sudo` if necessary)
+
+# Obtaining the Aleph2 JARs
+
+TODO
+
+# Configuration file
+
+TODO
