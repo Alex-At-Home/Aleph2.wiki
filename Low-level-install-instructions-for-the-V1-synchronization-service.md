@@ -15,6 +15,8 @@ Create the following directory structure:
 Then populate the directories:
 * Copy the aleph2 JARs into `/opt/aleph2-home/libs` (see below for how to get them)
 * Copy the configuration file (see below) into `/opt/aleph2-home/config`
+* Copy all the files from the V1 Hadoop configuration diretory into `/opt/aleph2-home/yarn-config`:
+  * `cp /opt/hadoop-infinite/mapreduce/hadoop/*.xml /opt/aleph2-home/yarn-config/`
 
 "Chown" `/opt/aleph2-home` recursively to tomcat.tomcat (`chown -R tomcat.tomcat /opt/aleph2-home/`, using `sudo` if necessary)
 
@@ -27,6 +29,10 @@ Using `runuser hdfs -s /bin/sh -c "hadoop fs -ls mkdir <dir>"`, create the follo
     * `/app/aleph2/data`
 
 "Chown" /app/aleph2 recursively to tomcat.tomcat (`runuser hdfs -s /bin/sh -c "hadoop fs -chown tomcat.tomcat /app/aleph2"`, using `sudo` if necessary)
+
+# Run the synchonrization service
+
+Inside `/opt/aleph2-home/libs`, run `java -classpath './*' com.ikanow.aleph2.data_import_manager.harvest.modules.IkanowV1SynchronizationModule ../config/v1_sync_service_eclipse.properties`
 
 # Obtaining the Aleph2 JARs
 
