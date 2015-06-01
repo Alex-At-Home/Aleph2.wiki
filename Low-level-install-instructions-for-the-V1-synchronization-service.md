@@ -32,7 +32,7 @@ Using `runuser hdfs -s /bin/sh -c "hadoop fs -ls mkdir <dir>"`, create the follo
 
 # Run the synchonrization service
 
-Inside `/opt/aleph2-home/libs`, run `java -classpath './*' com.ikanow.aleph2.data_import_manager.harvest.modules.IkanowV1SynchronizationModule ../config/v1_sync_service_eclipse.properties`
+Inside `/opt/aleph2-home/libs`, run `java -classpath './*' com.ikanow.aleph2.data_import_manager.harvest.modules.IkanowV1SynchronizationModule ../config/v1_sync_service.properties`
 
 # Obtaining the Aleph2 JARs
 
