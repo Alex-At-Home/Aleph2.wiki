@@ -2,6 +2,8 @@
 
 All of this will be provided via RPM. This is just an interim/internal page to capture the steps before that happens.
 
+Currently this can only be done on one node on a cluster (This will change soon!)
+
 # Configuring the local file system
 
 Create the following directory structure:
