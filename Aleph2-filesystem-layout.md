@@ -42,6 +42,7 @@ TODO descriptions
   * `data/`
     * `<misc path>/`
       * `<bucket_name>/`
+        * (other folder tree which can themselves contain buckets)
         * `managed_bucket/`
           * `logs/`
             * `harvest/`
