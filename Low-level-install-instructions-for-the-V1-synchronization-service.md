@@ -37,22 +37,6 @@ Using `runuser hdfs -s /bin/sh -c "hadoop fs -ls mkdir <dir>"`, create the follo
 
 Inside `/opt/aleph2-home/libs`, run `runuser tomcat -c "java -classpath '/opt/aleph2-home/config/:./*' com.ikanow.aleph2.data_import_manager.harvest.modules.IkanowV1SynchronizationModule ../config/v1_sync_service.properties"`
 
-# Obtaining the Aleph2 JARs
-
-In each of Aleph2 and Aleph2-contrib, from the top-level directory:
-* mvn -e clean install -Dmaven.test.skip=true [-Daleph2.version=<DESIRED VERSION ID>]
-* mvn -e clean package -Dmaven.test.skip=true -Daleph2.scope=provided [-Daleph2.version=<DESIRED VERSION ID>]
-
-(You will need maven to point to a JDK 8.x - note the command line maven is recommended for "production JAR building" not Eclipse/M2E).
-
-_NOTE: there are currently some issues with circular test dependencies in this build - if Aleph2 fails at the management_db_service, go install Aleph2-contrib, which should work, and then come back and repeat the Aleph2 build again. To avoid the error simply only build aleph2_data_model and aleph2_core_distributed_services from Aleph2, then everything from Aleph2-contrib, then everything from Aleph2._
-
-This generates a `target` directory in each project directory with a JAR called <project-name>-<version-number>-SNAPSHOT-shaded.jar.
-
-These JARs should be copied into the `/opt/aleph2-home/libs` directory, eg:
-* `/cygdrive/c/cygwin/bin/find ~/github/Aleph2  -name "*-SNAPSHOT-shaded.jar" -exec scp '{}' ec2-USER@HOST:/opt/aleph2-home/libs/ \;`
-* `/cygdrive/c/cygwin/bin/find ~/github/Aleph2-contrib -name "*-SNAPSHOT-shaded.jar" -exec scp '{}' ec2-USER@HOST:/opt/aleph2-home/libs/ \;`
-
 # Configuration file
 
 The following configuration file should be placed into `/opt/aleph2-home/config`, called `v1_sync_service.properties`:
@@ -72,3 +56,21 @@ service.CoreManagementDbService.service=com.ikanow.aleph2.management_db.services
 MongoDbManagementDbService.mongodb_connection=localhost:27017
 MongoDbManagementDbService.v1_enabled=true
 ```
+
+# Obtaining the Aleph2 JARs
+
+_(NOTE: nightly builds are available [here](https://ikanow.jira.com/builds/artifact/INF-ALEPH2/JOB1/build-latestSuccessful/).)_
+
+In each of Aleph2 and Aleph2-contrib, from the top-level directory:
+* mvn -e clean install -Dmaven.test.skip=true [-Daleph2.version=<DESIRED VERSION ID>]
+* mvn -e clean package -Dmaven.test.skip=true -Daleph2.scope=provided [-Daleph2.version=<DESIRED VERSION ID>]
+
+(You will need maven to point to a JDK 8.x - note the command line maven is recommended for "production JAR building" not Eclipse/M2E).
+
+_NOTE: there are currently some issues with circular test dependencies in this build - if Aleph2 fails at the management_db_service, go install Aleph2-contrib, which should work, and then come back and repeat the Aleph2 build again. To avoid the error simply only build aleph2_data_model and aleph2_core_distributed_services from Aleph2, then everything from Aleph2-contrib, then everything from Aleph2._
+
+This generates a `target` directory in each project directory with a JAR called <project-name>-<version-number>-SNAPSHOT-shaded.jar.
+
+These JARs should be copied into the `/opt/aleph2-home/libs` directory, eg:
+* `/cygdrive/c/cygwin/bin/find ~/github/Aleph2  -name "*-SNAPSHOT-shaded.jar" -exec scp '{}' ec2-USER@HOST:/opt/aleph2-home/libs/ \;`
+* `/cygdrive/c/cygwin/bin/find ~/github/Aleph2-contrib -name "*-SNAPSHOT-shaded.jar" -exec scp '{}' ec2-USER@HOST:/opt/aleph2-home/libs/ \;`
