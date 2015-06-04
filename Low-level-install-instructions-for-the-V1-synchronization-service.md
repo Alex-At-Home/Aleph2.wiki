@@ -4,6 +4,16 @@ All of this will be provided via RPM. This is just an interim/internal page to c
 
 Currently this can only be done on one node on a cluster (This will change soon!)
 
+# Pre-install requirements
+
+The following install should take place on the API node of a v0.5+ IKANOW cluster, with the following Hadoop distribution installed:
+* Any YARN based distribution (eg CDH5.x or HDP2.x) with the following services:
+  * Storm, Zookeeper, Kafka, HDFS, MapReduce v2
+  * Note the only distribution that ships all of the above out of the box is Hortonworks HDP 2.1+
+    * For v2 only functionality, only a vanilla install is required
+      * _Don't forget to download the "site configuration" and copy all the site.xml files into the local YARN config directory listed below (`/opt/aleph2-home/yarn-config`)_
+    * (for v1 analytics functionality, v0.6+ of the IKANOW platform is required and the [following](https://ikanow.jira.com/wiki/display/INFOSS/Installing+Hortonworks+HDP+2.0+and+integrating+with+Infinit.e) additional HDP install steps are required)
+
 # Configuring the local file system
 
 Create the following directory structure:
