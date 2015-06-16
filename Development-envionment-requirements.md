@@ -29,7 +29,7 @@ Here's an example script that builds the code, tests the code, and then creates 
     cd $PROJ_HOME/Aleph2/aleph2_data_model
     mvn install
 
-    cd $PROJ_HOME/Aleph2/core_distributed_services_library
+    cd $PROJ_HOME/Aleph2/aleph2_core_distributed_services_library
     mvn install
 
     cd $PROJ_HOME/Aleph2-contrib
