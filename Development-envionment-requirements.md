@@ -18,4 +18,48 @@ This page is just a list of any non-standard setup that is required to build the
 
 # Using Maven
 
-Building maven is somewhat not standard because of some circular dependencies (via the "test" scope) required for system testing performed using JUnit
+Building maven is somewhat not standard because of some circular dependencies (via the "test" scope) required for system testing performed using JUnit. This is used in the nightly builds
+
+Here's an example script that builds the code, tests the code, and then creates deployable JARs:
+
+### Build and test
+
+    # (set PROJ_HOME)
+
+    cd $PROJ_HOME/Aleph2/aleph2_data_model
+    mvn install
+
+    cd $PROJ_HOME/Aleph2/core_distributed_services_library
+    mvn install
+
+    cd $PROJ_HOME/Aleph2-contrib
+    mvn install
+
+    cd $PROJ_HOME/Aleph2
+    mvn install    
+
+### Create deployable JARs
+
+    export VERSION="2.0.$(date +%y%j%H)"
+    export RELEASETYPE="nightly"
+    export M2_HOME=/opt/maven-3.0/
+
+    # Build
+    cd $PROJ_HOME/Aleph2
+    cd $PROJ_HOME/aleph2_data_model
+    $M2_HOME/bin/mvn clean install -Dmaven.test.skip=true -Daleph2.version=${VERSION}-${RELEASETYPE}
+    cd ../aleph2_core_distributed_services_library
+    $M2_HOME/bin/mvn clean install -Dmaven.test.skip=true -Daleph2.version=${VERSION}-${RELEASETYPE}
+    cd $PROJ_HOME/Aleph2-contrib
+    $M2_HOME/bin/mvn clean install -Dmaven.test.skip=true -Daleph2.version=${VERSION}-${RELEASETYPE}
+    $M2_HOME/bin/mvn clean package -Dmaven.test.skip=true -Daleph2.version=${VERSION}-${RELEASETYPE} -Daleph2.scope=provided
+    cd $PROJ_HOME/Aleph2
+    $M2_HOME/bin/mvn clean install -Dmaven.test.skip=true -Daleph2.version=${VERSION}-${RELEASETYPE}
+    $M2_HOME/bin/mvn clean package -Dmaven.test.skip=true -Daleph2.version=${VERSION}-${RELEASETYPE} -Daleph2.scope=provided
+
+    # Bundle
+    cd $PROJ_HOME/
+    mkdir dist
+    find Aleph2 -name "*-shaded.jar" -exec mv '{}' dist/ \;
+    find Aleph2-contrib -name "*-shaded.jar" -exec mv '{}' dist/ \;
+    tar czvf aleph2_alljars-${VERSION}-${RELEASETYPE}-shaded.tgz dist/
