@@ -48,7 +48,7 @@ Here's an example script that builds the code, tests the code, and then creates 
     cd $PROJ_HOME/Aleph2
     cd $PROJ_HOME/aleph2_data_model
     $M2_HOME/bin/mvn clean install -Dmaven.test.skip=true -Daleph2.version=${VERSION}-${RELEASETYPE}
-    cd ../aleph2_core_distributed_services_library
+    cd $PROJ_HOME/aleph2_core_distributed_services_library
     $M2_HOME/bin/mvn clean install -Dmaven.test.skip=true -Daleph2.version=${VERSION}-${RELEASETYPE}
     cd $PROJ_HOME/Aleph2-contrib
     $M2_HOME/bin/mvn clean install -Dmaven.test.skip=true -Daleph2.version=${VERSION}-${RELEASETYPE}
