@@ -69,7 +69,7 @@ MongoDbManagementDbService.v1_enabled=true
 
 # Obtaining the Aleph2 JARs
 
-_(NOTE: nightly builds are available [here](https://ikanow.jira.com/builds/artifact/INF-ALEPH2/JOB1/build-latestSuccessful/).)_
+_(NOTE: nightly builds are available [here](https://ikanow.jira.com/builds/artifact/INF-ALEPH2/JOB1/build-latestSuccessful/). The build instructions used to generate the nightlies are [here](https://github.com/IKANOW/Aleph2/wiki/Development-envionment-requirements#using-maven))_
 
 In each of Aleph2 and Aleph2-contrib, from the top-level directory:
 * mvn -e clean install -Dmaven.test.skip=true [-Daleph2.version=<DESIRED VERSION ID>]
