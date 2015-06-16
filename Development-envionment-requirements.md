@@ -18,9 +18,9 @@ This page is just a list of any non-standard setup that is required to build the
 
 # Using Maven
 
-Building maven is somewhat not standard because of some circular dependencies (via the "test" scope) required for system testing performed using JUnit. This is used in the nightly builds
+Building maven is somewhat not standard because of some circular dependencies (via the "test" scope) required for system testing performed using JUnit. Also because we build self contained "uber jars" while minimizing the number of times external JARs are duplicated across the project.
 
-Here's an example script that builds the code, tests the code, and then creates deployable JARs:
+Here's an example script that builds the code, tests the code, and then creates deployable JARs (taken from our nightly Bamboo build):
 
 ### Build and test
 
