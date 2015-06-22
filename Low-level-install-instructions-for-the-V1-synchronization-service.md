@@ -30,6 +30,11 @@ Then populate the directories:
 * Copy the configuration file (see below) into `/opt/aleph2-home/config`
 * Copy all the files from the V1 Hadoop configuration diretory into `/opt/aleph2-home/yarn-config`:
   * `cp /opt/hadoop-infinite/mapreduce/hadoop/*.xml /opt/aleph2-home/yarn-config/`
+    * (If installing on an Infinit.e node running standalone Hadoop, then simply:
+      * a) download the HDFS, YARN, MRv2 "site configuration" zips from Ambari/HDP, unzip, and copy the `*site.xml` files into `/opt/aleph2-home/yarn-config/``
+      * b) Use `hadoop fs` to create a symlink from (hdfs:) `/hdp/apps/<desired-version` to `/hdp/apps/LATEST`)
+      * c) Run `sed -i  s/'${hdp.version}'/LATEST/g /opt/aleph2-home/yarn-config/*.xml` 
+
 
 "Chown" `/opt/aleph2-home` recursively to tomcat.tomcat (`chown -R tomcat.tomcat /opt/aleph2-home/`, using `sudo` if necessary)
 
