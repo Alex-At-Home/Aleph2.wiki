@@ -12,7 +12,7 @@ The following install should take place on the API node of a v0.5+ IKANOW cluste
   * Note the only distribution that ships all of the above out of the box is Hortonworks HDP 2.1+
     * For v2 only functionality, only a vanilla install is required
       * _Don't forget to download the "site configuration" ZIP from Ambari and copy all the `*-site.xml` files into the local YARN config directory listed below (`/opt/aleph2-home/yarn-config`)_
-    * (for v1 analytics functionality, v0.6+ of the IKANOW platform is required and the [following](https://ikanow.jira.com/wiki/display/INFOSS/Installing+Hortonworks+HDP+2.0+and+integrating+with+Infinit.e) additional HDP install steps are required; otherwise just ensure that hadoop.standalone_mode=true in the v1 configuration, eg `/opt/infinite-install/config/infinite.configuration.properties`)
+    * (for v1 analytics functionality, v1.0+ of the IKANOW platform is required and the [following](https://ikanow.jira.com/wiki/display/INFOSS/Installing+Hortonworks+HDP+2.0+and+integrating+with+Infinit.e) additional HDP install steps are required; otherwise just ensure that hadoop.standalone_mode=true in the v1 configuration, eg `/opt/infinite-install/config/infinite.configuration.properties`)
 
 # Configuring the local file system
 
@@ -66,10 +66,44 @@ service.ManagementDbService.interface=com.ikanow.aleph2.data_model.interfaces.da
 service.ManagementDbService.service=com.ikanow.aleph2.management_db.mongodb.services.MongoDbManagementDbService
 service.CoreManagementDbService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.IManagementDbService
 service.CoreManagementDbService.service=com.ikanow.aleph2.management_db.services.CoreManagementDbService
+service.SearchIndexService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.ISearchIndexService
+service.SearchIndexService.service=com.ikanow.aleph2.search_service.elasticsearch.services.ElasticsearchIndexService
 # CONFIG
 # MANAGEMENT DB:
 MongoDbManagementDbService.mongodb_connection=localhost:27017
 MongoDbManagementDbService.v1_enabled=true
+# SEARCH INDEX
+ElasticsearchCrudService.elasticsearch_connection=localhost:9300
+# DATA IMPORT MANAGER:
+DataImportManager.harvest=true
+DataImportManager.streaming_enrichment_enabled=true
+DataImportManager.batch_enrichment_enabled=false
+```
+
+# Logging
+
+Place a file like the following into `/opt/aleph2-home/config`:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+        <Appenders>
+                <Console name="Console" target="SYSTEM_OUT">
+                        <PatternLayout pattern="%d{YYYY-MM-dd HH:mm:ss} [%t] %-5p %c{1}:%L - %msg%n" />
+                </Console>
+         <RollingFile name="fileWriter"
+                     fileName="/opt/aleph2-home/logs/v1_sync_service.log"
+                     filePattern="/opt/aleph2-home/logs/v1_sync_service.%d{yyyy-MM-dd}.gz">
+                        <PatternLayout pattern="%d{YYYY-MM-dd HH:mm:ss} [%t] %-5p %c{1}:%L - %msg%n" />
+            <TimeBasedTriggeringPolicy/>
+        </RollingFile>
+        </Appenders>
+        <Loggers>
+                <Root level="info">
+                        <AppenderRef ref="fileWriter" />
+                </Root>
+        </Loggers>
+</Configuration>
 ```
 
 # Obtaining the Aleph2 JARs
