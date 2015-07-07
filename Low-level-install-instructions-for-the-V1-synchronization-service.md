@@ -32,8 +32,8 @@ Then populate the directories:
   * `cp /opt/hadoop-infinite/mapreduce/hadoop/*.xml /opt/aleph2-home/yarn-config/`
     * (If installing on an Infinit.e node running standalone Hadoop, then simply:
       * a) download the HDFS, YARN, MRv2 "site configuration" zips from Ambari/HDP, unzip, and copy the `*site.xml` files into `/opt/aleph2-home/yarn-config/``
-      * b) Use `hadoop fs` to create a symlink from (hdfs:) `/hdp/apps/<desired-version` to `/hdp/apps/LATEST`)
-      * c) Run `sed -i  s/'${hdp.version}'/LATEST/g /opt/aleph2-home/yarn-config/*.xml` 
+      * b) Run `sed -i  s/'${hdp.version}'/<HDP_VERSION>/g /opt/aleph2-home/yarn-config/*.xml` 
+        * (Where "<HDP_VERSION>" can be obtained by doing `hadoop fs -ls /hdp/apps/`, eg "2.2.4.2-2"
 * Copy `defaults.yaml` from the HDP storm configuration (eg via Ambari) into `/opt/aleph2-home/yarn-config/storm.yaml` (ie renaming it from defaults.yaml to storm.yaml)
 
 
