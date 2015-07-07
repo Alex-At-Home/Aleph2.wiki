@@ -34,6 +34,7 @@ Then populate the directories:
       * a) download the HDFS, YARN, MRv2 "site configuration" zips from Ambari/HDP, unzip, and copy the `*site.xml` files into `/opt/aleph2-home/yarn-config/``
       * b) Use `hadoop fs` to create a symlink from (hdfs:) `/hdp/apps/<desired-version` to `/hdp/apps/LATEST`)
       * c) Run `sed -i  s/'${hdp.version}'/LATEST/g /opt/aleph2-home/yarn-config/*.xml` 
+* Copy `defaults.yaml` from the HDP storm configuration (eg via Ambari) into `/opt/aleph2-home/config/defaults.yaml`
 
 
 "Chown" `/opt/aleph2-home` recursively to tomcat.tomcat (`chown -R tomcat.tomcat /opt/aleph2-home/`, using `sudo` if necessary)
