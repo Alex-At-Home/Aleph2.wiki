@@ -118,8 +118,8 @@ Place a file like the following into `/opt/aleph2-home/config`:
 _(NOTE: nightly builds are available [here](https://ikanow.jira.com/builds/artifact/INF-ALEPH2/JOB1/build-latestSuccessful/). The build instructions used to generate the nightlies are [here](https://github.com/IKANOW/Aleph2/wiki/Development-envionment-requirements#using-maven))_
 
 In each of Aleph2 and Aleph2-contrib, from the top-level directory:
-* mvn -e clean install -Dmaven.test.skip=true [-Daleph2.version=<DESIRED VERSION ID>]
-* mvn -e clean package -Dmaven.test.skip=true -Daleph2.scope=provided [-Daleph2.version=<DESIRED VERSION ID>]
+* `mvn -e clean install -Dmaven.test.skip=true [-Daleph2.version=<DESIRED VERSION ID>]`
+* `mvn -e clean package -Dmaven.test.skip=true -Daleph2.scope=provided [-Daleph2.version=<DESIRED VERSION ID>]`
 
 (You will need maven to point to a JDK 8.x - note the command line maven is recommended for "production JAR building" not Eclipse/M2E).
 
