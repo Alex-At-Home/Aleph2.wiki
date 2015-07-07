@@ -6,7 +6,7 @@ Currently this can only be done on one node on a cluster (This will change soon!
 
 # Pre-install requirements
 
-The following install should take place on the API node of a v0.5+ IKANOW cluster, with the following Hadoop distribution installed:
+The following install should take place on the API node of a v1.0+ IKANOW cluster, with the following Hadoop distribution installed:
 * Any YARN based distribution (eg CDH5.x or HDP2.x) with the following services:
   * Storm, Zookeeper, Kafka, HDFS, MapReduce v2
   * Note the only distribution that ships all of the above out of the box is Hortonworks HDP 2.1+
