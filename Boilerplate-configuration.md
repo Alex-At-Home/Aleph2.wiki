@@ -36,5 +36,3 @@
 
 * MongoDB CRUD service
   * `MockMongoDbCrudServiceFactory.one_per_thread`: defaults to false: get a separate mock MongoDB instance per thread - useful for unit testing where each test might run on a different thread. To use within a multi-threaded test, set to false instead.
-
-TODO elasticsearch/search index service
