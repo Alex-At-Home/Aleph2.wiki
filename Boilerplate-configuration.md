@@ -17,6 +17,18 @@
    * `service.ManagementDbService.service` - should always be `com.ikanow.aleph2.management_db.mongodb.services.MongoDbMangementDbService`
       * For system testing can use `com.ikanow.aleph2.management_db.mongodb.services.MockMongoDbMangementDbService`
    * `MongoDbManagementDbService.mongodb_connection` - the connection string for the database, eg "localhost:27017"
+   * `MongoDbManagementDbService.v1_enabled` - if true, then runs the V1/V2 synchronization service
+
+* Elasticsearch Search Index service
+
+   * `service.SearchIndexService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.data_services.ISearchIndexService`
+   * `service.SearchIndexService.service` - should always be `com.ikanow.aleph2.search_service.elasticsearch.services.ElasticsearchIndexService`
+   * `ElasticsearchCrudService.elasticsearch_connection`- the connection string for the index, eg `localhost:9300` (TODO - this needs to be consistent with MongoDbManagementDbService, not sure why it isn't?)
+   * `ElasticsearchCrudService.cluster_name`- (optional) the cluster name, if not present then connects to whatever cluster is running at the location pointed to by `elasticsearch_connection`
+
+   * `ElasticsearchIndexService.search_technology_override.*` - options for setting the default search index settings, see TBD
+   * `ElasticsearchIndexService.columnar_technology_override.*` - options for setting the default columnar settings, see TBD
+   * `ElasticsearchIndexService.temporal_technology_override.*` - options for setting the default temporal settings, see TBD
 
 * Core Management DB
    * `service.CoreManagementDbService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.shared_services.IManagementDbService`
