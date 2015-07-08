@@ -10,5 +10,5 @@
 # Actor messages buses subscription indicators
 
 * `/app/aleph2/bucket_actions` - the message bus to which distributed bucket actions are broadcast
-* `/app/aleph2/streaming_enrichemnt` - the message bus to which distributed bucket actions are broadcast
+* `/app/aleph2/streaming_enrichment` - the message bus to which distributed bucket actions are broadcast
 
