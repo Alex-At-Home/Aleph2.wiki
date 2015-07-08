@@ -9,6 +9,8 @@
    * `service.CoreDistributedServices.service` - for production, should be `com.ikanow.aleph2.management_db.services.CoreDistributedServices`
       * For system testing, can use `com.ikanow.aleph2.management_db.services.MockCoreDistributedServices`
    * `CoreDistributedServices.zookeeper_connection` - defaults to "localhost:2181" 
+   * `CoreDistributedServices.zookeeper_connection` - for Kafka defaults to "localhost:6667" 
+   * `CoreDistributedServices.application_name` - "DataImportManager", "DataAnalyticsManager", "AccessManager" etc (or null for transient nodes such as external harvest processes)
 
 * MongoDB Management DB
    * `service.ManagementDbService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.shared_services.IManagementDbService`
@@ -22,3 +24,5 @@
 
 * MongoDB CRUD service
   * `MockMongoDbCrudServiceFactory.one_per_thread`: defaults to false: get a separate mock MongoDB instance per thread - useful for unit testing where each test might run on a different thread. To use within a multi-threaded test, set to false instead.
+
+TODO elasticsearch/search index service
