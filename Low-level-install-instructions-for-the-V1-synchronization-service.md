@@ -77,6 +77,7 @@ MongoDbManagementDbService.v1_enabled=true
 
 # CORE DISTRIBUTED SERVICES
 CoreDistributedServices.zookeeper_connection=<list of address:port of nodes running ZK>
+CoreDistributedServices.application_name=DataImportManager
 
 # SEARCH INDEX
 ElasticsearchCrudService.elasticsearch_connection=localhost:9300
