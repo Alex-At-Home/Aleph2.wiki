@@ -77,6 +77,7 @@ MongoDbManagementDbService.v1_enabled=true
 
 # CORE DISTRIBUTED SERVICES
 CoreDistributedServices.application_name=DataImportManager
+CoreDistributedServices.application_port.DataImportManager=2252
 
 # SEARCH INDEX
 ElasticsearchCrudService.elasticsearch_connection=localhost:9300
