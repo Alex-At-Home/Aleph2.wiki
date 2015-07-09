@@ -90,7 +90,7 @@ DataImportManager.batch_enrichment_enabled=false
 
 # Logging
 
-Place a file like the following into `/opt/aleph2-home/config`:
+Place a file like the following into `/opt/aleph2-home/config/log4j2.xml`:
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
