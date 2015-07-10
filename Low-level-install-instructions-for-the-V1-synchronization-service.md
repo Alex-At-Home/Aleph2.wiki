@@ -28,26 +28,28 @@ Create the following directory structure:
 Then populate the directories:
 * Copy the aleph2 JARs into `/opt/aleph2-home/libs` (see below for how to get them)
 * Copy the configuration file (see below) into `/opt/aleph2-home/config`
-* Copy all the files from the V1 Hadoop configuration diretory into `/opt/aleph2-home/yarn-config`:
+* Copy all the files from the V1 Hadoop configuration directory into `/opt/aleph2-home/yarn-config`:
   * `cp /opt/hadoop-infinite/mapreduce/hadoop/*.xml /opt/aleph2-home/yarn-config/`
     * (If installing on an Infinit.e node running standalone Hadoop, then simply:
       * a) download the HDFS, YARN, MRv2 "site configuration" zips from Ambari/HDP, unzip, and copy the `*site.xml` files into `/opt/aleph2-home/yarn-config/``
+         * (or you can get the XML files directly from `/usr/hdp/current/hadoop-yarn-client/etc/hadoop/*-site.xml`)
       * b) Run `sed -i  s/'${hdp.version}'/<HDP_VERSION>/g /opt/aleph2-home/yarn-config/*.xml` 
         * (Where "<HDP_VERSION>" can be obtained by doing `hadoop fs -ls /hdp/apps/`, eg "2.2.4.2-2"
-* Copy `defaults.yaml` from the HDP storm configuration (eg via Ambari) into `/opt/aleph2-home/yarn-config/storm.yaml` (ie renaming it from defaults.yaml to storm.yaml)
+* Copy `defaults.yaml` from the HDP storm configuration (eg from `/usr/hdp/current/storm-client/conf/storm.yaml`) into `/opt/aleph2-home/yarn-config/storm.yaml` (ie renaming it from defaults.yaml to storm.yaml)
+* Copy `zoo.cfg` from the HDP zookeeper configuration (eg from `/usr/hdp/current/zookeeper-client/conf/zoo.cfg`)
 
 
 "Chown" `/opt/aleph2-home` recursively to tomcat.tomcat (`chown -R tomcat.tomcat /opt/aleph2-home/`, using `sudo` if necessary)
 
 # Configuring the distributed file system
 
-Using `runuser hdfs -s /bin/sh -c "hadoop fs -ls mkdir <dir>"`, create the following directory structure:
+Using `runuser hdfs -s /bin/sh -c "hadoop fs -mkdir -p <dir>"`, create the following directory structure:
 * `/app` 
   * `/app/aleph2`
     * `/app/aleph2/library`
     * `/app/aleph2/data`
 
-"Chown" /app/aleph2 recursively to tomcat (`runuser hdfs -s /bin/sh -c "hadoop fs -chown tomcat /app/aleph2"`, using `sudo` if necessary)
+"Chown" /app/aleph2 recursively to tomcat (`runuser hdfs -s /bin/sh -c "hadoop fs -chown -R tomcat /app/aleph2"`, using `sudo` if necessary)
 
 # Run the synchronization service
 
