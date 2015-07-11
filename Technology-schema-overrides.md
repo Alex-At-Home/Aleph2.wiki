@@ -4,7 +4,7 @@ Each element in `bucket.data_schema`, in addition to the generic fields, contain
 
 This section describes the formats
 
-# Elasticsearch - 
+# Elasticsearch - search_index_service, temporal_service, columnar_service
 
 ## search_index_service
 
