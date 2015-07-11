@@ -2,6 +2,8 @@
 
 This page describes how to use the existing V1 infrastructure to control V2 harvester components
 
+TODO: this describes the June release, needs to be updated to include July+ release
+
 # Uploading shared JARs
 
 For each harvest technology and/or module JAR developed, use the [File Uploader](https://ikanow.jira.com/wiki/display/INFAPI/File+Uploader+Interface) to upload to V1, with the following fields:
