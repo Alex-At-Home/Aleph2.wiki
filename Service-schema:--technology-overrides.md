@@ -1,8 +1,8 @@
 # Overview
 
-Each element in `bucket.data_schema`, in addition to the generic fields, contains a `technology_specific_overrides` map (stored as a JSON object), which enables bucket owners to take advantage of underlying features of the implementation of the service (at the expense of portability).
+Each element in `bucket.data_schema`, in addition to the generic fields (described [here](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-generic-settings)), contains a `technology_specific_overrides` map (stored as a JSON object), which enables bucket owners to take advantage of underlying features of the implementation of the service (at the expense of portability).
 
-This section describes the formats
+This section describes the formats used so far.
 
 # Elasticsearch - search_index_service, temporal_service, columnar_service
 
