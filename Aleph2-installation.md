@@ -8,7 +8,7 @@ The following steps are necessary to upgrade from the pre-RPM June release (depe
    * `mongo aleph2_data_import --eval 'db.bucket_status.remove({})'`
 * Move the existing directory out of the way:
    * `mv /opt/aleph2-home/ /opt/old-aleph2`
-* Download the RPM from TODO and install
+* Download the RPM from the [nightly builds](https://ikanow.jira.com/builds/artifact/INF-ALEPH2/JOB1/build-latestSuccessful/) or [monthly releases](https://ikanow.jira.com/builds/artifact/INF-ALREL/JOB1/build-latestSuccessful/) and install
 * Copy the YARN config files from the old Aleph2 directory:
    * `cp /opt/old-aleph2/yarn-config/* /opt/aleph2-home/yarn-config`
    * (the `/opt/old-aleph2/` directory can now be deleted)
@@ -31,4 +31,3 @@ TODO from low level instructions
 * `service ikanow-aleph2 stop`
 * `service ikanow-aleph2 restart`
 * `service ikanow-aleph2 status`
-
