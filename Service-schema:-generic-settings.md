@@ -9,7 +9,7 @@ This section describes these generic formats.
 # All schema
 
 All the schema support the following 3 fields. 
-* `enabled`: true|false - defaults to true if the root object is present
+* `enabled`: `true`|`false` - defaults to true if the root object is present
 * `service_name`: string - leave out unless the bucket/service is bound to a non-default service
 * `technology_override_schema`: object - format is service-and-technology-specific, described under ["advanced settings"](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides)
 
@@ -26,7 +26,9 @@ The remainder of this page describes the generic service-specific parameters.
 
 # Search index schema
 
-Search index schema has no generic configuration currently. See [here](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides#search_index_service) for technology-specific configuration for elasticsearch.
+Search index schema has no generic configuration currently. 
+
+See [here](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides#search_index_service) for technology-specific configuration for elasticsearch.
 
 # Columnar schema
 
@@ -52,10 +54,46 @@ For example:
 }
 ```
 
+See [here](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides#columnar_service) for technology-specific configuration for elasticsearch.
+
 # Temporal schema
 
-TODO
+* `grouping_time_period`: `"houly"`|`"daily"`|`"weekly"`|`"monthly"`|`"yearly"` - A string describing the time period granularity for searches
+* `exist_age_max`: "string" - duration (eg "1 year", "3 months", "60 days" before which the data is aged out of the system)
+
+For example:
+
+```
+{
+   "grouping_time_period": "monthly",
+   "exist_age_max": "12 months"
+}
+```
+
+See [here](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides#temporal_service) for technology-specific configuration for elasticsearch.
 
 # Storage schema
 
-TODO (not currently implemented)
+_(NOTE: not currently implemented)_
+
+The storage schema consists of 2 basic parameters:
+* `*_grouping_time_period` (`"houly"`|`"daily"`|`"weekly"`|`"monthly"`|`"yearly"`), which defines the granularity of the directories in which data objects are stored
+* `*_exist_age_max` (string), which defines how long before data objects are aged out
+
+For each of 3 different stages of a data object ETL lifecycle:
+* `raw*` - the object as it is received from the external harvester
+* `json*` - the object after it has been converted into a JSON object, but before any enrichment has occurred
+* `processed*` - the object after all enrichment processes have been completed (eg including transforms, annotations etc)
+
+For example:
+
+```
+{
+   "raw_grouping_time_period": "yearly",
+   "raw_exists_age_max": "5 years",
+   "json_grouping_time_period": "monthly",
+   "json_exists_age_max": "1 year",
+   "processed_grouping_time_period": "weekly",
+   "processed_exists_age_max": "30 days"
+}
+```
