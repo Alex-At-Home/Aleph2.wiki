@@ -86,8 +86,37 @@ As an example, here is the default configuration hardwired into the platform. Fo
 
 ## columnar_service
 
-TODO extra type stuff
+* `enabled_field_data_analyzed`: object - the top-level keys are the data object fieldnames, or `"_default_"`. The values are objects in the elasticsearch "fielddata" configuration format - this configuration is applied to analyzed fields that are designated columnar via the generic configuration
+* `enabled_field_data_notanalyzed`: object - as above: this configuration is applied to non-analyzed fields that are designated columnar via the generic configuration
+* `default_field_data_analyzed`: object - as above: this configuration is applied to analyzed fields that are designated not-columnar via the generic configuration
+* `default_field_data_notanalyzed`: object - as above: this configuration is applied to non-analyzed fields that are designated not-columnar via the generic configuration
 
+As an example, here is the default configuration hardwired into the platform. For more details see the appropriate elasticsearch documentation:
+
+```
+{
+	"enabled_field_data_analyzed": {
+		"_default_": {
+			"format": "fst"
+		}
+	},
+	"enabled_field_data_notanalyzed": {
+		"_default_": {
+			"format": "doc_values"
+		}
+	},
+	"default_field_data_analyzed": {
+		"_default_": {
+			"format": "disabled"
+		}
+	},
+	"default_field_data_notanalyzed": {
+		"_default_": {
+			"format": "disabled"
+		}
+	}
+}
+```
 ## temporal_service
 
 There are currently no technology overrides for the elasticsearch implementation of the temporal service.
