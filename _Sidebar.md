@@ -17,3 +17,7 @@
 * [Generic service schema configuration](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-generic-settings)
 * [Advanced service schema configuration](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides)
 
+### Repos
+
+* [Nightly builds](https://ikanow.jira.com/builds/artifact/INF-ALEPH2/JOB1/build-latestSuccessful/ikanow-aleph2.noarch.rpm)
+* [Monthly stable releases](https://ikanow.jira.com/builds/artifact/INF-ALREL/JOB1/build-latestSuccessful/ikanow-aleph2.noarch.rpm)
