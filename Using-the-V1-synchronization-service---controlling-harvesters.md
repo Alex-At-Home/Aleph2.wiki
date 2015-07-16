@@ -9,9 +9,9 @@ For each harvest technology and/or module JAR developed, use the [File Uploader]
 * The title field should be the desired V2 "path" of the JAR, described as an absolute path from the "library root", eg `/app/aleph2/library` - eg `/app/aleph2/library/harvest_tech_1.jar`
 * The first line of the description field should be the entry point, ie the class implementing `IHarvestTechnologyModule` - eg `com.ikanow.aleph2.test.example.ExampleHarvestTechnology`
   * In some cases there will be no entry point, eg libraries that just need to be in the classpath. In this case just use any string, it will be ignored but must exist.
-* The second+ lines of the description fields are copied directly into the V2 library bean (`SharedLibraryBean`)
-* If any subsequent line starts with "{" then it is treated as JSON and used as the `library_config` field of the bean. The JSON parser will keep reading until it encounters a line that doesn't start with a '"',{, or } character.
-* Optionally, the final line can be in the format: "tags: tag1, tag2, ...", and each tag is copied into the V2 library bean
+* If the next line starts with "{" then subsequent lines are treated as JSON and used as the `library_config` field of the bean. The JSON parser will keep reading until it encounters a line that doesn't start with a '"',{, or } character.
+* The remaining lines of the description fields are copied directly into the V2 library bean (`SharedLibraryBean`), except for:
+   * Optionally, the final line can be in the format: "tags: tag1, tag2, ...", and each tag is copied into the V2 library bean
 
 
 # Creating the Data Bucket
