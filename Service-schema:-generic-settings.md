@@ -58,6 +58,7 @@ See [here](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-over
 
 # Temporal schema
 
+* `time_field`: "string" - the field to use as the time (will just use the current time if not populated)
 * `grouping_time_period`: `"houly"`|`"daily"`|`"weekly"`|`"monthly"`|`"yearly"` - A string describing the time period granularity for searches
 * `exist_age_max`: "string" - duration (eg "1 year", "3 months", "60 days" before which the data is aged out of the system)
 
@@ -65,6 +66,7 @@ For example:
 
 ```
 {
+   "time_field": "@timestamp",
    "grouping_time_period": "monthly",
    "exist_age_max": "12 months"
 }
