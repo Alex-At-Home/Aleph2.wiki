@@ -40,6 +40,10 @@ As an example, here is the default configuration hardwired into the platform. Fo
     "index.indices.fielddata.cache.size": "10%" // (note, does not apply to doc values)
   },
   
+  "aliases": {
+     "my-alias-name": {} // (in this format because the {} can contain more advanced settings)
+  },
+
   // Top level mapping fields, can be against a type, _default_, or * (catch all)
   "mapping_overrides": {
   	"*": { // applied as a back-stop
