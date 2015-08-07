@@ -36,5 +36,8 @@ High priority, ie "phase 1":
 
 Medium priority, ie "phase 2":
 
-   * TODO admin registerd security for external assets
+   * Developers of external modules can request an "external" security service check against an arbitrary string (or does it have to me more structured?)
+      * When this code is executed, the security service then makes a check against the external assets, eg delegating out to LDAP (? see below) with the user credentials
+      * (Caleb pointed out that a "hybrid" LDAP/internal security might be problematic - eg how does LDAP know about users if the user/group info is inside LDAP; I think Rob said you can sync LDAP with your own internal token information - but still a preferable alternative might be to build an access module with a very simple CRUD interface that lets you add tokens and associate them with user groups, and then use that access's modules CRUD state to lookup)
+      * On assets - ideally they could be templated rules, eg "{port} > 1024", but not sure if that is possible within (say) SAML that we want to remain compatible against. You can probably work round it in any case .. eg have rules for "port<=1024", "port>1024" and then have an if statement to decide which to apply
    * All security lookups will use caches
