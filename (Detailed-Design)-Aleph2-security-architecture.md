@@ -63,8 +63,10 @@ Therefore the three main v1-related workflows would be:
    1. _The security service accesses the v1 DB (or the cache) to map the data group to a list of (user,role)s and (user group,role)s_
    1. _If the user is present, done; else use the v1 DB (or the cache) to map the user groups with appropriate roles (this is more for "w") to a list of users, done._
 * _Can a user upload a shared library object?_
-   1. xxx
+   1. _Take the user id from the shared library bean and pass it to the security service with the "admin" role (no user groups/etc here)
+   1. _The security service checks the v1 database (or cache) and checks if the user is admin, done_
 * _Can a bucket access a shared library object?_
    1. _Take the owner_id from the bucket, and the shared_library.access_rights and pass them into the security settings with an "r" role_
+   1. _As for buckets, above; except there are multiple tokens instead of 1, and they can be user groups as well as data groups (the initial data group->user group/user is not required in this case)_
 
 
