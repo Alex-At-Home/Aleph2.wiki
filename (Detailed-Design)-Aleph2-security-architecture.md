@@ -94,3 +94,26 @@ An initial outline:
    * So the general idea would be something like: by default the contexts inherit the security of the bucket they are handling, and then add an extra `getFullAccess()` call, which returns a clone of the context but with the security flag unset.
       * _(NOTE: that the point isn't to prevent the developer from making whichever calls they want, it's to make it easy for the developer to avoid accidentally opening up access in a way that would enable users to accidentally/deliberately subvert security)_
 
+### External asset protection
+
+As described above, the idea here is that harvesters and analytic modules will make lots of different types of access to the underlying OS/hardware/etc, some of which the module developer will want to "secure". These should be handled generically so that the core doesn't have to be changed every time someone thinks of a new asset.
+
+As noted above, ideally these could be complex rules, but (certainly initially) just string tokens (preferably human readable) should be fine.
+
+So the general idea would be that in some "external database" (which could be LDAP, or as mentioned above could be a simple CRUD store in Aleph2), you'd have a DB of tokens and their associated (user group, role)s and then apply authorization as in the standard case.
+
+### Moving away from the v1 management DB
+
+Longer term the desire is to remove all vestiges of the v2 management DB. 
+
+The only bit not covered by the existing core are users and user groups (communities/data groups are not part of v2 and will only be used as long as needed to ease integration with v1).
+
+The idea (subject to change, I think Rob recommended keeping some of this internally) would then be to use the LDAP/SAML data model and store all the information in there vs in a v2 data store (except for in memory caching etc).
+
+# Prioritization
+
+The priority follows the order of above design/implementation notes:
+* (Very high prio, ASAP) Get the v1/v2 sync service protected. Together with carefully-coded external technologies, this will result in a safe system.
+* (Medium prio) Protect the v2 context/data services - this will make external technology development much easier
+* (Lower prio) Add access to external assets - this is still quite important I think, the main SNC customer has mentioned this as a requirement.
+* (Not a priority at all) Ditching v1 and moving to a pure v2 environment. 
