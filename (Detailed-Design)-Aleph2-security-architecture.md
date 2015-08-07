@@ -41,3 +41,30 @@ Medium priority, ie "phase 2":
       * (Caleb pointed out that a "hybrid" LDAP/internal security might be problematic - eg how does LDAP know about users if the user/group info is inside LDAP; I think Rob said you can sync LDAP with your own internal token information - but still a preferable alternative might be to build an access module with a very simple CRUD interface that lets you add tokens and associate them with user groups, and then use that access's modules CRUD state to lookup)
       * On assets - ideally they could be templated rules, eg "{port} > 1024", but not sure if that is possible within (say) SAML that we want to remain compatible against. You can probably work round it in any case .. eg have rules for "port<=1024", "port>1024" and then have an if statement to decide which to apply
    * All security lookups will use caches
+
+# Design/im thoughts
+
+Note these are not intended to be binding, just my thoughts as I figured out the requirements:
+
+### v1/v2 integration
+
+* Accessing the underlying v1 database (the prototype used the Java driver which uses the REST API, but I don't think that's desirable), provides the following lookup types:
+   * userid -> data groups/communities and user groups, and global admin or not
+   * user group id -> list of users
+   * data group/community id -> list of (user,role) pairs and (user group,role) pairs
+      * v1 roles are: member (read only), content_publisher (read/write), moderator/owner (read/write)
+* V1 sources (ie synchronized to buckets in v2) currently can be assigned to a single data group/community only (though of course that can map to multiple users or user groups)
+* V1 shares (ie synchronized to shared library beans in v2) can be assigned to multiple user groups or data groups or communities
+* Therefore in at most 2 hops you can get from user id to the assets that need to be authenticated
+
+Therefore the three main v1-related workflows would be:
+* _Can the user read/write/create a specific bucket (ignoring hierarchical authorization)?_
+   1. _Take the user_id and the bucket.access_rights (which is a list of data groups) and pass into the security service with an "r" role_
+   1. _The security service accesses the v1 DB (or the cache) to map the data group to a list of (user,role)s and (user group,role)s_
+   1. _If the user is present, done; else use the v1 DB (or the cache) to map the user groups with appropriate roles (this is more for "w") to a list of users, done._
+* _Can a user upload a shared library object?_
+   1. xxx
+* _Can a bucket access a shared library object?_
+   1. _Take the owner_id from the bucket, and the shared_library.access_rights and pass them into the security settings with an "r" role_
+
+
