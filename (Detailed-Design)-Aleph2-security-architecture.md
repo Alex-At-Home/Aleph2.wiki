@@ -13,8 +13,8 @@ The purpose of this page is to describe the requirements for the Aleph2 security
    * For other assets route directly to an external security service (eg LDAP/SAML)
       * _Example: a harvest developer wishes to restrict access to certain parts of the file system/TCP port access to certain users (user groups?) - he protects the desired action with a token that can then be duplicated in the back-end service (eg LDAP)_
       * As a result of this requirement, the architecture should be "compliant" (whatever that means) with LDAP/SAML (?)
-   * The system should (eventually) support federation (eg users on one cluster can be assigned permissions in a different cluster)
-   * For buckets the access will be hierarchical like a file system
+* The system should (eventually) support federation (eg users on one cluster can be assigned permissions in a different cluster)
+* For buckets the access will be hierarchical like a file system
       * By default (ie unless overridden) lower level buckets will inherit their access restrictions from their parent
 
 ## Lower level requirements
