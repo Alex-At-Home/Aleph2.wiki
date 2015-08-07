@@ -42,9 +42,9 @@ Medium priority, ie "phase 2":
       * On assets - ideally they could be templated rules, eg "{port} > 1024", but not sure if that is possible within (say) SAML that we want to remain compatible against. You can probably work round it in any case .. eg have rules for "port<=1024", "port>1024" and then have an if statement to decide which to apply
    * All security lookups will use caches
 
-# Design/im thoughts
+# Design/implementation thoughts
 
-Note these are not intended to be binding, just my thoughts as I figured out the requirements:
+Note these are not intended to be binding, just my thoughts as I worked through these requirements:
 
 ### v1/v2 integration
 
@@ -69,4 +69,28 @@ Therefore the three main v1-related workflows would be:
    1. _Take the owner_id from the bucket, and the shared_library.access_rights and pass them into the security settings with an "r" role_
    1. _As for buckets, above; except there are multiple tokens instead of 1, and they can be user groups as well as data groups (the initial data group->user group/user is not required in this case)_
 
+### v2 security (still backed by the v1 management database)
+
+There's quite a lot of different cases here, obviously if we need to do some re-architecting to make security more tractable then we will.
+
+An initial outline:
+* Most non-core code interacts with the core via various context objects (IEnrichmentModuleContext, IAccessContext, IHarvestContext)
+* In most cases the context will be associated with a bucket (hence an owner_id)
+    * (Or in the case of an access context, each REST call will generally have a user associated with it, ie via the v1 cookie)
+* These contexts provide a smallish number of context-specific calls, but also the ability to access any of the underlying data services
+   * Currently the only generic interfaces common across all the data services are `ICrudService` and `IManagementCrudService`
+      * Many top-level services allow access to CRUD services - eg the shared-library/bucket/bucket-status data stores from the `CoreManagementDbService`, or the per-bucket storage in `ElasticsearchSearchIndex`.
+      * There are 2 types of CRUD service in practice:
+         * A "pure" CRUD service (eg aleph2_crud_service_mongodb), which just provides direct access to the underlying technology ... normally a given user will have read/write permissions across an entire CRUD service
+         * A "proxying" CRUD service (eg `DataBucketCrudService` in aleph2_management_db_service), where actions typically have side effects - in such cases a user will typically have access to some objects but not others
+      * In the former case, it is necessary/sufficient to protect just the access to the CRUD service itself (eg `ISearchIndexService.getCrudService`). 
+         * These will probably have to be defended on a case-by-case basis in the data service implementation, though it would be nice to come up with a generic wrapper to do it. The good news is that there aren't that many cases outside of the `CoreManagementDbService`, so it shouldn't get _too_ messy.
+      * In the latter case, the individual calls must be authorized. I put in place 2 candidate ways of handling this:
+         * There's a CRUD wrapper than enables you to attach lambdas to each different call
+         * The CRUD interface includes a `getFilteredRepo` calls that you can pass an `AuthenticationBean` into (this is currently an empty bean). What the CRUD service actually does with this depends on the CRUD implementation (currently MongoDB or Elasticsearch - both currently do nothing with it obviously)
+            * _(the `getFilteredRepo` also lets you pass in a `ProjectBean` - projects are a concept where read access to assets are restricted as if the user didn't have read permission, but actually it's just to filter unwanted data)_
+         * So the basic idea would be that the call to the CRUD service would wrap the CRUD service and also pass in the `AuthenticationBean` (in case the underlying technology can make access faster/safer using that information - not something we'd worry about for now though)
+      * I don't have any sort of plan for handling other "random" services/calls - perhaps it's not necessary because they won't typically be accessed so you can leave it up to the "external technology" developer to protect?
+   * So the general idea would be something like: by default the contexts inherit the security of the bucket they are handling, and then add an extra `getFullAccess()` call, which returns a clone of the context but with the security flag unset.
+      * _(NOTE: that the point isn't to prevent the developer from making whichever calls they want, it's to make it easy for the developer to avoid accidentally opening up access in a way that would enable users to accidentally/deliberately subvert security)_
 
