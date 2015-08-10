@@ -64,6 +64,8 @@ Note finally that a bucket can be generated with no harvest/enrichment. This can
 
 Conceptually, an "**Analytic Thread**" (`AnalyticThreadBean`) takes data from one or more populated buckets, applies arbitrary further processing via user-defined technologies (eg Hadoop, Spark, Storm, Mahout, Gephi).
 
+**Analytic Threads** will be contained the bucket corresponding to the output location of the results.
+
 Each "Analytic Thread" comprises the following:
 * The name of an "**Analytic Technology**", JVM JAR implementing `IAnalyticsTechologyModule` whose callbacks are invoked whenever a pre-defined action occurs (eg: user interaction, another analytic thread completes, a bucket obtains more data, on a regular schedule). The analytic technology will be responsible for queuing the desired analytics (defined by the remaining items on this list)
 * A set of inputs together with associated queries (in the "language" of whichever "Data Service" is being used - eg this could be "search term" queries, temporal queries, geo-spatial queries, "graph" queries etc)
@@ -92,15 +94,9 @@ In addition to its imported or analytics-derived data, "Data Buckets" will have 
 
 # Security
 
-TODO - more details needed
-
 Security in Aleph2 is delegated to a separate service, typically invoking an existing security scheme (eg Kerberos, IKANOWv1, OAuth2)
 
-The following concepts are used:
-* Each artefact (library object, bucket, analytic thread) will be tagged with a map of "user group" tokens (`String`s) to CRUD permissions. This will be encapsulated in a `AuthorizationBean`
-* A "user group" will be stored externally, and will be assumed to be a set of "user ids", also stored externally. In both cases there is assumed to be a cluster-unique representation as a `String`
-
-Another import security concept is that each bucket corresponds to an actual location in the distributed filesystem (not every directory is a bucket - though it can always be referenced as a multi-bucket - but every bucket is a directory). ACLs will be used to restrict access to file systems based on user group settings.
+The proposed security architecture is described [here](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-Aleph2-security-architecture).
 
 # Libraries
 
