@@ -65,6 +65,7 @@ Therefore the three main v1-related workflows would be:
 * _Can a user upload a shared library object?_
    1. _Take the user id from the shared library bean and pass it to the security service with the "admin" role (no user groups/etc here)
    1. _The security service checks the v1 database (or cache) and checks if the user is admin, done_
+      * _(Oh one subtlety I've just thought of is that the "config area" for shared library beans should be optionally (an on by default) secure, ie you can only see them if you have read permission. That will let people put passwords and things in there.)_
 * _Can a bucket access a shared library object?_
    1. _Take the owner_id from the bucket, and the shared_library.access_rights and pass them into the security settings with an "r" role_
    1. _As for buckets, above; except there are multiple tokens instead of 1, and they can be user groups as well as data groups (the initial data group->user group/user is not required in this case)_
