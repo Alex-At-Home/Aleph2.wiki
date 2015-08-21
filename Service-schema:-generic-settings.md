@@ -26,7 +26,15 @@ The remainder of this page describes the generic service-specific parameters.
 
 # Search index schema
 
-Search index schema has no generic configuration currently. 
+* `target_write_concurrency`: A user preference for the number of threads that will be used to write data (defaults to 1)
+* `target_index_size_mb`: A user preference for the maximum size of the index files generated (in Megabytes) (defaults to no limit)
+
+```
+{
+   "target_write_concurrency": 10,
+   "target_index_size_mb": 1000
+}
+```
 
 See [here](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides#search_index_service) for technology-specific configuration for elasticsearch.
 
