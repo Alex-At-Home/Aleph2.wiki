@@ -13,6 +13,7 @@ The following parameters go in the `technology_schema_override` sub-object of `d
 * `collide_policy`: `error`|`new_type` - (defaults to `new_type`). Elasticseach by default will error if it receives objects with inconsistent inferred schemas (Eg field "a" is first a string, then a number). If `new_type` is set, then the platform automatically generates a new type using the `type_name_or_prefix` below, eg `"type_1"`, `"type_2"`, etc
 * `type_name_or_prefix`: string - (defaults to `"data_object"` for `"collide_policy": "error"`, to `"type_"` for `"collide_policy": "new_type"`) the type used to store the objects in the given index.
 * `verbose`: `true`|`false` - if `true` then the generated elasticsearch mapping is returned when the bucket is updated.
+* `index_name_overrride`: string - (EXPERIMENTAL) points the bucket to an existing named index, vs using the built-in Aleph2-generated name
 
 More advanced:
 * `settings`: object - for each type (specified by `type_name_or_prefix`, or `"_default_"` for all types), applies the elasticsearch `settings` to the template used to generate indexes for this bucket. (See example below)
