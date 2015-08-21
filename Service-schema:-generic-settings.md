@@ -26,13 +26,19 @@ The remainder of this page describes the generic service-specific parameters.
 
 # Search index schema
 
-* `target_write_concurrency`: A user preference for the number of threads that will be used to write data (defaults to 1)
 * `target_index_size_mb`: A user preference for the maximum size of the index files generated (in Megabytes) (defaults to no limit)
-
+* `target_write_settings`: A collection of write settings, currently:
+    * `batch_max_objects`: When writing data out in batches, the (ideal) max number of objects per batch write
+    * `batch_max_size_kb`: When writing data out in batches, the (ideal) max size per batch write (in KB)
+    * `batch_flush_interval`: When writing data out in batches, the (ideal) max time between batch writes (in seconds)
+    * `target_write_concurrency`: A user preference for the number of threads that will be used to write data (defaults to 1)
 ```
 {
-   "target_write_concurrency": 10,
-   "target_index_size_mb": 1000
+   "target_index_size_mb": 1000,
+   "target_write_settings": {
+      "target_write_concurrency": 10,
+      "batch_flush_interval": 5
+   }
 }
 ```
 
