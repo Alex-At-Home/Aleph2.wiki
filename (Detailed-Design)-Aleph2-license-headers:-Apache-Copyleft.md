@@ -14,7 +14,7 @@
     * limitations under the License.
     ******************************************************************************/
 
-OR (eg if using releng, the eclipse copyright tool)
+OR (eg if using [releng, the eclipse copyright tool](https://wiki.eclipse.org/Development_Resources/How_to_Use_Eclipse_Copyright_Tool))
 
 ```
 Copyright ${date}, The IKANOW Open Source Project.
