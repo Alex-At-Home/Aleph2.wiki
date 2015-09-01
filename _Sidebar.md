@@ -18,7 +18,7 @@
 * [Advanced service schema configuration](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides)
 
 ### Repos
-* (Go to the "Artefacts" tab)
+* _(Go to the "Artefacts" tab)_
 * [Nightly builds](https://ikanow.jira.com/builds/browse/INF-ALEPH2/latest)
 * [Monthly stable releases](https://ikanow.jira.com/builds/browse/INF-ALREL/latest)
 
