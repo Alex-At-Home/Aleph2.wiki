@@ -8,7 +8,7 @@ The following steps are necessary to upgrade from the pre-RPM June release (depe
    * `mongo aleph2_data_import --eval 'db.bucket_status.remove({})'`
 * Move the existing directory out of the way:
    * `mv /opt/aleph2-home/ /opt/old-aleph2`
-* Download the RPM from the [nightly builds](https://ikanow.jira.com/builds/artifact/INF-ALEPH2/JOB1/build-latestSuccessful/ikanow-aleph2.noarch.rpm) or [monthly releases](https://ikanow.jira.com/builds/artifact/INF-ALREL/JOB1/build-latestSuccessful/ikanow-aleph2.noarch.rpm) and install
+* Download the RPM from the [nightly builds](https://ikanow.jira.com/builds/browse/INF-ALEPH2/latest) or [monthly releases](https://ikanow.jira.com/builds/browse/INF-ALREL/latest) and install (from the "Artefacts" tab)
    * (use `rpm -i --force ...`)
 * Copy the YARN config files from the old Aleph2 directory:
    * `cp /opt/old-aleph2/yarn-config/* /opt/aleph2-home/yarn-config`
@@ -32,7 +32,7 @@ The following install should take place on the API node of a v1.0+ IKANOW cluste
 
 ## Install
 
-Download the RPM from the [nightly builds](https://ikanow.jira.com/builds/artifact/INF-ALEPH2/JOB1/build-latestSuccessful/ikanow-aleph2.noarch.rpm) or [monthly releases](https://ikanow.jira.com/builds/artifact/INF-ALREL/JOB1/build-latestSuccessful/ikanow-aleph2.noarch.rpm) and install
+Download the RPM from the [nightly builds](https://ikanow.jira.com/builds/browse/INF-ALEPH2/latest) or [monthly releases](https://ikanow.jira.com/builds/browse/INF-ALREL/latest) and install (from the "Artefacts" tab)
 
 ## Post install requirements
 
