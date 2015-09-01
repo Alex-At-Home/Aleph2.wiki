@@ -19,5 +19,5 @@
 
 ### Repos
 
-* [Nightly builds](https://ikanow.jira.com/builds/artifact/INF-ALEPH2/JOB1/build-latestSuccessful/ikanow-aleph2.noarch.rpm)
-* [Monthly stable releases](https://ikanow.jira.com/builds/artifact/INF-ALREL/JOB1/build-latestSuccessful/ikanow-aleph2.noarch.rpm)
+* [Nightly builds](https://ikanow.jira.com/builds/browse/INF-ALEPH2/latest)
+* [Monthly stable releases](https://ikanow.jira.com/builds/browse/INF-ALREL/latest)
