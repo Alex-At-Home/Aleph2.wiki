@@ -14,6 +14,8 @@
 
 # Update instructions
 
+Unless specified otherwise, simply `yum update ikanow-aleph2 && service ikanow-aleph2 restart` on all nodes.
+
 ## July/Aug 2015 (v2.1/v2.2) to Sep (v2.3)
 
 TODO
