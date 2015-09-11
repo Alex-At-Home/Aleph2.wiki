@@ -1,4 +1,6 @@
-# Upgrading from the June release
+# Upgrade instructions
+
+See the [release notes page](https://github.com/IKANOW/Aleph2/wiki/Release-notes-and-update-guides)
 
 The following steps are necessary to upgrade from the pre-RPM June release (depending on the OS setup, the shell commands might require `sudo`):
 * Suspend all the V2 sources from the Source Editor UI
