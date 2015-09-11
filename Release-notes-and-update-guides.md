@@ -1,9 +1,18 @@
 # Release Notes
 
 ## Sep 2015 (v2.3) release notes
+* Wired up the "test button" of the V1 Source Editor for V2 sources (needs v1.3+ of Infinit.e)
+* Bucket deletion from the V1 Source Editor now works
+* The storage service now streams records to HDFS
+* Data in the storage and search index services now age out based on the schema specification
+* The Elasticsearch search index schema now supports size-based segmentation and user-specified concurrency
+* The security service now applies V1 access controls to library bean upload/read
+* Release of Beta/unstable analytics API
+* Improvements to the example Flume Harvester
 
 ## Aug 2015 (v2.2) release notes
-* Elasticsearch 1.7 compatibility
+* Elasticsearch 1.7 compatibility (needs v1.2+ of Infinit.e)
+* Harvest and Stream contexts now provide access to bucket and library specific databases for storing application state
 * Misc bug fixes (see github issues)
 
 ## July 2015 (v2.1) release notes
