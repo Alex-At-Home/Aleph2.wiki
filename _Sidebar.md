@@ -8,6 +8,7 @@
 
 ### Install information
 
+* [Release notes](https://github.com/IKANOW/Aleph2/wiki/Release-notes-and-update-guides)
 * [Installation from RPM](https://github.com/IKANOW/Aleph2/wiki/Aleph2-installation)
 * [Advanced Configuration](https://github.com/IKANOW/Aleph2/wiki/Aleph2:-configuration-reference)
 
