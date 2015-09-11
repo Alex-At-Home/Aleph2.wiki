@@ -27,6 +27,8 @@
 
 Unless specified otherwise, simply `yum update ikanow-aleph2 && service ikanow-aleph2 restart` on all nodes.
 
+If a v1/Infinit.e upgrade is required, this can be performed with `yum update infinit.e-config infinit.e-processing-engine infinit.e-interface-engine infinit.e-record-engine` for legacy clusters, or `yum update ikanow-config ikanow-processing-engine ikanow-interface-engine ikanow-record-engine` for newer clusters.
+
 ## July/Aug 2015 (v2.1/v2.2) to Sep (v2.3)
 
 A bug in v2.1 meant that buckets' file system layout in HDFS was wrong. Therefore after upgrading to the new version (preferably before restarting the service), the following script should be run (as root/use sudo):
