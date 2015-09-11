@@ -1,0 +1,19 @@
+This page contains a list of versions known to work with the current version of Aleph2.
+
+In some cases the software will be compatible against other versions (it is noted when this is known one way or the other), in some cases it will require changing the versions in Maven and rebuilding, and in some cases it will not be possible at all.
+
+## August 2015 (v2.3)
+
+* Elasticsearch 1.7
+   * _(tested but not exhaustively vs 1.4)_
+* HDP 2.2 (or any CDH version satisfying the following)
+   * Hadoop 2.6.0
+   * Storm 0.9.3
+   * Kafka 0.8 (2.11 scala)
+   * Zookeeper *
+   * Flume 2.2
+* MongoDB 2.4-2.6
+* Infinit.e 1.3
+   * _(v1.2 will work except for the test source button)_
+* Tomcat7
+* Java JRE 8.x
