@@ -8,7 +8,7 @@ In some cases the software will be compatible against other versions (it is note
    * _(tested but not exhaustively vs 1.4)_
 * HDP 2.2 (or any CDH version satisfying the following)
    * Hadoop 2.6.0
-   * HDFS 2.6.0 (**required**)
+   * HDFS 2.6.0
    * Storm 0.9.3 (currently **required** though will become optional from v2.4+)
    * Kafka 0.8 (2.11 scala) (**required**)
    * Zookeeper (**required**)
