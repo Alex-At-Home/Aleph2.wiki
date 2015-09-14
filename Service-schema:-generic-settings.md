@@ -27,11 +27,8 @@ The remainder of this page describes the generic service-specific parameters.
 # Search index schema
 
 * `target_index_size_mb`: A user preference for the maximum size of the index files generated (in Megabytes) (defaults to no limit)
-* `target_write_settings`: A collection of write settings, currently:
-    * `batch_max_objects`: When writing data out in batches, the (ideal) max number of objects per batch write
-    * `batch_max_size_kb`: When writing data out in batches, the (ideal) max size per batch write (in KB)
-    * `batch_flush_interval`: When writing data out in batches, the (ideal) max time between batch writes (in seconds)
-    * `target_write_concurrency`: A user preference for the number of threads that will be used to write data (defaults to 1)
+* `target_write_settings`: A collection of write settings described below under "generic writer configuration" 
+
 ```
 {
    "target_index_size_mb": 1000,
@@ -90,26 +87,57 @@ See [here](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-over
 
 # Storage schema
 
-_(NOTE: not currently implemented)_
+The storage schema consists of 3 identical sub-schema, for each of 3 different stages of a data object ETL lifecycle:
+* `raw` - the object as it is received from the external harvester
+* `json` - the object after it has been converted into a JSON object, but before any enrichment has occurred
+* `processed` - the object after all enrichment processes have been completed (eg including transforms, annotations etc)
 
-The storage schema consists of 2 basic parameters:
-* `*_grouping_time_period` (`"houly"`|`"daily"`|`"weekly"`|`"monthly"`|`"yearly"`), which defines the granularity of the directories in which data objects are stored
-* `*_exist_age_max` (string), which defines how long before data objects are aged out
-
-For each of 3 different stages of a data object ETL lifecycle:
-* `raw*` - the object as it is received from the external harvester
-* `json*` - the object after it has been converted into a JSON object, but before any enrichment has occurred
-* `processed*` - the object after all enrichment processes have been completed (eg including transforms, annotations etc)
+The 3 sub-schemas have the following parameters:
+* `grouping_time_period` (`"houly"`|`"daily"`|`"weekly"`|`"monthly"`|`"yearly"`), which defines the granularity of the directories in which data objects are stored
+* `exist_age_max` (string), which defines how long before data objects are aged out
+* `codec` (string, optional) the compression codec - defaults to none, other supported values are: `gz` or `gzip`, `sz` or `snappy`, `fr.sz` or `snappy_framed`
+* (Not available in the August 2015 release) `target_write_settings` - a generic writer object described below
 
 For example:
 
 ```
 {
-   "raw_grouping_time_period": "yearly",
-   "raw_exists_age_max": "5 years",
-   "json_grouping_time_period": "monthly",
-   "json_exists_age_max": "1 year",
-   "processed_grouping_time_period": "weekly",
-   "processed_exists_age_max": "30 days"
+   "enabled": true,
+   "raw": {
+      "grouping_time_period": "yearly",
+      "exists_age_max": "5 years"
+   },
+   "json": {
+      "grouping_time_period": "monthly",
+      "exists_age_max": "1 year",
+      "codec": "gz"
+   },
+   "processed": {
+      "codec": "snappy_framed"
+   }
 }
 ```
+
+# Generic writer configuration
+
+Any schema that supports bulk write (currently `search_index_service` and `storage_service`) supports a set of generic write options, normally under the fieldname ``:
+ * `batch_max_objects`: When writing data out in batches, the (ideal) max number of objects per batch write
+ * `batch_max_size_kb`: When writing data out in batches, the (ideal) max size per batch write (in KB)
+ * `batch_flush_interval`: When writing data out in batches, the (ideal) max time between batch writes (in seconds)
+ * `target_write_concurrency`: A user preference for the number of threads that will be used to write data (defaults to 1)
+
+eg
+```
+{
+//...
+   "target_write_settings": {
+      "batch_max_size_kb": 10000000,
+      "batch_max_objects": 10000,
+      "target_write_concurrency": 10,
+      "batch_flush_interval": 300
+   }
+//...
+}
+```
+
+The defaults depend on the specific technology and service.
