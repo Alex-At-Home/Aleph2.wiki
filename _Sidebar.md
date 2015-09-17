@@ -18,6 +18,7 @@
 * [Create buckets from V1 sources](https://github.com/IKANOW/Aleph2/wiki/Using-the-V1-synchronization-service---controlling-harvesters)
 * [Generic service schema configuration](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-generic-settings)
 * [Advanced service schema configuration](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides)
+* [Connecting locally to a cluster](https://github.com/IKANOW/Aleph2/wiki/Connecting-to-a-Local-Node-(for-developers))
 
 ### Repos
 * _(Go to the "Artefacts" tab)_
