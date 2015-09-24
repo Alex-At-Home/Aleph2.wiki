@@ -4,47 +4,49 @@ This is specifically how to get the v1 sync service running locally, pointed at 
 
 The project you want to run is com.ikanow.aleph2.data_import_manager.modules.DataImportManagerModule with a single arg pointing to a config file.  The config file needs to look something like:
 
-`# SERVICES`
-`service.CoreDistributedServices.interface=com.ikanow.aleph2.distributed_services.services.ICoreDistributedServices`
-`service.CoreDistributedServices.service=com.ikanow.aleph2.distributed_services.services.CoreDistributedServices`
-`service.StorageService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.IStorageService`
-`service.StorageService.service=com.ikanow.aleph2.storage_service_hdfs.services.HdfsStorageService`
-`service.ManagementDbService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.IManagementDbService`
-`service.ManagementDbService.service=com.ikanow.aleph2.management_db.mongodb.services.MongoDbManagementDbService`
-`service.CoreManagementDbService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.IManagementDbService`
-`service.CoreManagementDbService.service=com.ikanow.aleph2.management_db.services.CoreManagementDbService`
-`service.SearchIndexService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.ISearchIndexService`
-`service.SearchIndexService.service=com.ikanow.aleph2.search_service.elasticsearch.services.ElasticsearchIndexService`
-`service.TemporalService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.ITemporalService`
-`service.TemporalService.service=com.ikanow.aleph2.search_service.elasticsearch.services.ElasticsearchIndexService`
-`service.ColumnarService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.IColumnarService`
-`service.ColumnarService.service=com.ikanow.aleph2.search_service.elasticsearch.services.ElasticsearchIndexService`
-`service.SecurityService.interface=com.ikanow.aleph2.data_model.interfaces.shared_services.ISecurityService`
-`service.SecurityService.service=com.ikanow.aleph2.data_model.interfaces.shared_services.MockSecurityService`
+```
+# SERVICES
+service.CoreDistributedServices.interface=com.ikanow.aleph2.distributed_services.services.ICoreDistributedServices
+service.CoreDistributedServices.service=com.ikanow.aleph2.distributed_services.services.CoreDistributedServices
+service.StorageService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.IStorageService
+service.StorageService.service=com.ikanow.aleph2.storage_service_hdfs.services.HdfsStorageService
+service.ManagementDbService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.IManagementDbService
+service.ManagementDbService.service=com.ikanow.aleph2.management_db.mongodb.services.MongoDbManagementDbService
+service.CoreManagementDbService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.IManagementDbService
+service.CoreManagementDbService.service=com.ikanow.aleph2.management_db.services.CoreManagementDbService
+service.SearchIndexService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.ISearchIndexService
+service.SearchIndexService.service=com.ikanow.aleph2.search_service.elasticsearch.services.ElasticsearchIndexService
+service.TemporalService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.ITemporalService
+service.TemporalService.service=com.ikanow.aleph2.search_service.elasticsearch.services.ElasticsearchIndexService
+service.ColumnarService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.IColumnarService
+service.ColumnarService.service=com.ikanow.aleph2.search_service.elasticsearch.services.ElasticsearchIndexService
+service.SecurityService.interface=com.ikanow.aleph2.data_model.interfaces.shared_services.ISecurityService
+service.SecurityService.service=com.ikanow.aleph2.data_model.interfaces.shared_services.MockSecurityService
 
-`# CONFIG`
-`# GLOBALS`
-`# REPLACE THESE WITH FOLDERS ON YOUR LOCAL SYSTEM`
-`globals.local_root_dir=C:/Users/Burch/Desktop/v2_dev_config/`
-`globals.local_yarn_config_dir=C:/Users/Burch/Desktop/v2_dev_config/yarn-config/`
-`globals.local_cached_jar_dir=C:/Users/Burch/Desktop/v2_dev_config/cached-jars/`
+# CONFIG
+# GLOBALS
+# REPLACE THESE WITH FOLDERS ON YOUR LOCAL SYSTEM
+globals.local_root_dir=C:/Users/Burch/Desktop/v2_dev_config/
+globals.local_yarn_config_dir=C:/Users/Burch/Desktop/v2_dev_config/yarn-config/
+globals.local_cached_jar_dir=C:/Users/Burch/Desktop/v2_dev_config/cached-jars/
 
-`# MANAGEMENT DB:`
-`MongoDbManagementDbService.mongodb_connection=YOUR_MONGO_ADDRESS:PORT`
-`MongoDbManagementDbService.v1_enabled=true`
+# MANAGEMENT DB:
+MongoDbManagementDbService.mongodb_connection=YOUR_MONGO_ADDRESS:PORT
+MongoDbManagementDbService.v1_enabled=true
 
-`# CORE DISTRIBUTED SERVICES`
-`CoreDistributedServices.application_name=DataImportManager`
-`CoreDistributedServices.application_port.DataImportManager=2252`
+# CORE DISTRIBUTED SERVICES
+CoreDistributedServices.application_name=DataImportManager
+CoreDistributedServices.application_port.DataImportManager=2252
 
-`# SEARCH INDEX`
-`ElasticsearchCrudService.elasticsearch_connection=YOUR_ES_ADDRESS:PORT`
-`#(use whatever cluster name is running at "elasticsearch_connection")`
+# SEARCH INDEX`
+ElasticsearchCrudService.elasticsearch_connection=YOUR_ES_ADDRESS:PORT
+#(use whatever cluster name is running at "elasticsearch_connection")
 
-`# DATA IMPORT MANAGER:`
-`DataImportManager.harvest_enabled=true`
-`DataImportManager.streaming_enrichment_enabled=true`
-`DataImportManager.batch_enrichment_enabled=false`
+# DATA IMPORT MANAGER:
+DataImportManager.harvest_enabled=true
+DataImportManager.streaming_enrichment_enabled=true
+DataImportManager.batch_enrichment_enabled=false
+```
 
 3 Things to note:
 1. ES address of your cluster ElasticsearchCrudService.elasticsearch_connection
