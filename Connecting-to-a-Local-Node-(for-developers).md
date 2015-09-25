@@ -58,9 +58,13 @@ DataImportManager.batch_enrichment_enabled=false
 
 For step 3, create this file structure locally, and point to it.  Additionally you need to create an additional /lib/ folder and drop all the nightly jar files into it (remove data_import_manager, security_service, analytic_service)
 
-`{somewhere_on_my_pc}/cached-jars/ == empty folder`
-`{somewhere_on_my_pc}/lib/  == nightly libs minus 3 mentioned`
-`{somewhere_on_my_pc}/yarn-config/ == config from local cluster (/opt/aleph2-home/yarn-config/)`
-`{somewhere_on_my_pc}/my_config_file.properties == see above`
+* `{somewhere_on_my_pc}/cached-jars/ == empty folder`
+* `{somewhere_on_my_pc}/lib/  == nightly libs minus 3 mentioned`
+* `{somewhere_on_my_pc}/yarn-config/ == config from local cluster (/opt/aleph2-home/yarn-config/)`
+* `{somewhere_on_my_pc}/my_config_file.properties == see above`
 
-Once you've got your filesys all setup like this and the properties file created, you should be able to run the sync service as I mentioned above "com.ikanow.aleph2.data_import_manager.modules.DataImportManagerModule {somewhere_on_my_pc}/my_config_file.properties"  Make sure the sync service isn't running on your nodes (as only 1 can be running currently).  Now when you create/modify any buckets on your cluster, you can debug the sync service locally.
+Once you've got your filesys all setup like this and the properties file created, you should be able to run the sync service as I mentioned above `com.ikanow.aleph2.data_import_manager.modules.DataImportManagerModule {somewhere_on_my_pc}/my_config_file.properties`  
+
+Make sure the sync service isn't running on your nodes (as only 1 can be running currently).  
+
+Now when you create/modify any buckets on your cluster, you can debug the sync service locally.
