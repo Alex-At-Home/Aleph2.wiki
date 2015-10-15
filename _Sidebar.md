@@ -5,6 +5,7 @@
 * [Home](https://github.com/IKANOW/Aleph2/wiki)
 * [Aleph2 basic concepts](https://github.com/IKANOW/Aleph2/wiki/Aleph2-basic-concepts)
 * [Aleph2 top level design diagrams](https://github.com/IKANOW/Aleph2/wiki/Aleph2:-top-level-architecture-diagrams)
+* [Aleph2 data model javadocs](http://ikanow.github.io/Aleph2/)
 
 ### Install information
 
