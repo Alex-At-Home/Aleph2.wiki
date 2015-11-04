@@ -4,9 +4,9 @@ Each element in `bucket.data_schema`, in addition to the generic fields (describ
 
 This section describes the formats used so far. Note that typically these fields can be configured per bucket or globally - the specifics are case-by-case and are described below.
 
-# Elasticsearch - search_index_service, temporal_service, columnar_service
+# Elasticsearch - search_index_schema, temporal_schema, columnar_schema
 
-## search_index_service
+## search_index_schema
 
 The following parameters go in the `technology_schema_override` sub-object of `data_schema.search_index_service`. Note that these objects can also be specified globally in the properties file, using the format `ElasticsearchIndexService.search_technology_override.<fields>=<value>`
 
@@ -90,7 +90,7 @@ As an example, here is the default configuration hardwired into the platform. Fo
 }
 ```
 
-## columnar_service
+## columnar_schema
 
 * `enabled_field_data_analyzed`: object - the top-level keys are the data object fieldnames, or `"_default_"`. The values are objects in the elasticsearch "fielddata" configuration format - this configuration is applied to analyzed fields that are designated columnar via the generic configuration
 * `enabled_field_data_notanalyzed`: object - as above: this configuration is applied to non-analyzed fields that are designated columnar via the generic configuration
@@ -123,6 +123,6 @@ As an example, here is the default configuration hardwired into the platform. Fo
 	}
 }
 ```
-## temporal_service
+## temporal_schema
 
 There are currently no technology overrides for the elasticsearch implementation of the temporal service.
