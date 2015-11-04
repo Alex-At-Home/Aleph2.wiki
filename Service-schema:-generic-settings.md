@@ -30,7 +30,7 @@ The remainder of this page describes the generic service-specific parameters.
 * `target_write_settings`: A collection of write settings described below under "generic writer configuration" 
 
 ```
-{
+"search_index_schema": {
    "target_index_size_mb": 1000,
    "target_write_settings": {
       "target_write_concurrency": 10,
@@ -57,7 +57,7 @@ The exclude list is similar but will preclude fields that otherwise would be tre
 For example:
 
 ```
-{
+"columnar_schema": {
    "field_include_list": [ "@timestamp", "other_date" ],
    "field_type_include_list": [ "string", "number" ],
    "field_exclude_pattern_list": [ "nested_object.**.high_volume_low_value.*" ],
@@ -76,7 +76,7 @@ See [here](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-over
 For example:
 
 ```
-{
+"temporal_schema": {
    "time_field": "@timestamp",
    "grouping_time_period": "monthly",
    "exist_age_max": "12 months"
@@ -101,7 +101,7 @@ The 3 sub-schemas have the following parameters:
 For example:
 
 ```
-{
+"storage_schema": {
    "enabled": true,
    "raw": {
       "grouping_time_period": "yearly",
