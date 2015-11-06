@@ -21,8 +21,8 @@ More advanced:
 * `aliases`: object - for each type (specified by `type_name_or_prefix`, or `"_default_"` for all types), applies the elasticsearch `aliases` to the template used to generate indexes for this bucket. (See example below) 
 * `mappings` and `mapping_overrides`: the difference between the 2 is that the entire object from `mappings` overwrites any defaults, whereas fields are copied from `mapping_overrides` field by field, and where the field is not specified, the default value is used
    * `mappings`: object - for each type (specified by `type_name_or_prefix`, or `"_default_"` for all types), applies the elasticsearch `mapping` to the template used to generate indexes for this bucket. (See example below) 
-      * (Note that only the `mappings` object from the type specified in `type_name_or_prefix` is used, or `_default_` if none specified)
-   * `mapping_overrides`: object (as above, specified per type/"_default_") - allows users to specify top-level fields to be applied to the template used to generated indexes for this bucket (see example below).
+      * (Note that only the `mappings` object from the type specified in `type_name_or_prefix` is used, or `"_default_"` if none specified)
+   * `mapping_overrides`: object (as above, specified per type/"`_default_`") - allows users to specify top-level fields to be applied to the template used to generated indexes for this bucket (see example below).
 
 Note that the index name generated is in the format:
 * `<bucket-name-summary>_<uuid>` or `<bucket-name-summary>_<uuid>_<dateformat>`, where:
