@@ -22,6 +22,10 @@ service.ColumnarService.interface=com.ikanow.aleph2.data_model.interfaces.data_s
 service.ColumnarService.service=com.ikanow.aleph2.search_service.elasticsearch.services.ElasticsearchIndexService
 service.SecurityService.interface=com.ikanow.aleph2.data_model.interfaces.shared_services.ISecurityService
 service.SecurityService.service=com.ikanow.aleph2.data_model.interfaces.shared_services.MockSecurityService
+service.StreamingEnrichmentService.interface=com.ikanow.aleph2.data_model.interfaces.data_analytics.IAnalyticsTechnologyService
+service.StreamingEnrichmentService.service=com.ikanow.aleph2.analytics.storm.services.StormAnalyticTechnologyService
+service.BatchEnrichmentService.interface=com.ikanow.aleph2.data_model.interfaces.data_analytics.IAnalyticsTechnologyService
+service.BatchEnrichmentService.service=com.ikanow.aleph2.analytics.hadoop.services.HadoopTechnologyService
 
 # CONFIG
 # GLOBALS
@@ -56,10 +60,10 @@ DataImportManager.batch_enrichment_enabled=false
 
 3. Local globals folder globals.local_root_dir, globals.local_yarn_config_dir, globals.local_cached_jar_dir
 
-For step 3, create this file structure locally, and point to it.  Additionally you need to create an additional /lib/ folder and drop all the nightly jar files into it (remove data_import_manager, security_service, analytic_service)
+For step 3, create this file structure locally, and point to it.  Additionally you need to create an additional /lib/ folder and drop all the nightly jar files into it (previously I suggested you need to remove some of the libs, but I do not believe this to be the case anymore)
 
 * `{somewhere_on_my_pc}/cached-jars/ == empty folder`
-* `{somewhere_on_my_pc}/lib/  == nightly libs minus 3 mentioned`
+* `{somewhere_on_my_pc}/lib/  == nightly libs`
 * `{somewhere_on_my_pc}/yarn-config/ == config from local cluster (/opt/aleph2-home/yarn-config/)`
 * `{somewhere_on_my_pc}/my_config_file.properties == see above`
 
