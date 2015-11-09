@@ -69,6 +69,9 @@ For step 3, create this file structure locally, and point to it.  Additionally y
 
 Once you've got your filesys all setup like this and the properties file created, you should be able to run the sync service as I mentioned above `com.ikanow.aleph2.data_import_manager.modules.DataImportManagerModule {somewhere_on_my_pc}/my_config_file.properties`  
 
+Additionally: if you are using eclipse to run the DIM, you need to add all the other aleph2_* projects to the classpath of your running application AND explicitly reference the storm dependencies jar in `{somewhere_on_my_pc}/lib/aleph2_storm_dependencies-*` to force it to pull in the required storm libs required for submitting jobs to storm (if you need to test this).  See attached image for an example. ![example DIM classpath](http://i.imgur.com/mJ2qgSD.png)
+
+
 Make sure the sync service isn't running on your nodes (as only 1 can be running currently).  
 
 Now when you create/modify any buckets on your cluster, you can debug the sync service locally.
