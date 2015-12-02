@@ -5,7 +5,7 @@ This page describes the built-in role templates used in Aleph2, and will also se
 ## The Permission string
 The permission string is comprised of the security asset name, an action and the security asset's id or name.
 
-<security_asset>:<action>:<id>
+`<security_asset>:<action>:<id>`
 
 A wildcard character "*" can be used for each one of the parts of the permission string and will allow for all specific values.
 
