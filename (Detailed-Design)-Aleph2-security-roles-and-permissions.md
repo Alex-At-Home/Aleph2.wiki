@@ -28,7 +28,7 @@ The principal name is added as a role.
 * ```community:[read|write|read,write|*]:<community id>```
 * ```source:[read|write|read,write|*]:<source id>```
 
-## Built-in roles - V1: 
+## Built-in roles - V1
 The principal name is added as a role.
 
 # Custom roles and permissions
