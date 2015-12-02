@@ -10,26 +10,26 @@ A wildcard character "*" can be used for each one of the parts of the permission
 
 _Please note that role names are just used as a simple value string._
 
-# Built-in roles and permissions: core
-## Built-in permissions: core
+# Built-in roles and permissions - core
+## Built-in permissions - core
 
 * ```DataBucketBean:[read|write|read,write|*]:<id>```
 * ```DataBucketBean:[read|write|read,write|*]:<full_name - '/' is replaced with ':'>```
 * ```SharedLibraryBean:[read|write|read,write|*]:<source id>```
 * ```SharedLibraryBean:[read|write|read,write|*]:<path - '/' is replaced with ':'>```
 
-## Built-in roles: Core: 
+## Built-in roles - core: 
 The principal name is added as a role.
 
-# Built-in roles and permissions: V1
-## Built in permissions: V1
+# Built-in roles and permissions - V1
+## Built in permissions - V1
 
 * ```community:[read|write|read,write|*]:<community id>```
 * ```source:[read|write|read,write|*]:<source id>```
 
-## Built-in roles: Core: 
+## Built-in roles - V1: 
 The principal name is added as a role.
 
-# Custom roles
+# Custom roles and permissions
 
 (None yet)
