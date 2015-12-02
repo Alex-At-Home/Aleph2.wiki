@@ -8,6 +8,7 @@ This page describes the built-in role templates used in Aleph2, and will also se
 * ```DataBucketBean:[read|write|read,write|*]:<full_name - '/' is replaced with ':'>```
 * ```SharedLibraryBean:[read|write|read,write|*]:<source id>```
 * ```SharedLibraryBean:[read|write|read,write|*]:<path - '/' is replaced with ':'>```
+
 # Built in roles: V1
 
 * ```community:[read|write|read,write|*]:<community id>```
