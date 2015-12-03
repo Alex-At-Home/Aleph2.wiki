@@ -14,13 +14,13 @@ _Please note that role names are just used as a simple value string._
 # Built-in roles and permissions - core
 ## Built-in permissions - core
 
-* ```DataBucketBean:[read|write|read,write|*]:<id>```
+* ```DataBucketBean:[read|write|read,write|*]:<_id field>```
 * ```DataBucketBean:[read|write|read,write|*]:<full_name - '/' is replaced with ':'>```
-* ```SharedLibraryBean:[read|write|read,write|*]:<source id>```
+* ```SharedLibraryBean:[read|write|read,write|*]:<_id field>```
 * ```SharedLibraryBean:[read|write|read,write|*]:<path - '/' is replaced with ':'>```
 
 ## Built-in roles - core: 
-The principal name is added as a role.
+* The principal name is added as a role.
 
 # Built-in roles and permissions - V1
 ## Built in permissions - V1
@@ -29,7 +29,7 @@ The principal name is added as a role.
 * ```source:[read|write|read,write|*]:<source id>```
 
 ## Built-in roles - V1
-The principal name is added as a role.
+* The principal name is added as a role.
 
 # Custom roles and permissions
 
