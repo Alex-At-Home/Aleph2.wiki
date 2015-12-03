@@ -20,7 +20,8 @@ _Please note that role names are just used as a simple value string._
 * ```SharedLibraryBean:[read|write|read,write|*]:<path - '/' is replaced with ':'>```
 
 ## Built-in roles - core: 
-* The principal name is added as a role.
+* The principal name is added as a role (eg "social.person._id" for v1).
+* The string "admin" is added as a role for admin users (eg currently based on v1 authentication)
 
 # Built-in roles and permissions - V1
 ## Built in permissions - V1
@@ -29,7 +30,7 @@ _Please note that role names are just used as a simple value string._
 * ```source:[read|write|read,write|*]:<source id>```
 
 ## Built-in roles - V1
-* The principal name is added as a role.
+* (as noted under core roles, "social.person._id" is used as the principal when v1 authentication is used)
 
 # Custom roles and permissions
 
