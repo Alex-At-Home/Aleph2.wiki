@@ -85,6 +85,14 @@ For example:
 
 See [here](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides#temporal_service) for technology-specific configuration for elasticsearch.
 
+# Document schema
+
+* `deduplication_policy`: one of `"leave"`, `"update"`, `"overwrite"`, `"custom"`, `"custom_update"`; described further [in the javadocs](http://ikanow.github.io/Aleph2/)
+   * (if this is left blank but `deduplication_fields` is specified, then defaults to `"leave"`, else performs no deduplication)
+* `deduplication_fields`: an array of fields that defines a unique key for the document (on which deduplication occurs). Partial keys are supported, however if a document has no matching fields it is discarded. If not specified (but `deduplication_policy` is set), then defaults to `[ "_id" ]`
+* `deduplication_contexts`: an array of bucket paths (including globs) that defines all the buckets over which deduplication occurs (eg `[ "/bucket/harvest_set_*/deduplication_set_1/**", ""/bucket/analytics_set_*/deduplication_set_1/**"" ]`. Note odd behavior can result if the different buckets all have different `deduplication_contexts`
+   * Defaults to just the bucket being processed
+
 # Storage schema
 
 The storage schema consists of 3 identical sub-schema, for each of 3 different stages of a data object ETL lifecycle:
