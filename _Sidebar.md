@@ -23,6 +23,7 @@
 * [Generic service schema configuration](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-generic-settings)
 * [Advanced service schema configuration](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides)
 * [Connecting locally to a cluster](https://github.com/IKANOW/Aleph2/wiki/Connecting-to-a-Local-Node-(for-developers))
+* [Examples and Utilities](https://github.com/IKANOW/Aleph2-examples/wiki)
 
 ### Repos
 * _(Go to the "Artefacts" tab)_
