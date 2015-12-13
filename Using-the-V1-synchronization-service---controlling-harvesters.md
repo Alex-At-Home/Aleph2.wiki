@@ -35,8 +35,8 @@ The following should be noted during this configuration activity:
    * Currently only `streaming_enrichment_topology` and `batch_enrichment_configs` are available:
       * Streaming enrichment can be enabled by changing `master_enrichment_type` from `"none"` to `"streaming"`.
       * If the `streaming_enrichment_topology.enabled` is set to `false` then a default topology that takes data objects emitted from the harvesters and sends them to the enabled services (See below). If it is set to `true` then the topology pointed to by the "library names or ids" field is used instead.
-* Automatic output to elasticsearch can be enabled via adding `"data_schema": { "search_index_schema": { "enabled": true, /*...*/ } }` to the bucket. To add temporal and columnar support, add `"temporal_schema": { "enabled": true, /*...*/ } }` and/or `"columnar_schema": { "enabled": true, /*...*/ } }` also.
       * Batch enrichment can be enabled by changing `master_enrichment_type` from `"none"` to `"batch"`.
+* Automatic output to elasticsearch can be enabled via adding `"data_schema": { "search_index_schema": { "enabled": true, /*...*/ } }` to the bucket. To add temporal and columnar support, add `"temporal_schema": { "enabled": true, /*...*/ } }` and/or `"columnar_schema": { "enabled": true, /*...*/ } }` also.
 
 Once complete, hit publish in the Source Editor to load into V2.
 
