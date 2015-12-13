@@ -11,6 +11,7 @@
    * `CoreDistributedServices.zookeeper_connection` - defaults to "localhost:2181" 
    * `CoreDistributedServices.zookeeper_connection` - for Kafka defaults to "localhost:6667" 
    * `CoreDistributedServices.application_name` - "DataImportManager", "DataAnalyticsManager", "AccessManager" etc (or null for transient nodes such as external harvest processes)
+   * `CoreDistributedServices.application_port.<application_name>` - for the applications defined using the above parameter, the server port number to sit on (eg `2252` for "DataImportManager")
 
 * MongoDB Management DB
    * `service.ManagementDbService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.shared_services.IManagementDbService`
@@ -34,5 +35,28 @@
    * `service.CoreManagementDbService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.shared_services.IManagementDbService`
    * `service.CoreManagementDbService.service` - should always be `com.ikanow.aleph2.management_db.services.CoreManagementDbService`
 
+* Security Service
+  * `service.SecurityService.interface`- should always be `com.ikanow.aleph2.data_model.interfaces.shared_services.ISecurityService`
+  * `service.SecurityService.service` - the technology service that provides user authentication and authorization, options: "com.ikanow.aleph2.security.service.IkanowV1SecurityService"
+
+* Document Service
+  * `service.DocumentService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.data_services.IDocumentService`
+  * `service.DocumentService.service` - the technology service that provides document-oriented storage, options: "com.ikanow.aleph2.search_service.elasticsearch.services.ElasticsearchIndexService"
+  * An additional "v1" document service that provides read only access to documents in v1 format stored in MongoDB can be provided with the following 2 lines:
+    * `service.V1DocumentService.interface=com.ikanow.aleph2.data_model.interfaces.data_services.IDocumentService`
+    * `service.V1DocumentService.service=com.ikanow.aleph2.v1.document_db.services.V1DocumentDbService`
+
+* Enrichment services:
+  * `service.BatchEnrichmentService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.data_analytics.IAnalyticsTechnologyService`
+  * `service.BatchEnrichmentService.service` - The technology service that provides batch enrichment to harvesters, can be: "com.ikanow.aleph2.analytics.hadoop.services.HadoopTechnologyService" (can use `analytic_technology_name_or_id`:`BatchEnrichmentService` in analytic jobs)
+  * `service.StreamingEnrichmentService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.data_analytics.IAnalyticsTechnologyService`
+  *  `service.StreamingEnrichmentService.service` - The technology service that provides batch enrichment to harvesters, can be: "com.ikanow.aleph2.analytics.storm.services.StormAnalyticTechnologyService" (can use `analytic_technology_name_or_id`:`StreamingEnrichmentService` in analytic jobs)
+
+
 * MongoDB CRUD service
   * `MockMongoDbCrudServiceFactory.one_per_thread`: defaults to false: get a separate mock MongoDB instance per thread - useful for unit testing where each test might run on a different thread. To use within a multi-threaded test, set to false instead.
+
+* Data Import Manager
+  * `DataImportManager.harvest_enabled` - whether this data import manager supports harvest orchestration (default `true`)
+  * `DataImportManager.analytics_enabled` - whether this data import manager supports analytics orchestration (default `false`)
+  * `DataImportManager.governance_enabled` - whether this data import manager supports data governance, eg deletion based on age (default `true`)
