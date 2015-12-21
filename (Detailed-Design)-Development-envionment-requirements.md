@@ -8,7 +8,7 @@ This page is just a list of any non-standard setup that is required to build the
 
 # Eclipse setup
 
-* JAVA_HOME needs to point to a JDK8 (And then after restarting eclipse, you may need to Maven>Update project to make errors go away)
+* JAVA_HOME needs to point to a JDK8 (And then after restarting eclipse, you may need to Maven>Update project to make errors go away) (the error you will see is "Missing jdk.tools.jar")
 * Install EclEmma (And then after restarting eclipse, you may need to Maven>Update project to make errors go away)
 
 # Windows specific
