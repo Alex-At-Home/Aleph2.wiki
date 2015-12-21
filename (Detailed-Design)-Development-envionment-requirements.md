@@ -28,17 +28,12 @@ Here's an example script that builds the code, tests the code, and then creates 
 
     # (set PROJ_HOME)
 
-    cd $PROJ_HOME/Aleph2/aleph2_data_model
-    mvn install
-
-    cd $PROJ_HOME/Aleph2/aleph2_core_distributed_services_library
-    mvn install
-
-    cd $PROJ_HOME/Aleph2-contrib
-    mvn install
-
     cd $PROJ_HOME/Aleph2
-    mvn install    
+    $M2_HOME/bin/mvn clean install -f dependency_pom.xml -DskipTests=true
+    cd $PROJ_HOME/Aleph2-contrib
+    $M2_HOME/bin/mvn clean install -Dmaven.test.skip=true
+    cd $PROJ_HOME/Aleph2
+    $M2_HOME/bin/mvn clean install -Dmaven.test.skip=true
 
 ### Create deployable JARs
 
