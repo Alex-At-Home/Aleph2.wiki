@@ -12,6 +12,7 @@ This is the top-level "analytic bucket" JSON:
 ```
 {
    "analytic_thread": {
+      "enabled": true|false,
       "trigger_config": { ... },
       "jobs": [
          { ... },
@@ -30,5 +31,32 @@ Analytic buckets (ie buckets containing an analytic thread) can be in one of thr
 * *Suspended*: when the containing buckets is suspended, no jobs will be active (and running jobs will be stopped as soon as possible)
 * *Published*: Batch jobs are ready to run but have not yet been triggered so are inactive. Note that streaming jobs are always active once the bucket is published
 * *Activated*: The bucket triggers have fired, so one or more of the batch jobs might be active. The actual job-level active/inactive status is a function of each job's dependencies. Once no jobs are inactive, the bucket status moves back to "Published".
+
+The remainder of this page describes batch jobs, streaming jobs, and triggers.
+
+# Simple Triggers
+
+Triggers are important because they control when jobs run. They can be very simple or very complicated. This section focuses on simple triggers, the more complex cases are covered in a later section.
+
+The simplest trigger schema is described below:
+
+```
+{
+   "analytic_thread": {
+      "trigger_config": {
+         "enabled": true|false,
+         "auto_calculate": true|false,
+         "schedule": string
+      },
+      // (other analytic thread fields, "jobs" and "enabled"
+   },
+   // other standard bucket fields
+}
+```
+
+The above `trigger_config` schema contains the following fields:
+* `enabled`: this object is ignored if set to `false`. If there is no/disabled `trigger_config` object then the bucket is activated once published, but will not then re-active unless the bucket is re-published.
+* `auto_calculate`: if this is set to `true` (defaults to `false`) then the bucket will activate when there is data in _all_ of the _external_ inputs (see below for information on how inputs are specified). For more complex input criteria there is the `trigger` attribute, which is described below.
+* `schedule`: TODO
 
 TODO streaming vs batch
