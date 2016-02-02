@@ -70,10 +70,34 @@ Examples of batch analytic jobs:
 * Running a (distrubted) Spark (eg Machine Learning) topology that will iteratively run complicated algorithms until some completion criteria is satisfied
 * Running a standalone process or script to do anything a user wants (based on their access privileges), eg could be running the Gephi command line application to layout a huge (100K nodes+) graph network.
 
+The point is that the core system acts as an orchestration engine for the core system
+
 The analytic job JSON looks like:
 
 ```
 {
+   "enabled": true|false,
+   "analytic_type": "batch",
+
+   // Which technology to run
+   "analytic_technology_name_or_id": string,
+
+   // What functionality is provided within that technology 
+   "module_name_or_id": string,
+   "library_names_or_ids": [ string ],
+   "entry_point": string,
+
+   // Inputs:
+   "dependencies": [ string ],
+   "global_input_config": { ... },
+   "inputs": [ { ... } ],
+
+   // Output:
+   "output": { ... },
+
+   // Distribution control
+   "multi_node_enabled": true|false,
+   "lock_to_nodes": true|false
 }
 ```
 
