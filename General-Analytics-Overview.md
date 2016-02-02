@@ -176,7 +176,7 @@ _Accessing a bucket's data service:_
 
 Where:
 * `resource_name_or_id` now points to the bucket path of the desired bucket. Currently globbing is not supported, though it will be in the future. The resource name can be XXX.
-* `data_service`: the following are always supported: `"search_index_service"`, `"document_service"`, `"storage_service"` (others will come later), other non-default service are supported with the format `"<data_service>.<service_name>"`, eg `"document_service.v1_enabled"`
+* `data_service`: the following are always supported: `"search_index_service"`, `"document_service"`, `"storage_service"` (others will come later), other non-default service are supported with the format `"<data_service>.<service_name>"`, eg `"document_service.v1"`
 
 ## Batch analytic jobs - output
 
