@@ -1,3 +1,5 @@
+# Overview
+
 All buckets (*) can contain an analytic thread, which can do one of three things:
 * provide a more flexible and powerful enrichment capability for data received from the harvester
 * take selected data from existing buckets (or external data sources) and combine/transform/analyze them in various ways, persisting the output(s) in this bucket's storage
@@ -5,7 +7,19 @@ All buckets (*) can contain an analytic thread, which can do one of three things
 
 _(*) Note that this isn't quite true, there are currently some technical limitations - buckets cannot currently have both enrichment and analytic threads, analytic jobs must have the same `lock_to_nodes` `true`/`false` attribute (see below), and if harvesters are present then analytic jobs must have the default (`false`) `lock_to_nodes` attribute_
 
-Todo bucket json
+This is the top-level "analytic bucket" JSON:
+
+```
+{
+   "analytic_thread": {
+      "trigger_config": { ... },
+      "jobs": [
+         { ... },
+      ]
+   },
+   // other standard bucket fields
+}
+```
 
 Each analytic thread consists of two things:
 * A set of "analytic jobs" that typically represent a single distributed job or process, with fully or partially persistent inputs and outputs (see below)
