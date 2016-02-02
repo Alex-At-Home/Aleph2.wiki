@@ -87,6 +87,9 @@ The analytic job JSON looks like:
    "module_name_or_id": string,
    "library_names_or_ids": [ string ],
 
+   // Configuration that drives the analytic technology behavior for this bucket
+   "config": { ... },
+
    // Inputs:
    "dependencies": [ string ],
    "global_input_config": { ... },
@@ -109,7 +112,9 @@ The above schema has the following fields:
    * `analytic_technology_name_or_id`: Is either the path of the shared library (TODO link), or can be `"BatchEnrichmentService"` (see below, under "using the enrichment subsystem")
    * `entry_point`: normally can be left blank because it's part of the shared library specification, but if the analytic technology specified above has a number of different types of analytic technology, then the `entry_point` can point to the `IAnalyticTechnologyModule` class path (eg `"com.ikanow.aleph2.analytics.SparkTechnologyService"`), which is guaranteed to be on the system classpath.
 * The next 2 fields allow user code to be executed:
-   * TODO
+   * `module_name_or_id`: The shared library containing the user code (if any). The JAR inside this shared library is guaranteed to be in the system classpath.   
+      * _(note that the equivalent of the `entry_point` field needs to be plumbed into the `config` field)_
+   * `library_names_or_ids`: More shared libraries needed by the job. The only difference compared to `module_name_or_id` is that the JVM API makes it easier to access the JSON within the shared library.
 
 ## Batch analytic jobs - inputs
 
