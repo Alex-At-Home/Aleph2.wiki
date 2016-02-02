@@ -18,6 +18,7 @@
 
 * [Create buckets from V1 sources](https://github.com/IKANOW/Aleph2/wiki/Using-the-V1-synchronization-service---controlling-harvesters)
   * Batch enrichment
+     * Deduplication service     
   * Streaming enrichment
   * [General analytics](https://github.com/IKANOW/Aleph2/wiki/General-Analytics-Overview)
 * [Generic service schema configuration](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-generic-settings)
