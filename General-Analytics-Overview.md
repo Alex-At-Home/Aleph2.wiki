@@ -59,6 +59,22 @@ The above `trigger_config` schema contains the following fields:
 * `auto_calculate`: if this is set to `true` (defaults to `false`) then the bucket will activate when there is data in _all_ of the _external_ inputs (see below for information on how inputs are specified). For more complex input criteria there is the `trigger` attribute, which is described below.
 * `schedule`: A human readable time or schedule (eg "10 min", every 10 minutes; "Wed 3pm", every Wednesday at 3pm; "2018-01-01 12:00", a specific one-off date) when the trigger will be _checked_ ... or if there is no trigger specified (ie `auto_calculate` missing or `false` and no `trigger` attribute) when the bucket will be activated. Note that if `schedule` is not specified but the root level bucket `poll_frequency` is specified then the `poll_frequency` will be used instead.
 
+# Batch analytic jobs
 
+It is difficult to get a 
 
-TODO streaming vs batch
+# Batch analytic jobs - inputs
+
+# Batch analytic jobs - output
+
+# Batch analytic jobs - using the enrichment subsystem
+
+# Streaming analytic jobs
+
+# Streaming analytic jobs - inputs
+
+# Streaming analytic jobs - output
+
+# Streaming analytic jobs - using the enrichment subsystem
+
+# Complex analytic thread triggers
