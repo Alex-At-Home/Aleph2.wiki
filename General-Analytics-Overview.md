@@ -160,7 +160,7 @@ _Accessing a bucket's data service:_
    "enabled": true|false,
    "name": string,
    "resource_name_or_id": string,
-   "data_service": "batch",
+   "data_service": string,
    "filter": { ... },
    "config": {
       "new_data_only": true|false,
@@ -176,9 +176,51 @@ _Accessing a bucket's data service:_
 
 Where:
 * `resource_name_or_id` now points to the bucket path of the desired bucket. Currently globbing is not supported, though it will be in the future. The resource name can be XXX.
-* `data_service`: the following are always supported: `"search_index_service"`, `"document_service"`, `"storage_service"` (others will come later), other non-default service are supported with the format `"<data_service>.<service_name>"`, eg `"document_service.v1"`
+* `data_service`: the following are always supported: `"search_index_service"`, `"document_service"`, `"storage_service"` (others will come later), other non-default service are supported with the format `"<data_service>.<service_name>"`, eg `"document_service.v1"` is a bridge to access V1 documents in MongoDB.
+   * `"storage_service"` - reads from the bucket's HDFS "archive" (if enabled)
+      * TODO: raw vs JSON vs processed
+   * `"search_index_service"` - a Lucene searchable JSON version of the data objects, if enabled.
+   * `"document_service"` - a key/value version of the data objects, if enabled.
+
+TODO config + filter
+
+_Accessing semi-transient internal stages of internal and external jobs:_
+
+```
+{
+   "enabled": true|false,
+   "name": string,
+   "resource_name_or_id": string,
+   "data_service": "batch",
+   "filter": { ... },
+   "config": {
+      "new_data_only": true|false,
+      "time_min": string,
+      "time_max": string,
+      "timed_batch_ms": string,
+      "size_batch_records": integer,
+      "size_batch_kb": integer,
+      "test_record_limit_request": integer
+   } 
+}
+```
+
+TODO
 
 ## Batch analytic jobs - output
+
+The output format is relatively simple:
+
+```
+{
+   "preserve_existing_data": true|false,
+   "is_transient": true|false 
+}
+```
+
+Where
+* `preserve_existing_data`: TODO
+* `is_transient`: TODO
 
 ## Batch analytic jobs - using the enrichment subsystem
 
