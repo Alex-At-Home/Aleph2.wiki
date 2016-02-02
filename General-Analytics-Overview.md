@@ -76,6 +76,7 @@ The analytic job JSON looks like:
 
 ```
 {
+   "name": string,
    "enabled": true|false,
    "analytic_type": "batch",
 
@@ -106,15 +107,26 @@ The analytic job JSON looks like:
 ```
 
 The above schema has the following fields:
-* `enabled`: If `false` then the job is ignored as if it wasn't present.
+* `name`: A unique name (within the bucket) for the analytic job (alphanumeric/`_`/`.` only) used by the Java API, by dependencies, and for other buckets'/jobs' inputs (to retrieve intermediate input).
+* `enabled` (optional): If `false` then the job is ignored as if it wasn't present.
 * `analytic_type`: `"batch"` for batch jobs, `"streaming"` for streaming jobs.
 * The next 2 fields define what the "umbrella" technology is (eg Spark/Hadoop/user process etc)
    * `analytic_technology_name_or_id`: Is either the path of the shared library (TODO link), or can be `"BatchEnrichmentService"` (see below, under "using the enrichment subsystem")
-   * `entry_point`: normally can be left blank because it's part of the shared library specification, but if the analytic technology specified above has a number of different types of analytic technology, then the `entry_point` can point to the `IAnalyticTechnologyModule` class path (eg `"com.ikanow.aleph2.analytics.SparkTechnologyService"`), which is guaranteed to be on the system classpath.
+   * `entry_point` (optional): normally can be left blank because it's part of the shared library specification, but if the analytic technology specified above has a number of different types of analytic technology, then the `entry_point` can point to the `IAnalyticTechnologyModule` class path (eg `"com.ikanow.aleph2.analytics.SparkTechnologyService"`), which is guaranteed to be on the system classpath.
 * The next 2 fields allow user code to be executed:
-   * `module_name_or_id`: The shared library containing the user code (if any). The JAR inside this shared library is guaranteed to be in the system classpath.   
+   * `module_name_or_id` (optional): The shared library containing the user code (if any). The JAR inside this shared library is guaranteed to be in the system classpath.   
       * _(note that the equivalent of the `entry_point` field needs to be plumbed into the `config` field)_
-   * `library_names_or_ids`: More shared libraries needed by the job. The only difference compared to `module_name_or_id` is that the JVM API makes it easier to access the JSON within the shared library.
+   * `library_names_or_ids` (optional): More shared libraries needed by the job. The only difference compared to `module_name_or_id` is that the JVM API makes it easier to access the JSON within the shared library.
+* These are the most critical fields:
+   * `config` (optional): An arbitrary JSON object that is passed into the technology and is used to control the behavior of the technology and any user components, is not interpreted by the core at all, ie its format is defined by the combination of `analytic_technology_name_or_id` and optionally `module_name_or_id`.
+   * `dependencies`: A list of strings corresponding to `name`s of other jobs in the same bucket - this job will only run once all of the dependent jobs are complete. If a job does not have any `dependencies` then it starts as soon as the bucket is activated.
+   * `inputs` (optional): defines the inputs that the analytic technology will have access to. Its flexible format is described below.
+   * `global_input_config` (optional): sets default parameters applied to all `input` objects unless the `input` has that field set. Format described below.
+   * `output`: defines what happens to data emitted from the analytic job (by the Java API). Its format is described below.
+* Finally, there are some less commonly used fields that define how jobs are distributed. They are less common because typically the underlying technology is distributed (eg a YARN job like Hadoop).
+   * `multi_node_enabled`: (like the bucket (harvest) parameter, currently not supported)
+   * `lock_to_nodes`: (like the bucket (harvest) parameter) if true (defaults to false), then each bucket is associated permanently with the first node to run it. This is necessary if running a persistent external process. 
+   * `node_list_rules`: (like the bucket (harvest) parameter) XXX
 
 ## Batch analytic jobs - inputs
 
