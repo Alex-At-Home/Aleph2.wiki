@@ -81,11 +81,11 @@ The analytic job JSON looks like:
 
    // Which technology to run
    "analytic_technology_name_or_id": string,
+   "entry_point": string,
 
    // What functionality is provided within that technology 
    "module_name_or_id": string,
    "library_names_or_ids": [ string ],
-   "entry_point": string,
 
    // Inputs:
    "dependencies": [ string ],
@@ -101,6 +101,15 @@ The analytic job JSON looks like:
    "lock_to_nodes": true|false
 }
 ```
+
+The above schema has the following fields:
+* `enabled`: If `false` then the job is ignored as if it wasn't present.
+* `analytic_type`: `"batch"` for batch jobs, `"streaming"` for streaming jobs.
+* The next 2 fields define what the "umbrella" technology is (eg Spark/Hadoop/user process etc)
+   * `analytic_technology_name_or_id`: Is either the path of the shared library (TODO link), or can be `"BatchEnrichmentService"` (see below, under "using the enrichment subsystem")
+   * `entry_point`: normally can be left blank because it's part of the shared library specification, but if the analytic technology specified above has a number of different types of analytic technology, then the `entry_point` can point to the `IAnalyticTechnologyModule` class path (eg `"com.ikanow.aleph2.analytics.SparkTechnologyService"`), which is guaranteed to be on the system classpath.
+* The next 2 fields allow user code to be executed:
+   * TODO
 
 ## Batch analytic jobs - inputs
 
