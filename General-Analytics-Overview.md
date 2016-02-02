@@ -141,9 +141,41 @@ _Accessing the bucket's own batch input:_
 
 ```
 {
-
+   "enabled": true|false,
+   "name": string,
+   "resource_name_or_id": "",
+   "data_service": "batch" 
 }
 ```
+
+With:
+* `enabled`: if `false` then it is as if the input does not exist
+* `name`: a unique name (within the job) - used for easy access to the input in the Java API
+* `resource_name_or_id`: can either be `""` or the bucket path
+
+_Accessing a bucket's data service:_
+
+```
+{
+   "enabled": true|false,
+   "name": string,
+   "resource_name_or_id": string,
+   "data_service": "batch",
+   "filter": { ... },
+   "config": {
+      "new_data_only": true|false,
+      "time_min": string,
+      "time_max": string,
+      "timed_batch_ms": string,
+      "size_batch_records": integer,
+      "size_batch_kb": integer,
+      "test_record_limit_request": integer
+   } 
+}
+```
+
+Where:
+* XXX
 
 ## Batch analytic jobs - output
 
