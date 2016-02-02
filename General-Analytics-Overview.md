@@ -96,6 +96,7 @@ The analytic job JSON looks like:
    "output": { ... },
 
    // Distribution control
+   "node_rules_list": [ string ],
    "multi_node_enabled": true|false,
    "lock_to_nodes": true|false
 }
