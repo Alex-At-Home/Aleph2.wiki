@@ -61,20 +61,24 @@ The above `trigger_config` schema contains the following fields:
 
 # Batch analytic jobs
 
+## Batch analytic jobs - overview
+
 It is difficult to get a 
 
-# Batch analytic jobs - inputs
+## Batch analytic jobs - inputs
 
-# Batch analytic jobs - output
+## Batch analytic jobs - output
 
-# Batch analytic jobs - using the enrichment subsystem
+## Batch analytic jobs - using the enrichment subsystem
 
 # Streaming analytic jobs
 
-# Streaming analytic jobs - inputs
+## Streaming analytic jobs - overview
 
-# Streaming analytic jobs - output
+## Streaming analytic jobs - inputs
 
-# Streaming analytic jobs - using the enrichment subsystem
+## Streaming analytic jobs - output
+
+## Streaming analytic jobs - using the enrichment subsystem
 
 # Complex analytic thread triggers
