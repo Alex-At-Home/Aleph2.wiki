@@ -63,7 +63,19 @@ The above `trigger_config` schema contains the following fields:
 
 ## Batch analytic jobs - overview
 
-It is difficult to get a 
+It is difficult to get a neat overview of analytic jobs because what they can do is so varied and flexible.
+
+Examples of batch analytic jobs:
+* Running a single (distributed) Hadoop MR job
+* Running a (distrubted) Spark (eg Machine Learning) topology that will iteratively run complicated algorithms until some completion criteria is satisfied
+* Running a standalone process or script to do anything a user wants (based on their access privileges), eg could be running the Gephi command line application to layout a huge (100K nodes+) graph network.
+
+The analytic job JSON looks like:
+
+```
+{
+}
+```
 
 ## Batch analytic jobs - inputs
 
