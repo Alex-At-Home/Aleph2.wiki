@@ -125,10 +125,25 @@ The above schema has the following fields:
    * `output`: defines what happens to data emitted from the analytic job (by the Java API). Its format is described below.
 * Finally, there are some less commonly used fields that define how jobs are distributed. They are less common because typically the underlying technology is distributed (eg a YARN job like Hadoop).
    * `multi_node_enabled`: (like the bucket (harvest) parameter, currently not supported)
-   * `lock_to_nodes`: (like the bucket (harvest) parameter) if true (defaults to false), then each bucket is associated permanently with the first node to run it. This is necessary if running a persistent external process. 
-   * `node_list_rules`: (like the bucket (harvest) parameter) XXX
+   * `lock_to_nodes`: (like the bucket (harvest) parameter) if true (defaults to false), then each bucket is associated permanently with the first node to run it. This is necessary if running a persistent external process. Note that all jobs in the same bucket must have the same `lock_to_nodes` value, and it must be `false` if the bucket also has a harvester.
+   * `node_list_rules`: (like the bucket (harvest) parameter) This job will only be run on the nodes that match these rules (XXX LINK). Jobs with the same analytic technologies can have different `node_list_rules`, but those jobs will only run on the intersection.
 
 ## Batch analytic jobs - inputs
+
+Batch analytic inputs can cover the following:
+* Access the bucket's batch input in the storage service (ie files in the bucket's HDFS "import" directory)
+* Access one of the data services (`search_index_service`, `storage_service`, `document_service`; or non-default services, eg `document_service.v1` is the V1 document bridge) for any bucket (for which the user has read permission)
+* Access an internal or external job's intermediate output (see under "output" section below)
+
+The remainder of this section describes the different schema for the above cases.
+
+_Accessing the bucket's own batch input:_
+
+```
+{
+
+}
+```
 
 ## Batch analytic jobs - output
 
