@@ -166,9 +166,6 @@ _Accessing a bucket's data service:_
       "new_data_only": true|false,
       "time_min": string,
       "time_max": string,
-      "timed_batch_ms": string,
-      "size_batch_records": integer,
-      "size_batch_kb": integer,
       "test_record_limit_request": integer
    } 
 }
@@ -180,13 +177,26 @@ Where:
       * `":raw"`: the raw data (eg binary/CSV etc), if avaiable, before it has been converted to JSON
       * `":json"`: the raw JSON, before any enrichment (if any) has occurred
       * `":processed"`: (the default), if available, the same JSON that is stored in the document db/search index, ie after passing through that bucket's enrichment pipeline
+   * For `"data_service": "document_service.V1DocumentService"` (see below), then `resource_name_or_id` is in the format `"/aleph2_external/<community-ids-separated-by-_>"` 
+       * _(the prefix `"/aleph2_external/" is reserved for non-default data services like the one above, it means the user's access permissions are not checked internally but are delegated to the data service)_
 * `data_service`: the following are always supported: `"search_index_service"`, `"document_service"`, `"storage_service"` (others will come later), other non-default service are supported with the format `"<data_service>.<service_name>"`, eg `"document_service.V1DocumentService"` is a bridge to access V1 documents in MongoDB.
    * `"storage_service"` - reads from the bucket's HDFS "archive" (if enabled)
       * (as noted above, you can access any of the raw/json/processed versions of the data that are available)
    * `"search_index_service"` - a Lucene searchable JSON version of the data objects, if enabled.
    * `"document_service"` - a key/value version of the data objects, if enabled.
-
-TODO config + filter
+* `filter` is a JSON object whose format depends on the data service being used:
+   * For `"storage_service"`, it is not used.
+   * For `"search_index_service"`: 
+      * For elasticsearch implementations (the default): TODO
+   * For `"document_service"`, it is not currently used.
+   * For `"document_service.V1DocumentService"`, the V1 schema described [here](https://ikanow.jira.com/wiki/display/INFAPI/Custom+-+Map+Reduce+-+Schedule+Job) is used, except:
+      * only the following extensions (fields starting with `$`) are supported: `"$fields"`, `"$splits"`, `"$docsPerSplit"`, `"$srctags"`, `"$tmin"`, `"$tmax"`
+      * Instead of the fields starting with `$` they start with `:`, eg `:tmin`
+* `config` has the following schema:
+   * `new_data_only`: (not currently supported - on the near term roadmap) will only process data that it has not already processed, based on various timestamps declared in the data schema.
+   * `time_min`: A human readable string (eg "1 day") expressing the newest data that will be processed - note the granularity of this is (currently) the `grouping_period` in the storage schema (for `storage_service`), or in the temporal schema (for other data services)
+   * `time_max`: A human readable string (eg "1 day") expressing the newest data that will be processed, same remarks apply as for `time_min`
+   * `test_record_limit_request`: If running a test version of the bucket, then this limit is a requested limit on the amount of data to be returned. This request might only be partially satisfied (eg that many records per input split), but it can help reduce the amount of data processed during smaller tests.
 
 _Accessing semi-transient internal stages of internal and external jobs:_
 
@@ -201,9 +211,6 @@ _Accessing semi-transient internal stages of internal and external jobs:_
       "new_data_only": true|false,
       "time_min": string,
       "time_max": string,
-      "timed_batch_ms": string,
-      "size_batch_records": integer,
-      "size_batch_kb": integer,
       "test_record_limit_request": integer
    } 
 }
