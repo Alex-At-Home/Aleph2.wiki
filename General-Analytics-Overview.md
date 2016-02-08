@@ -175,10 +175,14 @@ _Accessing a bucket's data service:_
 ```
 
 Where:
-* `resource_name_or_id` now points to the bucket path of the desired bucket. Currently globbing is not supported, though it will be in the future. The resource name can be XXX.
-* `data_service`: the following are always supported: `"search_index_service"`, `"document_service"`, `"storage_service"` (others will come later), other non-default service are supported with the format `"<data_service>.<service_name>"`, eg `"document_service.v1"` is a bridge to access V1 documents in MongoDB.
+* `resource_name_or_id` now points to the bucket path of the desired bucket. Currently globbing is not supported, though it will be in the future. 
+   * For `"data_service": "storage_service"` (see below), then `resource_name_or_id` can have one of the following three suffixes:
+      * `":raw"`: the raw data (eg binary/CSV etc), if avaiable, before it has been converted to JSON
+      * `":json"`: the raw JSON, before any enrichment (if any) has occurred
+      * `":processed"`: (the default), if available, the same JSON that is stored in the document db/search index, ie after passing through that bucket's enrichment pipeline
+* `data_service`: the following are always supported: `"search_index_service"`, `"document_service"`, `"storage_service"` (others will come later), other non-default service are supported with the format `"<data_service>.<service_name>"`, eg `"document_service.V1DocumentService"` is a bridge to access V1 documents in MongoDB.
    * `"storage_service"` - reads from the bucket's HDFS "archive" (if enabled)
-      * TODO: raw vs JSON vs processed
+      * (as noted above, you can access any of the raw/json/processed versions of the data that are available)
    * `"search_index_service"` - a Lucene searchable JSON version of the data objects, if enabled.
    * `"document_service"` - a key/value version of the data objects, if enabled.
 
