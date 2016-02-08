@@ -172,6 +172,8 @@ _Accessing a bucket's data service:_
 ```
 
 Where:
+* `enabled`: if `false` then it is as if the input does not exist
+* `name`: a unique name (within the job) - used for easy access to the input in the Java API
 * `resource_name_or_id` now points to the bucket path of the desired bucket. Currently globbing is not supported, though it will be in the future. 
    * For `"data_service": "storage_service"` (see below), then `resource_name_or_id` can have one of the following three suffixes:
       * `":raw"`: the raw data (eg binary/CSV etc), if avaiable, before it has been converted to JSON
@@ -186,8 +188,10 @@ Where:
    * `"document_service"` - a key/value version of the data objects, if enabled.
 * `filter` is a JSON object whose format depends on the data service being used:
    * For `"storage_service"`, it is not used.
-   * For `"search_index_service"`: 
-      * For elasticsearch implementations (the default): TODO
+   * For `"search_index_service"`: (longer term there will be a generic JSON search format based on the `ICrudService` Java API, in the meantime...)
+      * For elasticsearch implementations (the default): use `{ "technology_override: string }` or `{ "technology_override: { ... } }`, where:
+         * if it is a string, then it is treated like an Elasticsearch URL param eg `"q=text"`, `"q=field:text"` etc.
+         * if it is a JSON object, then it is treated like an [Elasticsearch query DSL](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html).
    * For `"document_service"`, it is not currently used.
    * For `"document_service.V1DocumentService"`, the V1 schema described [here](https://ikanow.jira.com/wiki/display/INFAPI/Custom+-+Map+Reduce+-+Schedule+Job) is used, except:
       * only the following extensions (fields starting with `$`) are supported: `"$fields"`, `"$splits"`, `"$docsPerSplit"`, `"$srctags"`, `"$tmin"`, `"$tmax"`
@@ -206,7 +210,6 @@ _Accessing semi-transient internal stages of internal and external jobs:_
    "name": string,
    "resource_name_or_id": string,
    "data_service": "batch",
-   "filter": { ... },
    "config": {
       "new_data_only": true|false,
       "time_min": string,
@@ -216,7 +219,19 @@ _Accessing semi-transient internal stages of internal and external jobs:_
 }
 ```
 
-TODO
+TODO see below
+
+Where:
+* `enabled`: if `false` then it is as if the input does not exist
+* `name`: a unique name (within the job) - used for easy access to the input in the Java API
+* `resource_name_or_id` is one of the following:
+   * `"<job name>"` - retrieves the data from TODO
+   * `"<bucket path>:<job name>"` - retrieves the data from TODO
+* `config` has the following schema:
+   * `new_data_only`: (not currently supported - on the near term roadmap) will only process data that it has not already processed, based on various timestamps declared in the data schema.
+   * `time_min`: A human readable string (eg "1 day") expressing the newest data that will be processed - note the granularity of this is (currently) the `grouping_period` in the storage schema (for `storage_service`), or in the temporal schema (for other data services)
+   * `time_max`: A human readable string (eg "1 day") expressing the newest data that will be processed, same remarks apply as for `time_min`
+   * `test_record_limit_request`: If running a test version of the bucket, then this limit is a requested limit on the amount of data to be returned. This request might only be partially satisfied (eg that many records per input split), but it can help reduce the amount of data processed during smaller tests.
 
 ## Batch analytic jobs - output
 
