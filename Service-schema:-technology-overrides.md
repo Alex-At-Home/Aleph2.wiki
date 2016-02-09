@@ -129,3 +129,31 @@ As an example, here is the default configuration hardwired into the platform. Fo
 ## temporal_schema
 
 There are currently no technology overrides for the elasticsearch implementation of the temporal service.
+
+## document_schema
+
+One issue with the deduplication functionality provided by the document schema is that it assumes that it is possible to perform exact ("term") matches on the specified fields. With elasticsearch this can be problematic because of the "analyzer" step, which can make querying on some fields "fuzzy". Elasticsearch enables each field to have different "views" of the data (eg `"fieldA"` analyzed, `"fieldA.raw"` non-analyzed).
+
+To supports that, the document_schema `technology_override` can be configured as follows:
+
+```
+//...
+"document_schema": {
+   "technology_override": {
+      "default_modifier": string,
+      "field_override": {
+         string: string
+      }
+   }
+}
+//...
+```
+
+Where:
+* `default_modifier`: a string appended to any string not matching the `field_override` map (see below), eg `".raw"` will map `"fieldA"` to `"fieldA.raw"`
+* `field_override`: a string/string map that converts the key to the value. Note "dot notation" is supported for both key and value, but with `:` replacing `.`. Eg `{ "obj.fieldA": "obj.fieldA.numeric" }` would map `"obj.fieldA"` to `"obj.fieldA.numeric"`.
+
+Note that currently there is no default transform, but soon Elasticsearch will deduce a sensible field based on the schema.
+
+
+
