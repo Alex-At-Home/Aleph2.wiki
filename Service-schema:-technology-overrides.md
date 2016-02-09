@@ -4,7 +4,7 @@ Each element in `bucket.data_schema`, in addition to the generic fields (describ
 
 This section describes the formats used so far. Note that typically these fields can be configured per bucket or globally - the specifics are case-by-case and are described below.
 
-# Elasticsearch - search_index_schema, temporal_schema, columnar_schema
+# Elasticsearch - search_index_schema, temporal_schema, columnar_schema, document_schema
 
 ## search_index_schema
 
