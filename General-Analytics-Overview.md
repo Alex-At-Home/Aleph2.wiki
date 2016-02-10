@@ -219,14 +219,12 @@ _Accessing semi-transient internal stages of internal and external jobs:_
 }
 ```
 
-TODO see below
-
 Where:
 * `enabled`: if `false` then it is as if the input does not exist
 * `name`: a unique name (within the job) - used for easy access to the input in the Java API
 * `resource_name_or_id` is one of the following:
-   * `"<job name>"` - retrieves the data from TODO
-   * `"<bucket path>:<job name>"` - retrieves the data from TODO
+   * `"<job name>"` - retrieves the data from the transient output of the specified job (see below, under output) of _this_ bucket.
+   * `"<bucket path>:<job name>"` - retrieves the data from the transient output of the specified job (see below, under output) of the specified bucket, if owner of _this_ bucket has read permission.
 * `config` has the following schema:
    * `new_data_only`: (not currently supported - on the near term roadmap) will only process data that it has not already processed, based on various timestamps declared in the data schema.
    * `time_min`: A human readable string (eg "1 day") expressing the newest data that will be processed - note the granularity of this is (currently) the `grouping_period` in the storage schema (for `storage_service`), or in the temporal schema (for other data services)
@@ -240,15 +238,26 @@ The output format is relatively simple:
 ```
 {
    "preserve_existing_data": true|false,
-   "is_transient": true|false 
+   "is_transient": true|false,
+   "transient_type": string,
+   "sub_bucket_path": string
 }
 ```
 
 Where
-* `preserve_existing_data`: TODO
-* `is_transient`: TODO
+* `preserve_existing_data`: If this is set to `true`, then new data will be appended to the bucket. If this is set to `false`, the data will be (atomically) overwritten each time the analytic job runs.
+* `is_transient`: If this is set to `false`, then the output of this job is written into the bucket's data services according to however the data schema are set (eg into Elasticsearch and HDFS in a typical implementation with `search_index_service` and `storage_service` enabled). 
+   * If instead set to `true`, then the data is instead written into a "temporary" HDFS store, which other jobs can then read (as described above under "Accessing semi-transient internal stages of internal and external jobs")
+* `transient_type`: Only used if `is_transient` is `true`. Currently only `"batch"` is supported (once implemented, batch jobs will be able to sending their output into real-time queues of streaming jobs)
+* `sub_bucket_path`: Not currently supported. Once implemented will allow jobs in one bucket to write directly into the output of that bucket's sub-bucket (when `"is_transient": false`).
 
 ## Batch analytic jobs - using the enrichment subsystem
+
+TODO link to batch enrichment section
+
+TODO format
+
+TODO passthrough
 
 # Streaming analytic jobs
 
