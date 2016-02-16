@@ -25,7 +25,8 @@ More advanced:
       * (Note that only the `mappings` object from the type specified in `type_name_or_prefix` is used, or `"_default_"` if none specified)
       * **NOTE** see comments below if specifying custom `_all` or `_source` fields in the mapping)
    * `mapping_overrides`: object (as above, specified per type/"`_default_`") - allows users to specify top-level fields to be applied to the template used to generated indexes for this bucket (see example below).
-      * **NOTE** if `mappings` overrides `_all` or `_source` then a custom `mapping_overrides` must be specified without that field set (otherwise the defaults of `{"_all": { "enabled": false}, "_source": { "enabled": true } }` will overwrite the user settings
+      * **NOTE** if `mappings` overrides `_all` or `_source` then a custom `mapping_overrides` must be specified without that field set (otherwise the defaults of `{"_all": { "enabled": false }, "_source": { "enabled": true } }` will overwrite the user settings
+         * _eg set `"mapping_overrides": { "_all": { "enabled": false } }` if setting a custom `_source` in `mappings`
 
 Note that the index name generated is in the format:
 * `<bucket-name-summary>_<uuid>` or `<bucket-name-summary>_<uuid>_<dateformat>`, where:
