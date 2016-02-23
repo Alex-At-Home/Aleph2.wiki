@@ -8,13 +8,14 @@ The Aleph2 enrichment framework allows users to upload technology-independent fu
 
 There are two types of enrichment:
 * Batch - data accumulates in the storage service (eg distributed filesystem like HDFS) and then all available data is processed in a batch at user configurable timeouts.
-* Stream - data is received record-by-record in a real-time queue and immediately processed
+* Stream - data is received record-by-record in a real-time queue and immediately processed.
 
-The technologies used for batch and streaming enrichment 
+The technologies used for batch and streaming enrichment are configurable, but currently there are only 2 implemented: Hadoop for batch enrichment and Storm for streaming enrichment.
 
 This section describes how batch enrichment is configured.
 
 # Pipelines vs Topologies
 
 Aleph2 has the concept of 2 different types of enrichment:
-* A _topology_ is a "standalone" workflow, in the sense that it only interacts with the Aleph2 system at the endpoints, there can be complicated processing inside the "topology"
+* A _topology_ is a "standalone" workflow, in the sense that it only interacts with the Aleph2 system at the endpoints, there can be complicated processing (eg multiple modules) inside the "topology" implemented by the topology developers using whatever libraries they want and transparently to Aleph2.
+* A _pipeline_ is comprised of a set of small modules with the dependencies between them specified as part of the Aleph2 config. It is more restrictive
