@@ -67,15 +67,20 @@ Each of the batch enrichment configuration elements that are inserted into the a
 Where:
 * `"name"`: TODO
 * `"enabled"`: TODO
-* `"dependencies"`: TODO
-* `"grouping_fields"`: TODO
-* `"module_name_or_id"`: TODO
-* `"library_names_or_ids"`: TODO
-* `"entry_point"`: TODO
+* `"dependencies"`: See below, under dependencies
+* `"grouping_fields"`: See below, under grouping
+* The "usual" set of ways of specifying what module is desired:
+   * `"module_name_or_id"`: TODO
+   * `"library_names_or_ids"`: TODO
+   * `"entry_point"`: TODO
 * `"config"`: TODO
 * `"technology_override"`: TODO
 
+## Dependencies
+
 TODO
 
+## Grouping
 
+TODO
 
