@@ -24,6 +24,27 @@ Currently, streaming enrichment (via Storm) only supports the topology type, and
 
 # Analytic Threads vs Enrichment Pipelines
 
+The general analytic capability in Aleph2 is quite powerful and the configuration can be quite complex. It is described [here](https://github.com/IKANOW/Aleph2/wiki/General-Analytics-Overview).
+
+A simpler subset of the functionality can be more easily applied using the following root level bucket fields:
+
+```
+{
+   //...
+   "poll_frequency": string,
+   "master_enrichment_type": "batch",
+   "batch_enrichment_configs": [ {...} ]
+}
+```
+
+With this configuration, the batch input directory (`/app/aleph2/data/<bucket path>/managed_bucket/import/ready`) is checked periodically, based on the human readable string in `poll frequency` (eg `"5 minutes"`). 
+
+Whenever it contains data (either binary/text, in which case each file is treated like a seperate record; or line-separated JSON, in which case each file efficiently generates one record per JSON object), Aleph2 executes the processing workflow defined by `batch_enrichment_configs` (see below) on that data and then removes it.
+
+Note that the above bucket can either have a harvester defined (via the usual `harvest_technology_name_or_id`/`harvest_enrichment_configs`, which will typically take data from some external source and  inject it into the `import/ready` directory); or can have data copied in their manually; or can have data injected by calls to the "external emit" function by other analytic jobs/enrichment; or any combination of these three.
+
+# Batch enrichment configuration
+
 TODO
 
 
