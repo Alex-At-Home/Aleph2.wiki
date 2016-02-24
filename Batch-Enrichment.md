@@ -18,4 +18,13 @@ This section describes how batch enrichment is configured.
 
 Aleph2 has the concept of 2 different types of enrichment:
 * A _topology_ is a "standalone" workflow, in the sense that it only interacts with the Aleph2 system at the endpoints, there can be complicated processing (eg multiple modules) inside the "topology" implemented by the topology developers using whatever libraries they want and transparently to Aleph2.
-* A _pipeline_ is comprised of a set of small modules with the dependencies between them specified as part of the Aleph2 config. It is more restrictive
+* A _pipeline_ is comprised of a set of small modules with the dependencies between them specified as part of the Aleph2 config. It is more restrictive but more modular and easier to re-use standalone subsets of functionality across many jobs.
+
+Currently, streaming enrichment (via Storm) only supports the topology type, and batch enrichment (via Hadoop) only supports the pipeline type. (See the Spark analytic technology, which will eventually be promoted to support enrichment as well, for an example of a batch topology).
+
+# Analytic Threads vs Enrichment Pipelines
+
+TODO
+
+
+
