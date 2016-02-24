@@ -45,6 +45,36 @@ Note that the above bucket can either have a harvester defined (via the usual `h
 
 # Batch enrichment configuration
 
+Each of the batch enrichment configuration elements that are inserted into the above `batch_enrichment_configs` array have the following format:
+
+```
+{
+   "name": string,
+   "enabled": boolean,
+
+   "dependencies": [ string ],
+   "grouping_fields": [ string ],
+
+   "module_name_or_id": string,
+   "library_names_or_ids": [ string ],
+   "entry_point": string,
+
+   "config": { ... },
+   "technology_override": { ... }
+}
+```
+
+Where:
+* `"name"`: TODO
+* `"enabled"`: TODO
+* `"dependencies"`: TODO
+* `"grouping_fields"`: TODO
+* `"module_name_or_id"`: TODO
+* `"library_names_or_ids"`: TODO
+* `"entry_point"`: TODO
+* `"config"`: TODO
+* `"technology_override"`: TODO
+
 TODO
 
 
