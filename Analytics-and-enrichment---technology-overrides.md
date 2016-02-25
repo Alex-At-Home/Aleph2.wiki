@@ -1,8 +1,8 @@
 # Hadoop
 
-## Inputs
+## Hadoop - Inputs
 
-### HDFS
+### Hadoop - Inputs - HDFS
 
 It is not currently possible to override any of the input settings when using the enrichment syntax, and only JSON can be imported. However when using the analytic thread syntax, input settings can be overridden, and XML is supported.
 
@@ -49,15 +49,15 @@ Note from the above format that is possible to specify multiple parsers of diffe
 
 If multiple parsers all hit, only the first match is used.
 
-### Elasticsearch (search_index_service/document_service)
+### Hadoop - Inputs - Elasticsearch (search_index_service/document_service)
 
 TODO
 
-### MongoDB (document_service.v1)
+### Hadoop - Inputs - MongoDB (document_service.v1)
 
 TODO
 
-## Processing
+## Hadoop - Processing
 
 In the `enrichment_meta` objects (Enrichment) or the `analytic_thread.jobs.config.enrich_pipeline` objects (Analytics), the `technology_override` field can be used as follows:
 
@@ -82,11 +82,13 @@ Where:
 
 # Spark
 
-## Inputs
+## Spark - Inputs
 
 Currently there are no technology overrides available for Storm. Note that Storm can re-use Hadoop's available inputs, in which case all the technology overrides described there apply.
 
-## Processing
+TODO: DataFrame configuration
+
+## Spark - Processing
 
 Currently there are no technology overrides available for Storm.
 
