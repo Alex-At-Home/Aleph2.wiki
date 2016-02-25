@@ -79,7 +79,16 @@ Where:
 
 ## Dependencies
 
-TODO
+The idea behind the `dependencies` field is to provide 2 features:
+* To enable the user to create an ordered pipeline of jobs, with each 
+* Where order _doesn't_ matter, to enable the enrichment technology to run jobs in parallel
+
+Each `dependencies` field is a list of `name` fields from the rest of the pipeline. A given pipeline element will not run until of these named pipeline elements have also run (which in turn won't run until their dependencies have run etc etc). A pipeline element with an empty `dependencies` array (ie `[]`; not present is different, see below) will run on the input. 
+
+If not specified, then the `dependencies` array defaults to `"$previous"`, meaning the previous element in the array. Therefore the "default" of just adding elements to the `batch_enrichment_configs` array in order provides a single pipeline processing each batch of data in order.
+
+Currently the only batch enrichment pipeline technology (Hadoop) provides an incomplete implementation of this:
+* All `dependencies` must either be not set or set to '[ "$previous" ]', ie forming a single pipeline
 
 ## Grouping
 
