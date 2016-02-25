@@ -20,7 +20,8 @@ The `technology_override` object format is as follows:
          "primary_key_prefix": string
          "primary_key_field": string
 
-         "set_id_from_content": string,
+         "set_id_from_content": boolean,
+         "id_field": string,
          "xml_text_field": string
       }
    }
