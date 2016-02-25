@@ -88,9 +88,12 @@ Each `dependencies` field is a list of `name` fields from the rest of the pipeli
 If not specified, then the `dependencies` array defaults to `"$previous"`, meaning the previous element in the array. Therefore the "default" of just adding elements to the `batch_enrichment_configs` array in order provides a single pipeline processing each batch of data in order.
 
 Currently the only batch enrichment pipeline technology (Hadoop) provides an incomplete implementation of this:
-* All `dependencies` must either be not set or set to `[ "$previous" ]`, ie forming a single pipeline
+* All `dependencies` must either be not set or set to `[ "$previous" ]`, ie forming a single pipeline.
 
 ## Grouping
 
-TODO
+A very common operation across most distributed processing frameworks is the "reduce" or "grouping" operation, and this is therefore baked into the `batch_enrichment_configs` format.
 
+If a pipeline element has a non-empty `grouping_fields` array, then it is requesting that all the records which it processes are grouped by the specified fields (dot notation supported for nested fields, and if `"?"` is used then the key is specified on a record-by-record basis by the user processing) - ie instead of a simple batch of records of a designated size, a stream of unknown size is provided to each batch call, guaranteed to have the same values of all the grouping ket fields.
+
+Note that Hadoop (currently the only supported enrichment engine) can only handle one grouping operation per pipeline (though it can have arbitrarily many elements to the left/right of the element that has the `grouping_fields` specified, corresponding to a `Map-Map-..-Map-Combine-Reduce-Map-Map-...` type pipeline).
