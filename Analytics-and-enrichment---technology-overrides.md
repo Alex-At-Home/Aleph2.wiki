@@ -30,8 +30,22 @@ The `technology_override` object format is as follows:
 ```
 
 Where
-* TODO
+* For XML (`xml`):
+   * `file_pattern`: a regular expression (defaults to `"^.*.xml$"`) - this parser is only applied if the path name matches this regix.
+   * `root_fields`: If specified, then a list of XML fields which will trigger a record being extracted from the XML stream. If not specified, then will assume the format is `<?> <??>RECORD<??>...<??>RECORD<??> </?>`
+   * `ignore_fields`: If specified, then any fields are removed (all their children are promoted one level). This is useful because XML often uses the `<record><elements><element>...<element><elements><records>` format
+      * _For example in the above format, `"ignore_fields": ["elements"]` would simplify the incoming streaming to `<record><element>...<element></record>`, which would then map to the JSON '{ "element": [ ... ] }'_
+   * `preserve_case`: If `false` (default `true`) then all the elements are converted to lower case.
+   * `primary_key_prefix`: If this and the `primary_key_field` are both specified then the `"_id"` field (or `id_field`, see below) in the generator JSON is set to `primary_key_prefix + RECORD[primary_key_field]`
+   * `primary_key_field`: See above.
+   * `set_id_from_content`: If set to `true` (default `false`) then the id field (`"_id"`/`id_field`) is set to the UUID hash of the XML content (allows for deduplication based on content where there is no good unique field-based id in the XML itself)
+      * _WARNING: this is not very high performance_
+   * `id_field`: Defaults to `"_id"`; can be overridden, in which case the above `set_id_from_content` or `primary_key_prefix`/`primary_key_field` write into this field instead.
+   * `xml_text_field`: If specified then the entire XML string is inserted into this field (allows for subsequent XML-based parsing/display etc)
 
+Note from the above format that is possible to specify multiple parsers of different types (eg different XML formats) differentiated by the `file_pattern` regex. If a file does not match any of the specified parsers (including the implicit ".json" which assumes newline-separated JSON objects), then it is treated as binary/text, ie one record per file.
+
+If multiple parsers all hit, only the first match is used.
 ## Processing
 
 In the `enrichment_meta` objects (Enrichment) or the `analytic_thread.jobs.config.enrich_pipeline` objects (Analytics), the `technology_override` field can be used as follows:
@@ -59,11 +73,11 @@ Where:
 
 ## Inputs
 
-TODO
+Currently there are no technology overrides available for Storm. Note that Storm can re-use Hadoop's available inputs, in which case all the technology overrides described there apply.
 
 ## Processing
 
-TODO
+Currently there are no technology overrides available for Storm.
 
 # Storm
 
