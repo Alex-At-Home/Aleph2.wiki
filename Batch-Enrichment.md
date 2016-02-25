@@ -65,16 +65,17 @@ Each of the batch enrichment configuration elements that are inserted into the a
 ```
 
 Where:
-* `"name"`: TODO
-* `"enabled"`: TODO
+* `"name"`: A unique name within the pipeline, has to be alphanumeric/_
+* `"enabled"`: (Optional) Defaults to `true`, if `false` then this is ignored.
 * `"dependencies"`: See below, under dependencies
 * `"grouping_fields"`: See below, under grouping
 * The "usual" set of ways of specifying what module is desired:
-   * `"module_name_or_id"`: TODO
-   * `"library_names_or_ids"`: TODO
-   * `"entry_point"`: TODO
-* `"config"`: TODO
-* `"technology_override"`: TODO
+   * `"module_name_or_id"`: The shared library containing the user code (if any). The JAR inside this shared library is guaranteed to be in the system classpath. Either `module_name_or_id` or `entry_point` needs to be set.
+   * `"library_names_or_ids"`:  More shared libraries needed by the job. The only difference compared to module_name_or_id is that the JVM API makes it easier to access the JSON within the shared library.
+   * `"entry_point"`: (optional): normally can be left blank because it's part of the shared library specification, but if the analytic technology specified above has a number of different types of analytic technology, then the entry_point can point to the `IEnrichmentBatchModule` class path, which is guaranteed to be on the system classpath.
+* `"config"`: An arbitrary JSON object that is passed into the enrichment module (in fact the entire root object is passed in).
+* `"technology_override"`: An arbitrary JSON object that can be interpreted by the 
+   * For example, the available Hadoop `technology_override` fields are described [here](https://github.com/IKANOW/Aleph2/wiki/Analytics-and-enrichment---technology-overrides).
 
 ## Dependencies
 
