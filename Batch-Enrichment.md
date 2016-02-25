@@ -88,7 +88,7 @@ Each `dependencies` field is a list of `name` fields from the rest of the pipeli
 If not specified, then the `dependencies` array defaults to `"$previous"`, meaning the previous element in the array. Therefore the "default" of just adding elements to the `batch_enrichment_configs` array in order provides a single pipeline processing each batch of data in order.
 
 Currently the only batch enrichment pipeline technology (Hadoop) provides an incomplete implementation of this:
-* All `dependencies` must either be not set or set to '[ "$previous" ]', ie forming a single pipeline
+* All `dependencies` must either be not set or set to `[ "$previous" ]`, ie forming a single pipeline
 
 ## Grouping
 
