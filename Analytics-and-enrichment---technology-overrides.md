@@ -2,6 +2,8 @@
 
 ## Inputs
 
+### HDFS
+
 It is not currently possible to override any of the input settings when using the enrichment syntax, and only JSON can be imported. However when using the analytic thread syntax, input settings can be overridden, and XML is supported.
 
 The `technology_override` object format is as follows:
@@ -46,6 +48,15 @@ Where
 Note from the above format that is possible to specify multiple parsers of different types (eg different XML formats) differentiated by the `file_pattern` regex. If a file does not match any of the specified parsers (including the implicit ".json" which assumes newline-separated JSON objects), then it is treated as binary/text, ie one record per file.
 
 If multiple parsers all hit, only the first match is used.
+
+### Elasticsearch (search_index_service/document_service)
+
+TODO
+
+### MongoDB (document_service.v1)
+
+TODO
+
 ## Processing
 
 In the `enrichment_meta` objects (Enrichment) or the `analytic_thread.jobs.config.enrich_pipeline` objects (Analytics), the `technology_override` field can be used as follows:
