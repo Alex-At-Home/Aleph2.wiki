@@ -251,6 +251,10 @@ Where
 * `transient_type`: Only used if `is_transient` is `true`. Currently only `"batch"` is supported (once implemented, batch jobs will be able to sending their output into real-time queues of streaming jobs)
 * `sub_bucket_path`: Not currently supported. Once implemented will allow jobs in one bucket to write directly into the output of that bucket's sub-bucket (when `"is_transient": false`).
 
+Batch transient jobs go into the (HDFS) folder `/app/aleph2/data/<bucket path>/managed_bucket/import/transient/<job name>/`, where they can be accessed via the input configurations by other jobs, or scripts and other external engines. (To get to the local file system, prepend `/opt/hadoop-fileshare` (v2.5-) or `/opt/hadoop-nfs` (v2.6+)).
+
+Note that in addition to writing data out via these `output` blocks, the enrichment module can call an "external emit" to any buckets that are in the root `external_emit_paths` list of paths/globs. Objects are written in batches to (HDFS) `/app/aleph2/data/<bucket path>/managed_bucket/import/ready`.
+
 ## Batch analytic jobs - using the enrichment subsystem
 
 TODO link to batch enrichment section
