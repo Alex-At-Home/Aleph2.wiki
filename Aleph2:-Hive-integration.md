@@ -38,12 +38,12 @@ TODO Example
                         "sa": "STRING",
                         "sp": "STRING",
                         "td": "DOUBLE",
-                        "_timestamp": "TIMESTAMP"
+                        "datet": "TIMESTAMP"
                     }},
                     "technology_override_schema": {
                         "table_overrides": {
                             "main_table": {
-                                "name_mappings": { "@timestamp": "_timestamp" }
+                                "name_mappings": { "datet": "@timestamp" }
                             }
                         }
                     }
