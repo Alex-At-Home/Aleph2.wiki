@@ -48,13 +48,13 @@ User name and password should be left blank.
 
 The available collections will be listed in "usual" Aleph2 signature format, eg `/bucket/test/batch_flume_test` generates the unique signature ``.
 
-**NOTE** Currently ZoomData does not appear to handle "TIMESTAMP" fields properly. They are listed as "NULL" types in the UI, and no timestamp slider appears in the charts (like it does for the elasticsearch connector).
-
-**NOTE**: Currently it does not appear to be possible to handle nested fields using the UI. There is a workaround, which is to select "Custom SQL" and type something like
+**NOTE**: Currently it is not be possible to handle nested fields using the UI. There is a workaround, which is to select "Custom SQL" and type something like
 
 ```SELECT address.city,address.country,email.emailid FROM <BUCKET SIGNATURE>```
 
-I raised an issue with ZoomData on both of these things.
+ZoomData are considering fixing this (also an issue for SparkSQL) but there is no ETA.
+
+**NOTE** I initially had some issues with Hive "TIMESTAMP" field - I think it cached an empty field and I had to log in/out and renamed the field to make it pick it up correctly.
 
 ## ZoomData/Elasticsearch
 
