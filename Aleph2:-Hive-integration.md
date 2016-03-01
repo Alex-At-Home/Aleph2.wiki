@@ -48,6 +48,10 @@ User name and password should be left blank.
 
 The available collections will be listed in "usual" Aleph2 signature format, eg `/bucket/test/batch_flume_test` generates the unique signature ``.
 
+**NOTE**: Currently it does not appear to be possible to handle nested fields using the UI. There is a workaround, which is to select "Custom SQL" and type something like
+
+```SELECT address.city,address.country,email.emailid FROM <BUCKET SIGNATURE>```
+
 ## ZoomData/Elasticsearch
 
 Where possible, the Elasticsearch connector should be used as it is much faster. However there are also currently significant limitations.
