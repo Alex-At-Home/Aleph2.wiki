@@ -2,7 +2,13 @@
 
 Each of the data services has a schema that defines how data objects are handled by that service.
 
-This section describes these generic formats.
+This section describes these generic formats:
+* Search Index Service
+* Columnar Schema
+* Temporal Schema
+* Document Schema
+* Storage Schema
+* Data Warehouse Schema
 
 (Note, in addition, each technology (eg elasticsearch for search index schema) has a set of more specific (no-generic) settings possible - these are described [here](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides))
 
@@ -87,13 +93,15 @@ See [here](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-over
 
 # Document schema
 
-**IMPORTANT**: unless the document schema is set with one of `deduplication_policy`, ``
+**IMPORTANT**: unless the document schema is set with one of `deduplication_policy`, `deduplication_fields`, or `deduplication_fields`, then objects emitted into Aleph2 that replace existing objects will be discarded.
 
 * `deduplication_policy`: one of `"leave"`, `"update"`, `"overwrite"`, `"custom"`, `"custom_update"`; described further [in the javadocs](http://ikanow.github.io/Aleph2/)
    * (if this is left blank but `deduplication_fields` is specified, then defaults to `"leave"`, else performs no deduplication)
 * `deduplication_fields`: an array of fields that defines a unique key for the document (on which deduplication occurs). Partial keys are supported, however if a document has no matching fields it is discarded. If not specified (but `deduplication_policy` is set), then defaults to `[ "_id" ]`
 * `deduplication_contexts`: an array of bucket paths (including globs) that defines all the buckets over which deduplication occurs (eg `[ "/bucket/harvest_set_*/deduplication_set_1/**", ""/bucket/analytics_set_*/deduplication_set_1/**"" ]`. Note odd behavior can result if the different buckets all have different `deduplication_contexts`
    * Defaults to just the bucket being processed
+
+See also the [advanced schema](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides#document_schema).
 
 # Storage schema
 
@@ -130,7 +138,112 @@ For example:
 
 # Data warehouse schema 
 
-TODO
+* `main_table`: an object (format described below) that defines the SQL/HQL schema
+* `views` (NOT CURRENTLY SUPPORTED): a list of the same "table" object as the `"main_table"`, and allows a set of views to be defined that have different subsets of fields and an associated SQL (or technology specific via `technology_override_schema`) query to act on a subset of the data.
+
+The table format is as follows:
+
+```
+{
+   "database_name": string,
+   "name_override": string,
+   "view_name": string,
+   "sql_query": string,
+   "table_format": { ... }
+}
+```
+
+Where:
+* `database_name`: the database name in which the table will be placed (defaults to "default").
+* `name_override`: by default the table name is the standard bucket signature - this field allows for admins to overwrite this with a more human readable name.
+* `view_name` (NOT CURRENTLY SUPPORTED): for views, the view name (which is used a "sub collection" string at the end of the bucket signature unless the `name_override` is set).
+* `sql_query` (NOT CURRENTLY SUPPORTED): for views, the SQL query to apply to get a subset of the data
+* `table_format`: a JSON object that describes the schema. In the future it will be possible to leave it blank and have the system infer the format from the existing data, but this is not currently supported.
+
+The `table_format` JSON format is as follows:
+
+```
+{
+   // primitive:
+   <key>: "CHAR"|"VARCHAR"|"DATE"|"TIMESTAMP"|"BINARY"|"STRING"|"DOUBLE"|"FLOAT"|"BOOLEAN"|"BIGINT"|"INT"|"SMALLINT"|"TINYINT",
+   // object/struct
+   <key>: { ... },
+   // array
+   <key>: [ string | { ... } ],
+   // map
+   <key>: [ string, 
+            string | { ... } ],
+   // union
+   <key>: [ {},
+            string | { ... }, 
+            ...
+          ],
+}
+```
+
+Where:
+* `<key>` is the field name in the SQL/HQL table, and the value determines the type of that field:
+   * if the value is a string, one of the values listed above, then the type is a primitive of that type
+      * _(note that `"DECIMAL[(precision,scale)]"` is not currently supported)_
+   * If the value is an array with a single value, then the type is either an array of primitives (single value is a string) or objects (single value is a JSON object)
+   * If the value is an object then the type is an object (aka `struct`), with the format of that object described by the contents inside the `{...}`
+   * If the value is an array of size 2, then the type is a map where the key (first element) is a primitive of the designated type, and the value (second element) can be either a primitive or object as above
+   * _(If the value is an array of size 2 AND the first element is an empty object, then the type is a union of the data types indicated by the subsequent elements)_.
+      * _(eg `[ {}, "BIGINT", "DOUBLE" ]` would be a union of `"BIGINT"` and `"DOUBLE"`)
+
+_(Note that the format is recursive, so the `{...}` objects is the same format as the top level object.)_
+
+Some examples:
+
+A simple flat format:
+
+```
+                "data_warehouse_schema": {
+                    "enabled": true,
+                    "main_table": {"table_format": {
+                        "da": "STRING",
+                        "dp": "STRING",
+                        "ibyt": "BIGINT",
+                        "ipkt": "BIGINT",
+                        "obyt": "BIGINT",
+                        "opkt": "BIGINT",
+                        "sa": "STRING",
+                        "sp": "STRING",
+                        "td": "DOUBLE",
+                        "datet": "TIMESTAMP"
+                    }},
+                    "technology_override_schema": { ... }
+                 }                 
+```
+
+A nested format:
+
+```
+                "data_warehouse_schema": {
+                    "main_table": {
+                        "table_format": {
+                            "address": {
+                                "city": "STRING",
+                                "country": "STRING",
+                                "state": "STRING",
+                                "original": "STRING"
+                            },
+                            "email": {
+                                "emailid": "STRING"
+                            },
+                            "metadata": {
+                                "sourceurl": "STRING"
+                            },
+                            "name": {
+                                "first": "STRING",
+                                "last": "STRING"
+                            }
+                        }
+                    }
+                }
+```
+
+See also the [advanced schema](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides#data_warehouse_schema).
 
 # Generic writer configuration
 
