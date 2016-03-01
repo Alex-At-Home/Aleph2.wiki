@@ -44,6 +44,8 @@ In the source configuration, the JDBC URL should look like: `jdbc:hive2://<HIVE2
 
 where `HIVE2-SERVER-NAME` can be found by looking in Ambari, Hive service, click on "HiveServer2" link.
 
+User name and password should be left blank.
+
 The available collections will be listed in "usual" Aleph2 signature format, eg `/bucket/test/batch_flume_test` generates the unique signature ``.
 
 ## ZoomData/Elasticsearch
