@@ -2,6 +2,8 @@
 
 This page describes the install steps to integrate Hive as a data warehouse service for Aleph2, assuming use of Ambari
 
+Aleph2 (`ikanow-aleph2`) 2.6.1606108+ must be installed.
+
 1. Create a directory `/usr/hdp/current/lib/`
 1. Download v2.2.0 of the elasticsearch hadoop install ZIP from [here](https://www.elastic.co/downloads/hadoop)
 1. Unzip the ZIP and copy `elasticsearch-hadoop-2.2.0.jar` into `/usr/hdp/current/lib/`
@@ -22,37 +24,11 @@ cd /opt/aleph2-home/yarn-config; ln -sf /usr/hdp/current/hive-client/conf/hive-s
 
 ## Bucket-level integration
 
-TODO: note field types have to match (BIGINT<>long default int/DOUBLE<>double default decimal/TIMESTAMP<>date) 
-
-TODO Example
-```
-                "data_warehouse_schema": {
-                    "enabled": true,
-                    "main_table": {"table_format": {
-                        "da": "STRING",
-                        "dp": "STRING",
-                        "ibyt": "BIGINT",
-                        "ipkt": "BIGINT",
-                        "obyt": "BIGINT",
-                        "opkt": "BIGINT",
-                        "sa": "STRING",
-                        "sp": "STRING",
-                        "td": "DOUBLE",
-                        "datet": "TIMESTAMP"
-                    }},
-                    "technology_override_schema": {
-                        "table_overrides": {
-                            "main_table": {
-                                "name_mappings": { "datet": "@timestamp" }
-                            }
-                        }
-                    }
-                },
-```
+This is described [here (basic)](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-generic-settings) and [here (advanced)](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides).
 
 # ZoomData/Data Warehouse integration
 
-This section describes how to integrate the ZoomData BI tool into Aleph2
+This section describes how to integrate the ZoomData BI tool into Aleph2.
 
 ## ZoomData/Hive
 
@@ -62,11 +38,24 @@ runuser hdfs -s /bin/sh -c "hadoop fs -mkdir /user/anonymous"
 runuser hdfs -s /bin/sh -c "hadoop fs -chown anonymous /user/anonymous"
 ```
 
-TODO inside the UI
+In the UI, create a "SPARKSQL" source ("HIVE_ON_TEZ" also works though is disabled by default and need to be enabled from the admin console - and it is equivalent in functionality to the "SPARKSQL" source)
+
+In the source configuration, the JDBC URL should look like: `jdbc:hive2://<HIVE2-SERVER-NAME>:10000`
+
+where `HIVE2-SERVER-NAME` can be found by looking in Ambari, Hive service, click on "HiveServer2" link.
+
+The available collections will be listed in "usual" Aleph2 signature format, eg `/bucket/test/batch_flume_test` generates the unique signature ``.
 
 ## ZoomData/Elasticsearch
 
+Where possible, the Elasticsearch connector should be used as it is much faster. However there are also currently significant limitations.
+
+Configuration is similar to above except the "ELASTICSEARCH" source is used.
+
+Note the following bugs/limitations:
+* Objects with nested objects seem to cause problems with 2.0.19 - their support sa
+* It is currently not possible to select aliases, which means that timesliced buckets and "ping pong" buckets (`analytic_thread.jobs.output.preserve_existing_data: false`) cannot be well supported (you can handle timesliced buckets one time, and create 2 sources for the 2 ping/pong buffers and then switch between the manually).
+
 ## ZoomData/SparkSQL
 
-TOOD
-
+This integration is not currently supported by Aleph2.
