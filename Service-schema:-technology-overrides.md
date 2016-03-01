@@ -188,5 +188,32 @@ TODO Example
                 },
 ```
 
+Nested example:
+
+```
+                "data_warehouse_schema": {
+                    "main_table": {
+                        "table_format": {
+                            "address": {
+                                "city": "STRING",
+                                "country": "STRING",
+                                "state": "STRING",
+                                "original": "STRING"
+                            },
+                            "email": {
+                                "emailid": "STRING"
+                            },
+                            "metadata": {
+                                "sourceurl": "STRING"
+                            },
+                            "name": {
+                                "first": "STRING",
+                                "last": "STRING"
+                            }
+                        }
+                    }
+                }
+```
+
 
 
