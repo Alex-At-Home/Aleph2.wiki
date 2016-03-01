@@ -4,7 +4,7 @@ Each element in `bucket.data_schema`, in addition to the generic fields (describ
 
 This section describes the formats used so far. Note that typically these fields can be configured per bucket or globally - the specifics are case-by-case and are described below.
 
-# Elasticsearch - search_index_schema, temporal_schema, columnar_schema, document_schema
+# Elasticsearch - search_index_schema, temporal_schema, columnar_schema, document_schema, data_warehouse_schema
 
 ## search_index_schema
 
@@ -157,6 +157,36 @@ Where:
 * `field_override`: a string/string map that converts the key to the value. Note "dot notation" is supported for both key and value, but with `:` replacing `.`. Eg `{ "obj.fieldA": "obj.fieldA.numeric" }` would map `"obj.fieldA"` to `"obj.fieldA.numeric"`.
 
 Note that currently there is no default transform, but soon Elasticsearch will deduce a sensible field based on the schema.
+
+## data_warehouse_schema
+
+TODO: note field types have to match (BIGINT<>long default int/DOUBLE<>double default decimal/TIMESTAMP<>date) 
+
+TODO Example
+```
+                "data_warehouse_schema": {
+                    "enabled": true,
+                    "main_table": {"table_format": {
+                        "da": "STRING",
+                        "dp": "STRING",
+                        "ibyt": "BIGINT",
+                        "ipkt": "BIGINT",
+                        "obyt": "BIGINT",
+                        "opkt": "BIGINT",
+                        "sa": "STRING",
+                        "sp": "STRING",
+                        "td": "DOUBLE",
+                        "datet": "TIMESTAMP"
+                    }},
+                    "technology_override_schema": {
+                        "table_overrides": {
+                            "main_table": {
+                                "name_mappings": { "datet": "@timestamp" }
+                            }
+                        }
+                    }
+                },
+```
 
 
 
