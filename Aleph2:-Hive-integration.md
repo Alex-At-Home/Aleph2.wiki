@@ -20,6 +20,36 @@ On each of the Aleph2 nodes that run the `ikanow-aleph2` daemon (eg the API node
 cd /opt/aleph2-home/yarn-config; ln -sf /usr/hdp/current/hive-client/conf/hive-site.xml
 ```
 
+## Bucket-level integration
+
+TODO: note field types have to match (BIGINT<>long default int/DOUBLE<>double default decimal/TIMESTAMP<>date) 
+
+TODO Example
+```
+                "data_warehouse_schema": {
+                    "enabled": true,
+                    "main_table": {"table_format": {
+                        "da": "STRING",
+                        "dp": "STRING",
+                        "ibyt": "BIGINT",
+                        "ipkt": "BIGINT",
+                        "obyt": "BIGINT",
+                        "opkt": "BIGINT",
+                        "sa": "STRING",
+                        "sp": "STRING",
+                        "td": "DOUBLE",
+                        "_timestamp": "TIMESTAMP"
+                    }},
+                    "technology_override_schema": {
+                        "table_overrides": {
+                            "main_table": {
+                                "name_mappings": { "@timestamp": "_timestamp" }
+                            }
+                        }
+                    }
+                },
+```
+
 # ZoomData/Data Warehouse integration
 
 This section describes how to integrate the ZoomData BI tool into Aleph2
