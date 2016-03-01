@@ -160,9 +160,28 @@ Note that currently there is no default transform, but soon Elasticsearch will d
 
 ## data_warehouse_schema
 
-TODO: note field types have to match (BIGINT<>long default int/DOUBLE<>double default decimal/TIMESTAMP<>date) 
+The Elasticsearch data warehouse service implementation is based on [Hive](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DDL), and specifically the [elasticsearch-hadoop Hive integration](https://www.elastic.co/guide/en/elasticsearch/hadoop/current/hive.html). 
 
-TODO Example
+See also [these integration notes](https://github.com/IKANOW/Aleph2/wiki/Aleph2:-Hive-integration).
+
+The `technology_override_schema` has the following format:
+
+```
+{
+    "types": [ string ],
+    "url_query": string,
+    "json_query": { ... },
+    "name_mappings": { string: string }
+}
+```
+
+Where:
+* `types` is an array of strings that specifies the elasticsearch types that will be included in the Hive table. By default, the data warehouse service will try to use all types available in the bucket (which it currently only checks each time the bucket is updated).
+* `url_query`: (only one of this or the `json_query` can be specified) a "URL style query" for Elasticsearch, eg `"q=FIELD:TERM"`
+* `json_query`: (only one of this or the `url_query` can be specified) a full (standard) Elasticsearch query object
+* `name_mappings`: Allows to map between ES field names and Hive compatible ones (eg in the example below `@timestamp`) - search for `es.mapping.names` in the elasticsearch-hadoop documentation linked above.
+
+Here's an example of using the `technology_override_schema`  to override the `name`
 ```
                 "data_warehouse_schema": {
                     "enabled": true,
@@ -188,32 +207,4 @@ TODO Example
                 },
 ```
 
-Nested example:
-
-```
-                "data_warehouse_schema": {
-                    "main_table": {
-                        "table_format": {
-                            "address": {
-                                "city": "STRING",
-                                "country": "STRING",
-                                "state": "STRING",
-                                "original": "STRING"
-                            },
-                            "email": {
-                                "emailid": "STRING"
-                            },
-                            "metadata": {
-                                "sourceurl": "STRING"
-                            },
-                            "name": {
-                                "first": "STRING",
-                                "last": "STRING"
-                            }
-                        }
-                    }
-                }
-```
-
-
-
+Note that the field types have to match the corresponding Elasticsearch types, no conversion happens, including between "long" ("BIGINT") and "int" ("INT"), "float" ("FLOAT") and "double" ("DOUBLE"), "date" ("TIMESTAMP") and "long" etc etc.
