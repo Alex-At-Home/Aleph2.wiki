@@ -128,6 +128,10 @@ For example:
 }
 ```
 
+# Data warehouse schema 
+
+TODO
+
 # Generic writer configuration
 
 Any schema that supports bulk write (currently `search_index_service` and `storage_service`) supports a set of generic write options, normally under the fieldname ``:
@@ -151,3 +155,4 @@ eg
 ```
 
 The defaults depend on the specific technology and service.
+
