@@ -60,3 +60,8 @@
   * `DataImportManager.harvest_enabled` - whether this data import manager supports harvest orchestration (default `true`)
   * `DataImportManager.analytics_enabled` - whether this data import manager supports analytics orchestration (default `false`)
   * `DataImportManager.governance_enabled` - whether this data import manager supports data governance, eg deletion based on age (default `true`)
+
+* Logging Service
+  * `CoreLoggingService.default_time_field` - field name to output logging message timestamps as (defaults to 'date')
+  * `CoreLoggingService.default_user_log_level` - log4j Level to default user messages as https://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/Level.html (defaults to 'OFF')
+  * `CoreLoggingService.default_system_log_level` - log4j Level to default system messages as https://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/Level.html (defaults to 'OFF')
