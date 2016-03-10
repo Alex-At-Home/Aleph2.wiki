@@ -164,6 +164,7 @@ _Accessing a bucket's data service:_
    "filter": { ... },
    "config": {
       "new_data_only": true|false,
+      "high_granularity_filter": true|false,
       "time_min": string,
       "time_max": string,
       "test_record_limit_request": integer
@@ -198,6 +199,7 @@ Where:
       * Instead of the fields starting with `$` they start with `:`, eg `:tmin`
 * `config` has the following schema:
    * `new_data_only`: (not currently supported - on the near term roadmap) will only process data that it has not already processed, based on various timestamps declared in the data schema.
+   * `high_granularity_filter`: if `true` then will attempt to enforce the `filter` (and potentially `config`) exactly, and will error on job creation if that isn't possible. If `false` then the follow-on analytics should not assume that the records match the `filter`/`config` (trade-offs may be made between performance and false positives). If not present then either may be applied, so follow-on analytics should assume it behaves like `false`.
    * `time_min`: A human readable string (eg "1 day") expressing the newest data that will be processed - note the granularity of this is (currently) the `grouping_period` in the storage schema (for `storage_service`), or in the temporal schema (for other data services)
    * `time_max`: A human readable string (eg "1 day") expressing the newest data that will be processed, same remarks apply as for `time_min`
    * `test_record_limit_request`: If running a test version of the bucket, then this limit is a requested limit on the amount of data to be returned. This request might only be partially satisfied (eg that many records per input split), but it can help reduce the amount of data processed during smaller tests.
