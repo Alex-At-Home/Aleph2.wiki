@@ -16,6 +16,7 @@ The `technology_override` object format is as follows (this goes under `filter` 
          "file_pattern": string,
 
          "root_fields": [ string ],
+         "attribute_prefix": string,
          "ignore_fields": [ string ],
          "preserve_case": boolean,
 
@@ -35,6 +36,7 @@ Where
 * For XML (`xml`):
    * `file_pattern`: a regular expression (defaults to `"^.*.xml$"`) - this parser is only applied if the path name matches this regix.
    * `root_fields`: If specified, then a list of XML fields which will trigger a record being extracted from the XML stream. If not specified, then will assume the format is `<?> <??>RECORD<??>...<??>RECORD<??> </?>`
+   * `attribute_prefix`: (If not specified, then attributes are ignored) A string that is used to prefix attributes as they are converted to JSON fields.
    * `ignore_fields`: If specified, then any fields are removed (all their children are promoted one level). This is useful because XML often uses the `<record><elements><element>...<element><elements><records>` format
       * _For example in the above format, `"ignore_fields": ["elements"]` would simplify the incoming streaming to `<record><element>...<element></record>`, which would then map to the JSON '{ "element": [ ... ] }'_
    * `preserve_case`: If `false` (default `true`) then all the elements are converted to lower case.
