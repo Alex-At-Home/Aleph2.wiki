@@ -6,7 +6,7 @@
 
 It is not currently possible to override any of the input settings when using the enrichment syntax, and only JSON can be imported. However when using the analytic thread syntax, input settings can be overridden, and XML is supported.
 
-The `technology_override` object format is as follows:
+The `technology_override` object format is as follows (this goes under `filter` in `analytic_thread.jobs.inputs`):
 
 ```
 {
@@ -51,11 +51,11 @@ If multiple parsers all hit, only the first match is used.
 
 ### Hadoop - Inputs - Elasticsearch (search_index_service/document_service)
 
-TODO
+Described under [general analytics](https://github.com/IKANOW/Aleph2/wiki/General-Analytics-Overview#batch-analytic-jobs---inputs).
 
 ### Hadoop - Inputs - MongoDB (document_service.v1)
 
-TODO
+Described under [general analytics](https://github.com/IKANOW/Aleph2/wiki/General-Analytics-Overview#batch-analytic-jobs---inputs).
 
 ## Hadoop - Processing
 
