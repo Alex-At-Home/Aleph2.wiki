@@ -5,7 +5,7 @@ The purpose of this page is to describe how the logical Aleph2 concepts are mapp
 ## Shared
 
 * Shared library: `aleph2_shared.library`
-* Shared library datastore: TODO
+* Shared library datastore: (currently none)
 
 ## Data import
 
@@ -17,7 +17,7 @@ The purpose of this page is to describe how the logical Aleph2 concepts are mapp
 
 ## Data analytics
 
-* Analytic thread store: `aleph2_data_analytics.thread`
+* Analytic trigger store: `aleph2_data_analytics.trigger_store`
 * Analytic technology datastores: `aleph2_data_stores_<n>.analytic_tech_<id>`
 * Analytic module datastores: `aleph2_data_stores_<n>.analytic_module_<id>`
 
@@ -27,5 +27,5 @@ TODO
 
 ## Bucket data
 
-* Data bucket with name `/app/aleph2/data/path1/.../pathN`: TODO
+* Data bucket with name `/app/aleph2/data/path1/.../pathN`: (no data stored in mongodb)
 
