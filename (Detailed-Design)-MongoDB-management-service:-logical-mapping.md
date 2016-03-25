@@ -23,7 +23,7 @@ The purpose of this page is to describe how the logical Aleph2 concepts are mapp
 
 ## Security
 
-* (currently no aleph2-specific security)
+* (currently no aleph2-specific security collections in mongodb)
 
 ## Bucket data
 
