@@ -60,6 +60,8 @@ The exclude list is similar but will preclude fields that otherwise would be tre
 * `field_type_include_list`: [ string, string, ... ] - a list of field types (string/date/number) to default as columnar
 * `field_type_exclude_list`: [ string, string, ... ] - a list of field types to exclude from columnar treatment
 
+*NOTE*: if an `enabled` but otherwise empty columnar schema is specified, then it applies the system defaults of `"field_type_include_list": [ "string", "number", "date" ]`, ie everything.
+
 For example:
 
 ```
