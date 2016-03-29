@@ -100,8 +100,36 @@ See [here](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-over
 * `deduplication_fields`: an array of fields that defines a unique key for the document (on which deduplication occurs). Partial keys are supported, however if a document has no matching fields it is discarded. If not specified (but `deduplication_policy` is set), then defaults to `[ "_id" ]`
 * `deduplication_contexts`: an array of bucket paths (including globs) that defines all the buckets over which deduplication occurs (eg `[ "/bucket/harvest_set_*/deduplication_set_1/**", ""/bucket/analytics_set_*/deduplication_set_1/**"" ]`. Note odd behavior can result if the different buckets all have different `deduplication_contexts`
    * Defaults to just the bucket being processed
-
+* `custom_deduplication_configs`: a list of enrichment configurations (currently: only the first is executed) that are run on the following data:
+   * if `custom_finalize_all_objects` is `false` (default) then all incoming duplicate objects (_not_ those with the same/older timestamp as an existing object, in the `custom_update` case) 
+   * if `custom_finalize_all_objects` is `true` (defaults to `false`): then as above and _also_ all non-duplicate objects
+   * Note that each duplicate key corresponds to a single call to `onObjectBatch` in the enrichment module, with `batch` being (in order) all incoming duplicates and all existing duplicates, and `grouping_key` set to the deduplication field/fields. 
+      * `batch_size` is somewhat different: if there are DB-side duplicates, then it counts _incoming objects_, if there aren't (in "finalize mode") it is empty; it can usefully be thought of as "a counter until you hit a duplicate db object".
+         * Unfortunately there is not currently a way of counting the number of DB objects without iterating through them.
+         * Finally note that the `IBatchRecord` objects for DB-side duplicates in `batch` have the property `injected` set to `true` (and false for incoming objects)
+* `custom_policy`: `lax`, `strict` (default), or `very_strict`:
+   * if `lax`: any objects of any type can be emitted from the custom enrichment module
+   * if `strict`: if you emit a "new" object (ie one that doesn't have the same `_id` as one of the DB duplicates), then it _must_ have a _different_ set of deduplication fields.
+   * if `very_strict`: only one object can be emitted from each call to `onObjectBatch` (and also `delete_unhandled_duplicates` defaults to true)
+* `custom_finalize_all_objects`: see above (only applies if `deduplication_policy` is `custom` or `custom_update`)
 See also the [advanced schema](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides#document_schema).
+* `delete_unhandled_duplicates`: if true (defaults to false unless `custom_policy` is `very_strict`) then any duplicate objects that aren't overwritten by an incoming object are deleted. 
+   * _So for example, in the `custom` case, if there were 3 objects with the same deduplication fields in the database, an incoming one is received, and the custom enrichment updates an emits the first, then the second two objects would then be deleted._
+
+For example:
+
+```
+{
+   "deduplication_timing": "custom", //(currently only supported field)
+   "deduplication_policy": "custom",
+   "custom_policy": "strict",
+   "deduplication_fields": [ "url", "source" ],
+   "dedupliation_contexts": [ "/my/bucket", "/someone/else/s/bucket" ],
+   "custom_finalize_all_objects": true,
+   "delete_unhandled_duplicates": false,
+   "custom_deduplication_configs": [ { "module_name_or_id": "/app/aleph2/library/my_custom_dedup_logic.jar" } ]
+}
+```
 
 # Storage schema
 
