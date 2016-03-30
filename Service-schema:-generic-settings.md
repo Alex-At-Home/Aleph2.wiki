@@ -32,6 +32,8 @@ The remainder of this page describes the generic service-specific parameters.
 
 # Search index schema
 
+* `tokenize_by_default`: Search indexes normally support tokenization (eg "the word" -> "the","word"), and by default this is enabled. Use this field to override that, ie set to false to treat each field like a single token/value (ie like a conventional database field).
+* `tokenization_override`: By default, two tokenization schemes are supported, `"_none_"` (no tokenization, as above), and `"_default_"`, whatever the search index's default is (eg decompose into words by `" "`). Different technologies (and configurations) might support additional tokenization schemes. Then this field TODO
 * `target_index_size_mb`: A user preference for the maximum size of the index files generated (in Megabytes) (defaults to no limit)
 * `target_write_settings`: A collection of write settings described below under "generic writer configuration" 
 
