@@ -33,12 +33,34 @@ The remainder of this page describes the generic service-specific parameters.
 # Search index schema
 
 * `tokenize_by_default`: Search indexes normally support tokenization (eg "the word" -> "the","word"), and by default this is enabled. Use this field to override that, ie set to false to treat each field like a single token/value (ie like a conventional database field).
-* `tokenization_override`: By default, two tokenization schemes are supported, `"_none_"` (no tokenization, as above), and `"_default_"`, whatever the search index's default is (eg decompose into words by `" "`). Different technologies (and configurations) might support additional tokenization schemes. Then this field TODO
+* `tokenization_override`: By default, two tokenization schemes are supported, `"_none_"` (no tokenization, as above), and `"_default_"`, whatever the search index's default is (eg decompose into words by `" "`). Different technologies (and configurations) might support additional tokenization schemes. Then this field is a map of "columnar schemas" (see below under "Columnar Schema", and also the example) that specifies the fields that map to the given tokenization scheme. 
+   * _(Normally only one of `"_default_"`/`"_none_"` is needed since all other fields default to tokenized/non-tokenized based on the `tokenize_by_default` field)_.
+   * _(Elasticsearch supports dual tokenization of fields to support both columnar type operations and also tokenized searches, see under [Advanced schema configurtion](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides#search_index_service) for details_.
+* `type_override`: Maps types to "columnar schemas" (see below under "Columnar Schema", and also the example).
+   * All search indexes support "string"/"date"/"double"/"long"/"number". Elasticsearch also supports "ip".
 * `target_index_size_mb`: A user preference for the maximum size of the index files generated (in Megabytes) (defaults to no limit)
 * `target_write_settings`: A collection of write settings described below under "generic writer configuration" 
 
 ```
 "search_index_schema": {
+   "tokenization_override": {
+      "_default_": {
+         "field_include_list": [ "tokenize_me" ],
+         "field_include_pattern_list": [ "tokenize_me_*" ]
+      },
+      "_none_": {
+         "field_include_list": [ "untokenize_me" ],
+         "field_include_pattern_list": [ "untokenize_me_*" ]
+      }
+   },
+   "type_override": {
+      "ip": {
+         "field_include_pattern_list": [ "*_addr" ]
+      },
+      "date": {
+         "field_include_list": [ "ts", "te" ]
+      }
+   },
    "target_index_size_mb": 1000,
    "target_write_settings": {
       "target_write_concurrency": 10,
