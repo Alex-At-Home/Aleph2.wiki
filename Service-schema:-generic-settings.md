@@ -34,8 +34,8 @@ The remainder of this page describes the generic service-specific parameters.
 
 * `tokenize_by_default`: Search indexes normally support tokenization (eg "the word" -> "the","word"), and by default this is enabled. Use this field to override that, ie set to false to treat each field like a single token/value (ie like a conventional database field).
 * `tokenization_override`: By default, two tokenization schemes are supported, `"_none_"` (no tokenization, as above), and `"_default_"`, whatever the search index's default is (eg decompose into words by `" "`). Different technologies (and configurations) might support additional tokenization schemes. Then this field is a map of "columnar schemas" (see below under "Columnar Schema", and also the example) that specifies the fields that map to the given tokenization scheme. 
-   * _(Normally only one of `"_default_"`/`"_none_"` is needed since all other fields default to tokenized/non-tokenized based on the `tokenize_by_default` field)_.
-   * _(Elasticsearch supports dual tokenization of fields to support both columnar type operations and also tokenized searches, see under [Advanced schema configurtion](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides#search_index_service) for details_.
+   * (Normally only one of `"_default_"`/`"_none_"` is needed since all other fields default to tokenized/non-tokenized based on the `tokenize_by_default` field).
+   * (Elasticsearch supports dual tokenization of fields to support both columnar type operations and also tokenized searches, see under [Advanced schema configurtion](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides#search_index_service) for details.
 * `type_override`: Maps types to "columnar schemas" (see below under "Columnar Schema", and also the example).
    * All search indexes support "string"/"date"/"double"/"long"/"number". Elasticsearch also supports "ip".
 * `target_index_size_mb`: A user preference for the maximum size of the index files generated (in Megabytes) (defaults to no limit)
