@@ -10,6 +10,8 @@ This section describes the formats used so far. Note that typically these fields
 
 The following parameters go in the `technology_override_schema` sub-object of `data_schema.search_index_service`. Note that these objects can also be specified globally in the properties file, using the format `ElasticsearchIndexService.search_technology_override.<fields>=<value>`
 
+* `dual_tokenize_by_default`: (`false` by default). If `true`, then all string fields generate two fields in Elasticsearch, `"X"` which is either tokenized or not depending on the generic schema, and `"X.raw"` (if tokenization is the default), or `"X.token"` (otherwise).
+* `dual_tokenization_override`: Allows the user to override the dual tokenization default using the "columnar schema", where `*include*` turns dual tokenization on, and `*exclude*` turns it off.
 * `collide_policy`: `error`|`new_type` - (defaults to `new_type`). Elasticseach by default will error if it receives objects with inconsistent inferred schemas (Eg field "a" is first a string, then a number). If `new_type` is set, then the platform automatically generates a new type using the `type_name_or_prefix` below, eg `"type_1"`, `"type_2"`, etc
 * `type_name_or_prefix`: string - (defaults to `"data_object"` for `"collide_policy": "error"`, to `"type_"` for `"collide_policy": "new_type"`) the type used to store the objects in the given index.
    * NOTE that if `collide_policy` is set to `"new_type"` then this is treated as the prefix (the types are `<prefix>1`, `<prefix>2`, etc). As a result only the `"_default_"` mapping is copied into the template, all others are ignored.
