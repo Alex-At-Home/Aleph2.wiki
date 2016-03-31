@@ -61,8 +61,10 @@
   * `DataImportManager.analytics_enabled` - whether this data import manager supports analytics orchestration (default `false`)
   * `DataImportManager.governance_enabled` - whether this data import manager supports data governance, eg deletion based on age (default `true`)
 
-* Logging Service - (Core Logging Service only)
-  * `CoreLoggingService.default_time_field` - field name to output logging message timestamps as (defaults to 'date')
-  * `CoreLoggingService.default_user_log_level` - log4j Level to default user messages as https://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/Level.html (defaults to 'OFF')
-  * `CoreLoggingService.default_system_log_level` - log4j Level to default system messages as https://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/Level.html (defaults to 'OFF')
-  * `CoreLoggingService.system_mirror_to_log4j_level` - log4j Level to output system messages to log4j, set to 'OFF' to not output any messages to log4j (this allows for external logging rather than messages going into ES) (defaults to 'OFF')
+* Logging Service
+  * `service.LoggingService.interface` - should always be `com.ikanow.aleph2.data_model.interfaces.shared_services.ILoggingService`
+  * `service.LoggingService.service` - can be one of `com.ikanow.aleph2.logging.service.LoggingService` (standard - writes to a "logging bucket"), `com.ikanow.aleph2.logging.service.Log4jLoggingService` (Writes to log4j), or `com.ikanow.aleph2.logging.service.NoLoggingService` (doesn't write any logging out at all)
+  * `LoggingService.default_time_field` - field name to output logging message timestamps as (defaults to 'date')
+  * `LoggingService.default_user_log_level` - log4j Level to default user messages as https://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/Level.html (defaults to 'OFF')
+  * `LoggingService.default_system_log_level` - log4j Level to default system messages as https://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/Level.html (defaults to 'OFF')
+  * `LoggingService.system_mirror_to_log4j_level` - log4j Level to output system messages to log4j, set to 'OFF' to not output any messages to log4j (this allows for external logging rather than messages going into ES) (defaults to 'OFF')
