@@ -45,3 +45,8 @@ user_logger.log(Level.ERROR,
     Optional.of((b)->{return BeanTemplateUtils.clone(b).with(BasicMessageBean::message,"Error: processing time exceeded 5000ms ("+b.details().get("proc_time_ms_sum")+" ms)").done();}),
     LoggingMergeFunctions.sumField("proc_time_ms","proc_time_ms_sum"));
 `
+
+3. Inefficient Usage
+`//...in some method that passed in a context and bucket e.g. IHarvestTechnologyModule.onXXX`
+`final IBucketLogger user_logger = context.getLogger(Optional.of(bucket));`
+`user_logger.inefficientLog(Level.ERROR, ErrorUtils.buildErrorMessage(this.class.getSimpleName(),"onUpdatedSource","Error getting some value: " + some_value));`
