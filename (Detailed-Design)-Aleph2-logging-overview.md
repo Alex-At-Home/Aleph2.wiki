@@ -19,7 +19,7 @@ IBucketLogger has many functions to log messages, it has 3 main modes:
 3. Inefficient - IBucketLogger.inefficientLog(Level, BasicMessageBean) - this method is inefficient because you are required to build the BasicMessageBean object even if this message is going to be filtered out and not emitted.  It should be used sparingly.
 
 #Configuration
-TODO - 3 types and their config values, or link to config page
+If you need to configure the logging service, see the reference on this page: https://github.com/IKANOW/Aleph2/wiki/Aleph2:-configuration-reference
 
 #Examples
 1. Normal Usage
