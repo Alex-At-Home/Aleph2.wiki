@@ -18,4 +18,4 @@ Related projects:
 * [Aleph2 contributed services and modules](https://github.com/IKANOW/Aleph2-contrib)
    * _Connectors for Elasticsearch, MongoDB, TitanDB; Hadoop, Storm, Spark._
 * [Aleph2 example application code](https://github.com/IKANOW/Aleph2-examples)
-   * _Importers leveraging Logstash, Flume; Enrichment/analytic modules supporting Python and JS; security plugins for SAML and LDAP._
+   * _eg Importers leveraging Logstash, Flume; Enrichment/analytic modules supporting Python and JS; security plugins for SAML and LDAP._
