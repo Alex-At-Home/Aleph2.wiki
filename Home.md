@@ -2,7 +2,7 @@
 
 The IKANOW v2 meta-database and analytics platform
 
-Aleph2 provides a single, self-consistent, interface and orchestration framework for data-driven applications:
+Aleph2 provides a single, self-consistent, orchestration framework for data-driven applications:
 * Plugin different NoSQL/graph/SQL/domain-specific data stores - Aleph2 provides consumers with a technology-independent view of the underlying data (but with the option to access the data stores' underlying capabilities directly at the expense of future compatibility).
 * Use JSON to create and schedule ETL ("harvest and enrichment") pipelines using either the provided components (eg Flume/logstash) or by plugging in script or JVM based modules or technologies.
 * Use JSON to create, schedule, and interconnect real-time and batch analytics components using either the provided components (eg Storm/Spark/Hadoop; arbitrary JS; efficient JVM implementation of various generic operations such as aggregation and joins) or again by plugging in script or JVM based modules or technologies.
