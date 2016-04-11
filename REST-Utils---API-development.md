@@ -13,7 +13,6 @@ We want to allow access to these areas via a generic API:
 1D. Bucket State (harvest|enrich|analytic)
 
 1E. Library State (TODO get clarity on this)
-
 2. Bucket Data Services Crud (e.g. bucketX.search_index_service)
 
 We can support 1 endpoint that parses the url to point to the correct services (or just 2 endpoints, one for each type if they are sufficiently different in the end?)
