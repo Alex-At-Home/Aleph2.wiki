@@ -40,3 +40,7 @@ management_db
  * shared_library = shared library crud service
  * bucket_state (harvest|enrich|analytics) = bucket state crud service?
  * library_state = library state crud service?
+data_service
+ * search_index = search index service
+ * storage = storage service
+ * etc, etc for each service
