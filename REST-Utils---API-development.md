@@ -18,9 +18,11 @@ We want to allow access to these areas via a generic API:
 
 We can support 1 endpoint that parses the url to point to the correct services (or just 2 endpoints, one for each type if they are sufficiently different in the end?)
 
-http://API_SERVER/aleph2_api/<service.read|write.identifier>
+`http://API_SERVER/aleph2_api/<service.read|write.identifier>`
+
 or (if we can't route easily with /*/*/* and get the distinct pieces easily)
-http://API_SERVER/aleph2_api/<service>/<read|write>/<identifier>
+
+`http://API_SERVER/aleph2_api/<service>/<read|write>/<identifier>`
 
 Where:
 SERVICE = name of service we want to get
