@@ -44,3 +44,19 @@ data_service
  * search_index = search index service
  * storage = storage service
  * etc, etc for each service
+
+
+> Query/Params/Reponse
+> bucket store:
+> GET - get a bucket
+>  URL PARAM? - ID 
+>  DATA - Queryspec json
+> POST - insert a new bucket via post data (update if an id/full_name is included or just fail out say you need to PUT 
+> already exists?)
+>  DATA - bucket json
+> PUT - update an existing bucket (must give id or queryspec)
+>  URL PARAM - ID
+>  DATA - queryspec json + updatespec json
+> DELETE - remove bucket
+>  URL PARAM - ID
+>  DATA - queryspec json
