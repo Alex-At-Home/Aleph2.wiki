@@ -14,7 +14,7 @@ This page is just a list of any non-standard setup that is required to build the
 # Windows specific
 
 * Tests/executables must be run with `-Dhadoop.home.dir=<PATH\TO>aleph2_storage_service_hdfs\win_hadoop_home -Djava.library.path=<PATH\TO>aleph2_storage_service_hdfs\win_hadoop_home\bin\hadoop.dll`
-  * (this can be set in eclipse via Windows>Preferences>Java>Installed JREs, pick default JDK, set in the options text field; when running from the command line, use JAVA_OPTS)
+  * (this can be set in eclipse via Windows>Preferences>Java>Installed JREs>pick default JDK>edit>Default VM Arguments>add the 2 hadoop config parms above)
   * (the extra hadoop.dll setting seemed to be necessary for some environments but not all)
   * (note that standalone Hadoop still can't be launched in most Win8 environments - this is on the "to fix" list)
 
