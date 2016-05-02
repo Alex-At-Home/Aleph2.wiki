@@ -65,7 +65,7 @@ data_service
 
 
 
-Running Current Dev API -
+# Running Current Dev API -
 1. Import both (as well as required deps, such as data_model, aleph2_search_index_service_elasticsearch):
 https://github.com/IKANOW/Aleph2-contrib/tree/master/aleph2_rest_utils
 https://github.com/IKANOW/Aleph2-examples/tree/master/aleph2_rest_utils_web
