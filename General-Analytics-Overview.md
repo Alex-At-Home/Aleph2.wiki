@@ -57,7 +57,7 @@ The simplest trigger schema is described below:
 The above `trigger_config` schema contains the following fields:
 * `enabled`: this object is ignored if set to `false`. If there is no/disabled `trigger_config` object then the bucket is activated once published, but will not then re-active unless the bucket is re-published.
 * `auto_calculate`: if this is set to `true` (the default) then the bucket will activate when there is data in _all_ of the _external_ inputs (see below for information on how inputs are specified). For more complex input criteria there is the `trigger` attribute, which is described below. If `false` then will always active every `schedule` period (see below).
-   * _(Note that the triggering for internal bucket inputs (eg `search_index_service`) is not currently wired up, create an issue if this is needed, it is only a few lines of code)_.
+   * _(Note that the triggering for internal bucket inputs (eg `search_index_service`) is not currently wired up, create an issue if this is needed, it is only a few lines of code. Until then such triggers will never fire)_.
 * `schedule`: A human readable time or schedule (eg `"10 min"`, every 10 minutes; `"Wed 3pm"`, every Wednesday at 3pm; `"2018-01-01 12:00"`, a specific one-off date) when the trigger will be _checked_ ... or if there is no trigger specified (ie `auto_calculate` missing or `false` and no `trigger` attribute) when the bucket will be activated. Note that if `schedule` is not specified but the root level bucket `poll_frequency` is specified then the `poll_frequency` will be used instead.
 
 # Batch analytic jobs
