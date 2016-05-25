@@ -7,7 +7,7 @@ In some cases the software will be compatible against other versions (it is note
 * Elasticsearch 1.7
    * _(tested but not exhaustively vs 1.4)_
 * HDP 2.3 (or any CDH version satisfying the following)
-   * TODO all the HDP 2.3.4 stack
+   * All the HDP 2.3 stack (see Hortonworks web page for details)
 * MongoDB 2.4-2.6
 * Infinit.e 1.6 (currently **required**)
    * _(Note Infinit.e is not compatible with HDP2.3, so the v1 analytics engine will not function, all harvest and API functions will continue to work though)_
