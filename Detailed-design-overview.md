@@ -7,6 +7,7 @@ The purpose of this page is to link to useful and relevant lower level design do
 * [External assets](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-Distributed-artefacts)
 * [MongoDB collection names for the management db](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-MongoDB-management-service:-logical-mapping)
 * [Security roles and permissions](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-Aleph2-security-roles-and-permissions)
+* [Filesystem paths](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-Aleph2-filesystem-layout)
 
 # Software design documentation
 
