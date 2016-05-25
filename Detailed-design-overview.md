@@ -23,5 +23,6 @@ The purpose of this page is to link to useful and relevant lower level design do
 
 # Misc
 
+* [SSO configuration](https://github.com/IKANOW/Aleph2-examples/blob/master/aleph2_web_sso/README.md)
 * [Setting up an Aleph2 development environment](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-Development-envionment-requirements)
 
