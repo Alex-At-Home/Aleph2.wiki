@@ -2,6 +2,8 @@ This page contains a list of versions known to work with the current version of 
 
 In some cases the software will be compatible against other versions (it is noted when this is known one way or the other), in some cases it will require changing the versions in Maven and rebuilding, and in some cases it will not be possible at all.
 
+See the technology stack diagram [here](https://github.com/IKANOW/Aleph2/wiki/Aleph2:-top-level-architecture-diagrams#technology-stack).
+
 ## January 2016 (v2.6)
 
 * Elasticsearch 1.7
