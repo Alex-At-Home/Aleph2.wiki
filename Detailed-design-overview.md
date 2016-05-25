@@ -1,0 +1,18 @@
+# Overview
+
+The purpose of this page is to link to useful and relevant lower level design documentation for people interested in taking more of a deep dive into the code.
+
+# Named assets
+
+* [External assets](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-Distributed-artefacts)
+* [MongoDB collection names for the management db](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-MongoDB-management-service:-logical-mapping)
+* [Security roles and permissions](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-Aleph2-security-roles-and-permissions)
+
+# Software design documentation
+
+* Internal design documents ([private wiki](https://ikanow.jira.com/wiki/display/INF/V2+detailed+design+diagrams))
+
+# Lower level component design
+
+* TODO Logging service
+* TODO security service
