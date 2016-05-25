@@ -12,6 +12,7 @@ The purpose of this page is to link to useful and relevant lower level design do
 # Software design documentation
 
 * Internal design documents ([private wiki](https://ikanow.jira.com/wiki/display/INF/V2+detailed+design+diagrams))
+   * [Early thoughts on harvest/analytics distribution](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-Aleph2:-Distributing-harvest-and-analytics-technologies-across-multiple-nodes)
 
 # Lower level component design
 
@@ -19,3 +20,8 @@ The purpose of this page is to link to useful and relevant lower level design do
    * [General log4j/sl4j design notes](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-Aleph2-and-java-logging-technologies)
 * TODO security service
    * [(Original security design before Joern reworked it)](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-Aleph2-security-architecture)
+
+# Misc
+
+* [Setting up an Aleph2 development environment](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-Development-envionment-requirements)
+
