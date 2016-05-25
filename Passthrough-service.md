@@ -4,3 +4,5 @@ TODO write up the different cases where passthrough service is useful:
 * Group not at the start: PASS->(group)JS
 * Load balancing: JS->(group)PASS->JS
 * Deduplication scenarios: JS1->(group)JS2->DEDUP(JS3)
+
+TODO configuration
