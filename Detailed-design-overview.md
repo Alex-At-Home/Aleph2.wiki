@@ -18,7 +18,7 @@ The purpose of this page is to link to useful and relevant lower level design do
 
 * [Aleph2 Logging service](https://github.com/IKANOW/Aleph2/wiki/%28Detailed-Design%29-Aleph2-logging-overview)
    * [General log4j/sl4j design notes](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-Aleph2-and-java-logging-technologies)
-* TODO security service
+* Security service
    * [(Original security design before Joern reworked it)](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-Aleph2-security-architecture)
 
 # Misc
