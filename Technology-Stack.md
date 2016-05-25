@@ -1,1 +1,0 @@
-![Aleph2 modular architecture](https://ikanow.jira.com/wiki/download/attachments/70352927/HDP%20modular%20architecture.png?api=v2)
