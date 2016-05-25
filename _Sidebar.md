@@ -13,7 +13,6 @@
 * [Installation from RPM](https://github.com/IKANOW/Aleph2/wiki/Aleph2-installation)
 * [Advanced Configuration](https://github.com/IKANOW/Aleph2/wiki/Aleph2:-configuration-reference)
 * [Technology compatibility](https://github.com/IKANOW/Aleph2/wiki/Technology-versions)
-* [Technology stack](https://github.com/IKANOW/Aleph2/wiki/Technology-Stack)
 
 ### User information
 
