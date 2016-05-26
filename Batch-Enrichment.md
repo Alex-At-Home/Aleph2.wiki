@@ -98,6 +98,8 @@ If a pipeline element has a non-empty `grouping_fields` array, then it is reques
 
 Note that Hadoop (currently the only supported enrichment engine) can only handle one grouping operation per pipeline (though it can have arbitrarily many elements to the left/right of the element that has the `grouping_fields` specified, corresponding to a `Map-Map-..-Map-Combine-Reduce-Map-Map-...` type pipeline).
 
+_Note that Hadoop (currently the only supported enrichment engine) cannot have a grouping field on the _first_ element in the pipeline (the [Passthrough service](https://github.com/IKANOW/Aleph2/wiki/Passthrough-service) can be used to work around that limitation._
+
 One important thing to understand is how the "batch" methods (eg `onObjectBatch` in Java or `handle_batch_java` in JS) are called in grouping scenarios:
 * The module that has the `grouping_fields` set is called once per unique keyset, with a stream of _all_ records with that matching key, _no_ "batching-by-size"
 * Modules _after_ the grouping are called once per batch, with keyset ignored (ie a batch can have >1 keyset, and a records with a single keyset can be split across multiple batches)
