@@ -11,6 +11,10 @@ There are a few different scenarios under which it is useful:
    * `PASS/USER1 -> (group) PASS -> USER2` (PASS/USER1 depending on if there is any pre-processing to be performed)
    * or even: `PASS/USER1 -> (group) PASS -> PASS -> USER2` (see [here](https://github.com/IKANOW/Aleph2/wiki/Batch-Enrichment#grouping) for brief discussion on how the batching/performance profile depends on the location of the module(s) with `grouping_fields`).
 
+# Security considerations
+
+The Passthrough service does not execute any user/unsafe code and is therefore safe to allow any user with "write" permissions on a bucket. _(And in fact cannot be hidden since it is built into Aleph2 vs being provided via a Shared Library jar)_.
+
 # Logging
 
 Passthrough service contains no additional Aleph2 logging.
