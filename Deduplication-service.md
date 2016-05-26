@@ -6,6 +6,8 @@ The deduplication service can also be used as a "semi efficient" lookup engine a
 
 TODO current limitations
 
+TODO give some grouping field scenarios
+
 # Schema
 
 TODO
