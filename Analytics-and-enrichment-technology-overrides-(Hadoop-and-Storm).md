@@ -85,9 +85,11 @@ Where:
 ## Hadoop - Logging
 
 The Hadoop batch enrichment module performs the following Aleph2 logging:
+* TODO other subsystem
 * subsystem: `"BatchEnrichmentJob"`, command: `"<name>.onStageInitialize"`, level: `INFO`: a module in the pipeline has been successfully initialized
 * subsystem: `"BatchEnrichmentJob"`, command: `"<name>.onStageInitialize"`, level: `ERROR`: initialization of a module in the pipeline has failed
-* TODO
+* subsystem: `"BatchEnrichmentJob.<name>"`, command: `"<name>.onObjectBatch"`, level: `TRACE`: generated after each batch processing completes for a given module (`name` or `"no_name"`), reports the number of data objects input and output.
+* subsystem: `"BatchEnrichmentJob.<name>"`, command: `"<name>.completeBatchFinalStage"`, level: `INFO`: a Hadoop mapper has completed running, reports the number of data objects input and output.
 
 # Storm
 
