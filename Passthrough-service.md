@@ -11,10 +11,18 @@ There are a few different scenarios under which it is useful:
    * `PASS/USER1 -> (group) PASS -> USER2` (PASS/USER1 depending on if there is any pre-processing to be performed)
    * or even: `PASS/USER1 -> (group) PASS -> PASS -> USER2` (see [here](https://github.com/IKANOW/Aleph2/wiki/Batch-Enrichment#grouping) for brief discussion on how the batching/performance profile depends on the location of the module(s) with `grouping_fields`).
 
-* Logging
+# Logging
 
 Passthrough service contains no additional Aleph2 logging.
 
-* Configuration
+# Configuration
 
+No configuration can be specified, and the Passthrough service will work as advertized.
+
+Alternatively, there are a few "advanced configurations" defined by the following schema inserted into the `config` field of the enrichment configuration.
+
+```
+{
 TODO configuration
+}
+```
