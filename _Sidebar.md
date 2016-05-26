@@ -23,7 +23,8 @@
      * [Deduplication service](https://github.com/IKANOW/Aleph2/wiki/Deduplication-service)
   * Streaming enrichment
   * [General analytics](https://github.com/IKANOW/Aleph2/wiki/General-Analytics-Overview)
-  * [Advanced analytic/enrichment configuration](https://github.com/IKANOW/Aleph2/wiki/Analytics-and-enrichment---technology-overrides)
+  * [Advanced analytic/enrichment configuration (Hadoop/Storm)](https://github.com/IKANOW/Aleph2/wiki/Analytics-and-enrichment-technology-overrides-(Hadoop-and-Storm))
+  * [Advanced analytic/enrichment configuration (Spark) - TODO](https://github.com/IKANOW/Aleph2/wiki/Analytics-and-enrichment-technology-overrides-(Spark))
 * [Generic service schema configuration](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-generic-settings)
 * [Advanced service schema configuration](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides)
 * [Connecting locally to a cluster](https://github.com/IKANOW/Aleph2/wiki/Connecting-to-a-Local-Node-(for-developers))
