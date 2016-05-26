@@ -85,7 +85,12 @@ Where:
 ## Hadoop - Logging
 
 The Hadoop batch enrichment module performs the following Aleph2 logging:
-* TODO other subsystem
+* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `INFO`: "Adding storage paths ..." - TODO
+* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `WARN`: "Tried but failed to get ..." - TODO
+* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `INFO`: "Adding data service path ..." - TODO
+* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `WARN`: "No data in specified inputs ..." - TODO
+* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `ERROR`: "Error submitting ..." - TODO
+* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `INFO`: "Hadoop levl overrides ..." - TODO
 * subsystem: `"BatchEnrichmentJob"`, command: `"<name>.onStageInitialize"`, level: `INFO`: a module in the pipeline has been successfully initialized
 * subsystem: `"BatchEnrichmentJob"`, command: `"<name>.onStageInitialize"`, level: `ERROR`: initialization of a module in the pipeline has failed
 * subsystem: `"BatchEnrichmentJob.<name>"`, command: `"<name>.onObjectBatch"`, level: `TRACE`: generated after each batch processing completes for a given module (`name` or `"no_name"`), reports the number of data objects input and output.
