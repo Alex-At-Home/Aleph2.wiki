@@ -84,6 +84,11 @@ Where:
 
 ## Hadoop - Logging
 
+The Hadoop batch enrichment module performs the following Aleph2 logging:
+* subsystem: `"BatchEnrichmentJob"`, command: `"<name>.onStageInitialize"`, level: `INFO`: a module in the pipeline has been successfully initialized
+* subsystem: `"BatchEnrichmentJob"`, command: `"<name>.onStageInitialize"`, level: `ERROR`: initialization of a module in the pipeline has failed
+* TODO
+
 # Storm
 
 Currently there are no technology overrides available for Storm.
