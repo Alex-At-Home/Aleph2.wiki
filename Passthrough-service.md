@@ -17,12 +17,31 @@ Passthrough service contains no additional Aleph2 logging.
 
 # Configuration
 
-No configuration can be specified, and the Passthrough service will work as advertized.
+The enrichment configuration should look like (no `module_name_or_id` is needed because the Passthrough service is built into Aleph2):
+
+```
+{
+   "entry_point": "com.ikanow.aleph2.analytics.services.PassthroughService"
+   "config": { ... }
+}
+```
+No `config` can be specified, and the Passthrough service will work as advertised.
 
 Alternatively, there are a few "advanced configurations" defined by the following schema inserted into the `config` field of the enrichment configuration.
 
 ```
 {
-TODO configuration
+   "output": string
 }
 ```
+
+Where `"output"` is one of:
+* `"$$internal"` - this is the default, the module emits every data object it receives
+* `"$$stop"` - the module _discards_ every data object it receives.
+   * _(this can be useful in complex Spark or Storm topologies where some paths emit data and some don't, and the paths that end with 3rd party modules that emit, you can just chain one of these to the end)_
+* `<bucket path>` - the most useful "advanced configuration" - each object is emitted externally (_not_ internally) to the bucket path
+   * The `"$<field>"` parameter described below allows users dynamic control over which bucket a data object is routed to.
+   * _Don't forget to set the top level `allowed_external_paths` when externally emitting data objects._
+* `"$<field>"` - the behavior is determined by the contents of each data object's field (nesting via dot notation supported), ie it should have the value `"$$internal"`, `"$$stop"`, or a bucket path as above
+
+
