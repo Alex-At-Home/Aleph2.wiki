@@ -12,7 +12,17 @@ The Deduplication service does not itself execute any user/unsafe code and is th
 
 # Logging
 
-TODO
+
+The following system logging subsystems are used (see also below under "Logging"):
+* `subsystem`: `"DeduplicationService"` or `"DeduplicationService.<name>"`, command: <name-or-system>.onStageComplete, level: DEBUG - a summary of the deduplication processing that occured, including the following statistics:
+   * `noduplicate_keys`: The number of unique lookup/deduplication keys for which there were no matching stored data objects
+   * `duplicates_incoming`: The number of input data objects
+   * `duplicates_existing`: The number of data objects already in the data store matched by incoming data objects
+   * `duplicate_keys`: The number of unique lookup/deduplication keys for which there were matching stored data objects
+   * `deleted`: The number of data objects automatically or manually deleted in the custom deduplication stage
+* `subsystem`: `"DeduplicationService"` or `"DeduplicationService.<name>"`, command: <name-or-system>.onStageComplete, level: ERROR - a miscellaneous error occurred.
+
+In the above logging, if the Deduplication service is performing "system deduplication" (ie based off the document schema in the top level data schema), then then the subsystem name is simply `"DeduplicationService"` (and the command name is '"system.onStageComplete"'). If it's an overriden lookup/deduplication stage (ie configured from `"doc_schema_override"`) then the subsystem name is the element name (or "no_name" otherwise).
 
 # Usage
 
