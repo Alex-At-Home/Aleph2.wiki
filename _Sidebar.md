@@ -20,7 +20,7 @@
 * [Create buckets from V1 sources](https://github.com/IKANOW/Aleph2/wiki/Using-the-V1-synchronization-service---controlling-harvesters)
   * [Batch enrichment](https://github.com/IKANOW/Aleph2/wiki/Batch-Enrichment)
      * [Passthrough service](https://github.com/IKANOW/Aleph2/wiki/Passthrough-service)
-     * Deduplication service     
+     * [Deduplication service](https://github.com/IKANOW/Aleph2/wiki/Deduplication-service)
   * Streaming enrichment
   * [General analytics](https://github.com/IKANOW/Aleph2/wiki/General-Analytics-Overview)
   * [Advanced analytic/enrichment configuration](https://github.com/IKANOW/Aleph2/wiki/Analytics-and-enrichment---technology-overrides)
