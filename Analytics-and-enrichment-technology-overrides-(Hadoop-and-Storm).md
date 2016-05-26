@@ -82,21 +82,7 @@ Where:
    * Note the "."s are replaced by ":"s to workaround certain DBs' key issues, eg would actually use "mapred:task:timeout" in the above example)
    * _(Note it is not possible to override parameters set as `"final"` in the XML/Ambari/etc configuration - contact your system administrator for details; in addition, certain parameters might require elevated privileges)_
 
-# Spark
-
 ## Hadoop - Logging
-
-## Spark - Inputs
-
-Currently there are no technology overrides available for Storm. Note that Storm can re-use Hadoop's available inputs, in which case all the technology overrides described there apply.
-
-TODO: link separate Spark page
-
-## Spark - Processing
-
-Currently there are no technology overrides available for Storm.
-
-TODO: link separate Spark page
 
 # Storm
 
