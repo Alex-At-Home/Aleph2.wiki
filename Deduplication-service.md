@@ -32,11 +32,24 @@ As mentioned above, the Deduplication service can be used in two ways:
 
 In both cases the configuration is controlled by same object, the [Document Schema](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-generic-settings#document-schema). Where the schema is specified differs however, this is explained below.
 
-In the former case, it is currently necessary to insert a Deduplication service module into the pipeline (the roadmap intention is/was to integrate it into the `MultiDataServiceOutput` so that it ran by default when the bucket's document schema is enabled).
+In the former case, it is currently necessary to insert a Deduplication service module into the pipeline (the roadmap intention is/was to integrate it into the `MultiDataServiceOutput` so that it ran by default when the bucket's document schema is enabled), eg either at the beginning or middle/end depending on whether you want to avoid the expense of subsequent processing on duplicates, or if some processing is needed to perform the deduplication.
 
-TODO current limitations
+In the latter case, you insert the Deduplication service where you want to perform the lookup, and configure it using the `doc_schema_override` field described below.
 
-TODO give some grouping field scenarios
+One final complication is associated with [grouping](https://github.com/IKANOW/Aleph2/wiki/Batch-Enrichment#grouping):
+* First off, note that there are a few reasons to want to do grouping as part of deduplication:
+   * By grouping on the deduplication keyset, you can minimize the number of lookups performed (this could be significant if there are a large number of incoming objects with a relatively small keyset, which is probably a fringe case)
+   * If performing custom merges and you don't group by deduplication keyset then you can run into problems if the data store is non-transactional/eventually consistent (and eg Elasticsearch is _very_ eventually consistent, with a multi-second index refresh time), ie 2 different nodes can try to merge vs the existing object and changes will be lost. 
+      * (There are technology specific ways of getting around this, eg upserts, but since every technology implements different versions of this, it currently isn't supported as an Aleph2 option)
+      * (But if you _do_ deduplicate the problem goes away, since each data object will only be updated by a single thread)
+
+So basically: in most cases if you are just overwriting/leaving as the result of deduplication, then don't group; if you are doing custom merges, then do group.
+
+If you do group then there's a complication - you can't just do (eg) `PASS->(group)DEDUP` because each unique key would generate a separate lookup, which is typically going to kill the overall performance. 
+
+But equally you can't do (eg) `PASS->(group)PASS->DEDUP` because the `PASS->DEDUP` stage would discard the partitioning by keyset.
+
+Therefore what you have to is: `PASS->(group)USER1->DEDUP`, where USER1 is a user module (Eg a JS script) that merges all the incoming duplicates into a "diff" object, and then those diff objects (one per keyset) can be batched in order to generate efficient lookups.
 
 # Configuration
 
