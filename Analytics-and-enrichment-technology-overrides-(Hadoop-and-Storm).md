@@ -75,7 +75,7 @@ In the `enrichment_meta` objects (Enrichment) or the `analytic_thread.jobs.confi
 Where:
 * `"num_reducers"`: the number of reducers to run, if not specified then the cluster default is used.
    * (should only be specified once per pipeline - which setting is used if multiple are set is not defined")
-* `"use_combiner"`: if grouping then whether to apply a combiner and reducer (`true`, default), or just a reducer (`false`)
+* `"use_combiner"`: if grouping then whether to apply a combiner and reducer (`true`), or just a reducer (`false`, default)
    * (as above, can only be specified once per pipeline)
 * `"requested_batch_size"`: requests the optimum batch size (ie number of records to be passed to each batch request) - note this is not guaranteed to be granted
 * `"config"`: Hadoop parameters (eg "mapred.task.timeout") to override where allowed (by user and system permissions).
