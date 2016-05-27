@@ -64,7 +64,7 @@ There's a lot to take in here, this paragraph provides a general outline and the
    * The JARs of any non-built-in enrichment modules should be added to `library_names_or_ids`
 * `config.language`: defaults to `"jvm"`, in which case it runs the `"main"` of the specified `entry_point`. Other options:
    * `"python"`: this is described under "Spark - Built in processing module - Python"
-   * `"js"`: not currently supported, but note it can be approximated by including [JsScriptEngineService](https://github.com/IKANOW/Aleph2-examples/wiki/JsScriptEngineService:-Javascript-Prototyping-Engine) enrichment modules and then calling the pipeline via `BatchEnrichmentPipelineTopology` (when complete) or currently via [`SparkScalaInterpreterTopology`](https://github.com/IKANOW/Aleph2-examples/wiki/SparkScalaInterpreterTopology:-A-Scala-prototyping-engine-for-Spark)
+   * `"js"`: not currently supported, but note it can be approximated by including [`JsScriptEngineService`](https://github.com/IKANOW/Aleph2-examples/wiki/JsScriptEngineService:-Javascript-Prototyping-Engine) enrichment modules and then calling the pipeline via `BatchEnrichmentPipelineTopology` (when complete) or currently via [`SparkScalaInterpreterTopology`](https://github.com/IKANOW/Aleph2-examples/wiki/SparkScalaInterpreterTopology:-A-Scala-prototyping-engine-for-Spark)
   * `"r"`: not currently supported
 * `config.script` - an arbitrary string passed into the modules (eg specifies the python to run in `"python"` mode, the scala to run with [`SparkScalaInterpreterTopology`](https://github.com/IKANOW/Aleph2-examples/wiki/SparkScalaInterpreterTopology:-A-Scala-prototyping-engine-for-Spark) etc.
 * Various configuration objects:
