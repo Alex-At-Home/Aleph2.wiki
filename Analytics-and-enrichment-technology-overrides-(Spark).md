@@ -72,8 +72,12 @@ There's a lot to take in here, this paragraph provides a general outline and the
    * `config.spark_config` - key/value pairs made available in `SparkConf`/`SparkContext` - dot notation is supported in the keys but with `.` replaced with `:` (note: must start `spark:`)
       * (these parameters are inserted as `--conf <key>=<value>` into the Spark job command line)
    * `config.system_config` - for advanced use, these are inserted into the Spark job command line in the format `<key1> <value1> ... <keyN> <valueN> `
-* Various internal and external assets:
-   * TODO
+* Various internal and external assets, the files specified here are all available in the classpath, though with slight differences depending on the `language`:
+   * `config.uploaded_files` - TODO
+   * `config.uploaded_lang_files` - TODO
+   * `config.external_files` - TODO
+   * `config.external_jars` - like `library_names_or_ids` except these are on the local file system where the job is launched (ie they must either be present on all nodes in the Aleph2 cluster, or `node_list_rules` must be specified to restrict the nodes, or they must be in a shared file system accessible to all nodes, etc)
+   * `config.external_lang_files` - TODO
 
 ## Spark - Built in processing module - Python
 
