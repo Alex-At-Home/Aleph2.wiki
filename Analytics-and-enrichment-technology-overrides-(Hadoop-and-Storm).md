@@ -85,12 +85,12 @@ Where:
 ## Hadoop - Logging
 
 The Hadoop batch enrichment module performs the following Aleph2 logging:
-* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `INFO`: "Adding storage paths ..." - TODO
-* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `WARN`: "Tried but failed to get ..." - TODO
-* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `INFO`: "Adding data service path ..." - TODO
-* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `WARN`: "No data in specified inputs ..." - TODO
-* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `ERROR`: "Error submitting ..." - TODO
-* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `INFO`: "Hadoop levl overrides ..." - TODO
+* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `INFO`: "Adding storage paths ..." - this message is generated for HDFS file-based inputs (internal or external) and lists the paths whose files will be processed
+* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `WARN`: "Tried but failed to get ..." - this message is generated if Aleph2 returns no data for the requested inputs
+* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `INFO`: "Adding data service path ..." - this message is generated for data stored based inputs (eg Elasticsearch vs `search_index_service`) and returns technology-specific metadata such as (eg) the indexes being searched, the query, etc
+* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `WARN`: "No data in specified inputs ..." - the specified inputs were valid but contained no data
+* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `ERROR`: "Error submitting ..." - there was an error submitting the job to Hadoop - lists the configuration and error
+* subsystem: `"BeJobLauncher"`, command: `"startAnalyticJobOrTest"`, level: `INFO`: "Hadoop level overrides ..." - lists the any Hadoop-specific configuration overrides specified by the user
 * subsystem: `"BatchEnrichmentJob"`, command: `"<name>.onStageInitialize"`, level: `INFO`: a module in the pipeline has been successfully initialized
 * subsystem: `"BatchEnrichmentJob"`, command: `"<name>.onStageInitialize"`, level: `ERROR`: initialization of a module in the pipeline has failed
 * subsystem: `"BatchEnrichmentJob.<name>"`, command: `"<name>.onObjectBatch"`, level: `TRACE`: generated after each batch processing completes for a given module (`name` or `"no_name"`), reports the number of data objects input and output.
