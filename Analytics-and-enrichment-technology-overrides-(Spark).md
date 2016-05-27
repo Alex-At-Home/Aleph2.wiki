@@ -56,9 +56,40 @@ The full analytic thread configuration for Spark is (where an actual value is gi
 ```
 
 There's a lot to take in here, this paragraph provides a general outline and the parameters are described in more detail under the module settings:
-* TODO
+* `analytic_type`: if `"stream"` then the module will be immediately executed and will run until the module exits (see below for further details)
+    * _(currently the Kafka input type needed to make Spark a full streaming enrichment capability has not been wired in)_
+* `config.entry_point`: in `"jvm"` mode, specifies the name of the module to be run (see below), note unless the module is built in (again, see below) then the JAR containing it should be specified in `module_name_or_id` (with additional dependencies in `library_names_or_ids`)
+   * _(the `"python"` case is described below, under "Spark - Built in processing module - Python")_
+* `config.enrich_pipeline`: Specify an enrichment pipeline. By default this is not executed, but the functionality can be accessed via the [`EnrichmentPipelineService`](https://github.com/IKANOW/Aleph2-contrib/blob/master/aleph2_analytic_services_spark/src/main/java/com/ikanow/aleph2/analytics/spark/services/EnrichmentPipelineService.java) - examples of this can be seen in the currently incomplete [`BatchEnrichmentPipelineTopology`](https://github.com/IKANOW/Aleph2-contrib/blob/master/aleph2_analytic_services_spark/src/main/java/com/ikanow/aleph2/analytics/spark/assets/BatchEnrichmentPipelineTopology.java)
+   * The JARs of any non-built-in enrichment modules should be added to `library_names_or_ids`
+* `config.language`: defaults to `"jvm"`, in which case it runs the `"main"` of the specified `entry_point`. Other options:
+   * `"python"`: this is described under "Spark - Built in processing module - Python"
+   * `"js"`: not currently supported, but note it can be approximated by including [JsScriptEngineService](https://github.com/IKANOW/Aleph2-examples/wiki/JsScriptEngineService:-Javascript-Prototyping-Engine) enrichment modules and then calling the pipeline via `BatchEnrichmentPipelineTopology` (when complete) or currently via [`SparkScalaInterpreterTopology`](https://github.com/IKANOW/Aleph2-examples/wiki/SparkScalaInterpreterTopology:-A-Scala-prototyping-engine-for-Spark)
+  * `"r"`: not currently supported
+* `config.script` - an arbitrary string passed into the modules (eg specifies the python to run in `"python"` mode, the scala to run with [`SparkScalaInterpreterTopology`](https://github.com/IKANOW/Aleph2-examples/wiki/SparkScalaInterpreterTopology:-A-Scala-prototyping-engine-for-Spark) etc.
+* Various configuration objects:
+   * TODO
+* Various internal and external assets:
+   * TODO
 
-TODO
+## Spark - Built in processing module - Python
+
+## Spark - Built in processing module - SQL
+
+## Spark - Built in processing module - Passthrough
+
+## Spark - Built in processing module - Batch Enrichment
+
+## Spark - Built in processing module - Streaming Enrichment
+
+## Spark - Other Aleph2 modules - Currently available
+
+TODO link to 
+
+## Spark - Other Aleph2 modules - Development notes
+
+TODO basic outline
+TODO link to examples
 
 ## Spark - Logging
 
