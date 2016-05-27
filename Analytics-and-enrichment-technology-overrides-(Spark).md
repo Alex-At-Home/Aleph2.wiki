@@ -68,7 +68,10 @@ There's a lot to take in here, this paragraph provides a general outline and the
   * `"r"`: not currently supported
 * `config.script` - an arbitrary string passed into the modules (eg specifies the python to run in `"python"` mode, the scala to run with [`SparkScalaInterpreterTopology`](https://github.com/IKANOW/Aleph2-examples/wiki/SparkScalaInterpreterTopology:-A-Scala-prototyping-engine-for-Spark) etc.
 * Various configuration objects:
-   * TODO
+   * `config.job_config`: An arbitrary JSON object that is accessible to the modules either via the usual `IAnalyticsContext` route or (if `config.include_job_config_in_spark_config` is set), via `SparkConf`/`SparkContext`, as the JSON string with name `spark.aleph2_job_config`.
+   * `config.spark_config` - key/value pairs made available in `SparkConf`/`SparkContext` - dot notation is supported in the keys but with `.` replaced with `:` (note: must start `spark:`)
+      * (these parameters are inserted as `--conf <key>=<value>` into the Spark job command line)
+   * `config.system_config` - for advanced use, these are inserted into the Spark job command line in the format `<key1> <value1> ... <keyN> <valueN> `
 * Various internal and external assets:
    * TODO
 
@@ -94,3 +97,18 @@ TODO link to examples
 ## Spark - Logging
 
 TODO
+
+## Spark - global config
+
+This configuration can be set as part of the shared library JSON schema as described [here](https://github.com/IKANOW/Aleph2/wiki/Using-the-V1-synchronization-service---controlling-harvesters).
+
+```
+{
+   "spark_home": string,
+   "config": { ... }
+}
+```
+
+Where:
+* `spark_home` is the location of the Spark scripts and libraries (defaults to `"/usr/hdp/current/spark-client/"`)
+* `config` is a set of Spark parameters that are always applied to every job
