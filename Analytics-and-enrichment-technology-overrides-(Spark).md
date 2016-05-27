@@ -87,7 +87,7 @@ There's a lot to take in here, this paragraph provides a general outline and the
 
 ## Spark - Other Aleph2 modules - Currently available
 
-TODO link to 
+* [`SparkScalaInterpreterTopology`](https://github.com/IKANOW/Aleph2-examples/wiki/SparkScalaInterpreterTopology:-A-Scala-prototyping-engine-for-Spark) - write Scala scripts that are executed against the input, scripts can run any included batch enrichment pipeline elements
 
 ## Spark - Other Aleph2 modules - Development notes
 
