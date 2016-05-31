@@ -231,12 +231,17 @@ Note that the Passthrough module currently has no built-in Aleph2 logging.
 
 ## Spark - Other Aleph2 modules - Development notes
 
+This section gives a brief outline of the JVM API used to build Aleph2 Spark modules, for more details checked the source code of the linked modules above.
+
 TODO basic outline
 TODO link to examples
 
 ## Spark - Logging
 
-TODO
+Modules have their own specific Aleph2 logging, and in addition, the follow common log messages are generated:
+* `subsystem`: `SparkTechnologyService.<name>`, `command`: `startAnalyticJobOrTest`, `level`: `INFO` - Issued when a Spark client is successfully launched.
+* `subsystem`: `SparkTechnologyService.<name>`, `command`: `startAnalyticJobOrTest`, `level`: `ERROR` - Issued when a Spark client is launched but errors.
+* `subsystem`: `SparkTechnologyService.<name>`, `command`: `startAnalyticJobOrTest`, `level`: `ERROR` - Issued when a Spark module fails (ie an error occurs in the Aleph2 system _before_ it tries to launch the module).
 
 ## Spark - global config
 
