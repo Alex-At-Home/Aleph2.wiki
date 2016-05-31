@@ -153,7 +153,7 @@ Aleph2 provides the following API:
 specified Python dictionary (`obj`) to the specified other bucket (specified by `path`)
    * Note that the `path` referenced above should be in the bucket's root `external_emit_paths` list of paths/globs
 
-Note that Python currently has no built-in logging, as well as no logging method in the Python driver (one should be added [here](https://github.com/IKANOW/Aleph2-contrib/blob/master/aleph2_analytic_services_spark/src/main/resources/aleph2_driver.py), an easy change).
+Note that Python currently has no built-in Aleph2 logging, as well as no logging method in the Python driver (one should be added [here](https://github.com/IKANOW/Aleph2-contrib/blob/master/aleph2_analytic_services_spark/src/main/resources/aleph2_driver.py), an easy change).
 
 ## Spark - Built in processing module - SQL
 
@@ -186,6 +186,8 @@ Where:
 * The following Aleph2-specific `config.spark_config` is supported:
    * `spark.aleph2_subsample` - a floating point number between 0 and 1, defines what % of records are output
    * `spark.aleph2_subsample_test_override` - as above, but only applied in test jobs
+
+Note that the SQL module currently has no built-in Aleph2 logging.
 
 ## Spark - Built in processing module - Passthrough
 
