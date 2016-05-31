@@ -191,6 +191,36 @@ Note that the SQL module currently has no built-in Aleph2 logging.
 
 ## Spark - Built in processing module - Passthrough
 
+This is mostly an [illustrative module](https://github.com/IKANOW/Aleph2-contrib/blob/master/aleph2_analytic_services_spark/src/main/java/com/ikanow/aleph2/analytics/spark/assets/SparkPassthroughTopology.java) to show developers how the outline Spark capability works. It can be used in the [usual passthrough](https://github.com/IKANOW/Aleph2/wiki/Passthrough-service) scenarios though.
+
+The configuration looks like:
+
+```
+{
+   "analytic_technology_name_or_id": "/app/aleph2/library/spark_technology.jar",
+   "analytic_type": "batch", 
+   "lock_to_nodes": true,
+   "config": {
+       "cluster_mode": "yarn-cluster", 
+
+       "entry_point": "com.ikanow.aleph2.analytics.spark.assets.SparkPassthroughTopology",
+
+       "spark_config": { ... },
+       "system_config": { ... }
+    },   
+   "name": string,
+   "inputs": [ { ... } ],
+   "output": { ... }
+}
+```
+
+Where:
+* The following Aleph2-specific `config.spark_config` is supported:
+   * `spark.aleph2_subsample` - a floating point number between 0 and 1, defines what % of records are output
+   * `spark.aleph2_subsample_test_override` - as above, but only applied in test jobs
+
+Note that the Passthrough module currently has no built-in Aleph2 logging.
+
 ## Spark - Built in processing module - Batch Enrichment
 
 ## Spark - Built in processing module - Streaming Enrichment
