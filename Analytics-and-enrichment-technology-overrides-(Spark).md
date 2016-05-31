@@ -223,7 +223,25 @@ Note that the Passthrough module currently has no built-in Aleph2 logging.
 
 ## Spark - Built in processing module - Batch Enrichment
 
+This module enables an [enrichment pipeline topology](https://github.com/IKANOW/Aleph2/wiki/Batch-Enrichment#grouping) to be executed within Spark. Unlike in Hadoop, the topology can run different processing vs different inputs, multiple grouping stages, etc.
+
+The configuration is as follows:
+
+```
+TODO
+```
+
+The implementation of this capability is not currently complete. The capability can be manually reproduced for now using the [`SparkScalaInterpreterTopology`](https://github.com/IKANOW/Aleph2-examples/wiki/SparkScalaInterpreterTopology:-A-Scala-prototyping-engine-for-Spark) module, with scripting gluing the specified modules together.
+
 ## Spark - Built in processing module - Streaming Enrichment
+
+As for batch enrichment, the implementation of this capability is not currently complete.
+
+Configuration/usage as above, except:
+* `analytic_type` should be `"streaming"`
+* the `onObjectBatch` method of the `IEnrichmentBatchModule` is called every N seconds with whatever data is available (including none)
+   * (N cannot currently be changed from the default - see note about implementation not being complete)
+* the `onStageComplete` method of the `IEnrichmentBatchModule` is never called
 
 ## Spark - Other Aleph2 modules - Currently available
 
