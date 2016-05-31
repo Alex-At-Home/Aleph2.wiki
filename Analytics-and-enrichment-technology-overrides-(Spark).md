@@ -273,8 +273,24 @@ Configuration/usage as above, except:
 
 This section gives a brief outline of the JVM API used to build Aleph2 Spark modules, for more details checked the source code of the linked modules above.
 
-TODO basic outline
-TODO link to examples
+The basic idea of developing a JVM module is:
+* Write a class with a static `main(String[] args)`
+   * (The main is invoked by the Spark client process with `args[0]` the analytics context signature, and `args[1]` the test signature if the job is running in test mode)
+* The analytics context needs to be built, as follows:
+   * `final Tuple2<IAnalyticsContext, Optional<ProcessingTestSpecBean>> aleph2_tuple = SparkTechnologyUtils.initializeAleph2(args);`
+* Optionally for test jobs, to ensure the Spark job exits after the designated period: 
+   * `SparkTechnologyUtils.registerTestTimeout(aleph2_tuple._2(), () -> System.exit(0));`
+* The Spark context is created as per usual:
+   * `SparkConf spark_context = new SparkConf().setAppName("MODULE_NAME");`
+   * `try (final JavaSparkContext jsc = new JavaSparkContext(spark_context)) {`
+* Inside the `try`/`finally` routine:
+   * Build a map of input RDDs:
+      * `final Multimap<String, JavaPairRDD<Object, Tuple2<Long, IBatchRecord>>> inputs = SparkTechnologyUtils.buildBatchSparkInputs(context, test_spec, jsc, Collections.emptySet());`
+      * (the set at the end is a collection of input names to exclude from the input building)
+         * Or `SparkTechnologyUtils.buildBatchSparkSqlInputs`, which builds DataFrames instead
+         * Or `SparkTechnologyUtils.buildStreamingSparkInputs`, which connects to Kafka queues
+            * (Not yet completed/tested)
+   * Then perform whatever Spark logic is desired on the RDDs. Note that the `IAnalyticsContext` is serializable so it can be used in closures.
 
 ## Spark - Logging
 
