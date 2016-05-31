@@ -228,8 +228,30 @@ This module enables an [enrichment pipeline topology](https://github.com/IKANOW/
 The configuration is as follows:
 
 ```
-TODO
+{
+   "analytic_technology_name_or_id": "/app/aleph2/library/spark_technology.jar",
+   "analytic_type": "batch", 
+   "lock_to_nodes": true,
+   "config": {
+       "cluster_mode": "yarn-cluster", 
+
+       "entry_point": "com.ikanow.aleph2.analytics.spark.assets.BatchEnrichmentPipelineTopology",
+
+       "spark_config": { ... },
+       "system_config": { ... },
+
+       "enrich_pipeline": [ {...} ]
+    },   
+   "library_names_or_ids": [ string ],
+   "name": string,
+   "inputs": [ { ... } ],
+   "output": { ... }
+}
 ```
+
+Where:
+* `enrich_pipeline` - is a list of enrichment modules. The `dependencies` can either point to another module's `name`, or `$previous`, or an input's `name`
+* `library_names_or_ids` - should include any JARs whose enrichment modules are specified in `enrich_pipeline`
 
 The implementation of this capability is not currently complete. The capability can be manually reproduced for now using the [`SparkScalaInterpreterTopology`](https://github.com/IKANOW/Aleph2-examples/wiki/SparkScalaInterpreterTopology:-A-Scala-prototyping-engine-for-Spark) module, with scripting gluing the specified modules together.
 
