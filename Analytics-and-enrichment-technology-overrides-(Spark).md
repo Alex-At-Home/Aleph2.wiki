@@ -37,7 +37,7 @@ The full analytic thread configuration for Spark is (where an actual value is gi
        "job_config": { ... },
        "include_job_config_in_spark_config": true|false,
        "spark_config": { ... },
-       "system_config": { ... }
+       "system_config": { ... },
        
         "external_files": [ string ],
         "external_lang_files": [ string ],
@@ -98,17 +98,15 @@ The following configuration executes the specified Python script inside Spark:
        "script": string,
 
        "job_config": { ... },
-       "include_job_config_in_spark_config": true|false,
+       "include_job_config_in_spark_config": true,
        "spark_config": { ... },
-       "system_config": { ... }
+       "system_config": { ... },
        
         "external_files": [ string ],
         "external_lang_files": [ string ],
         "uploaded_files": [ string ],
         "uploaded_lang_files": [ string ]
     },
-   
-   //(usual params:)
    "name": string,
    "inputs": [ { ... } ],
    "output": { ... }
@@ -132,7 +130,8 @@ from aleph2_driver import Aleph2Driver
 if __name__ == "__main__":
    sc = SparkContext(appName="JOB_NAME")
    aleph2 = Aleph2Driver(sc, sys.argv[1])
-   # code, see API below
+   # code, see API below, eg:
+   # aleph2.getAllRddInputs(sc).map(lambda j: aleph2.externalEmit('/other/bucket', j),count
 ```
 
 Aleph2 provides the following API:
@@ -144,7 +143,7 @@ Aleph2 provides the following API:
    * `test_signature` is a signature that builds the `TestSpecBean` object that defines test-specific parameters, which is passed into the python script as `sys.argv[2]` (for test jobs only)
 * `getRddInputNames(self)` - returns an array of the input names specified in the `inputs` field of the analytic job
 * `getRddInput(self, sc, name)` - returns the Python version of RDD corresponding to the input `name`
-   * TODO RDD format
+   * (each record is a Python dictionary)
 * `getAllRddInputs(self, sc)` - returns the union of all the specified inputs as a Python RDD
 * `emitRdd(self, rdd)` - sends all objects in the input `rdd` to the Aleph2 data store
 * `externalEmitRdd(self, path, rdd)` - sends all objects in the input `rdd` to the specified other bucket (specified by `path`)
@@ -157,6 +156,36 @@ specified Python dictionary (`obj`) to the specified other bucket (specified by 
 Note that Python currently has no built-in logging, as well as no logging method in the Python driver (one should be added [here](https://github.com/IKANOW/Aleph2-contrib/blob/master/aleph2_analytic_services_spark/src/main/resources/aleph2_driver.py), an easy change).
 
 ## Spark - Built in processing module - SQL
+
+This is mostly an [illustrative module](https://github.com/IKANOW/Aleph2-contrib/blob/master/aleph2_analytic_services_spark/src/main/java/com/ikanow/aleph2/analytics/spark/assets/SparkSqlTopology.java) to show developers how to use the Spark SQL capability in their own modules.
+
+The configuration looks like:
+
+```
+{
+   "analytic_technology_name_or_id": "/app/aleph2/library/spark_technology.jar",
+   "analytic_type": "batch", 
+   "lock_to_nodes": true,
+   "config": {
+       "cluster_mode": "yarn-cluster", 
+
+       "entry_point": "com.ikanow.aleph2.analytics.spark.assets.SparkSqlTopology",
+       "script": string,
+
+       "spark_config": { ... },
+       "system_config": { ... }
+    },   
+   "name": string,
+   "inputs": [ { ... } ],
+   "output": { ... }
+}
+```
+
+Where:
+* `config.script` is the SQL command to execute - the resulting data frame is converted to JSON and output
+* The following Aleph2-specific `config.spark_config` is supported:
+   * `spark.aleph2_subsample` - a floating point number between 0 and 1, defines what % of records are output
+   * `spark.aleph2_subsample_test_override` - as above, but only applied in test jobs
 
 ## Spark - Built in processing module - Passthrough
 
