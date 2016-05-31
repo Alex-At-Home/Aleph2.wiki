@@ -118,7 +118,7 @@ The following configuration executes the specified Python script inside Spark:
 Where the parameters are as above, except:
 * There are three options to specify the script to execute:
    * If `config.entry_point` is set, then it must point to an _external_ python file on the local file system where the job is launched (ie they must either be present on all nodes in the Aleph2 cluster, or `node_list_rules` must be specified to restrict the nodes, or they must be in a shared file system accessible to all nodes, etc).
-   * If `config.script` ends '.py` then it is assumed that a `.zip` or `.egg` file attached via `config.uploaded_lang_files` or `config.external_lang_files` contains the specified path, and that file is executed as a script.
+   * If `config.script` ends `.py` then it is assumed that a `.zip` or `.egg` file attached via `config.uploaded_lang_files` or `config.external_lang_files` contains the specified path, and that file is executed as a script.
    * Else `config.script` is treated as a python script to be executed.
 
 Regardless of how the script is specified, it should have the following format:
