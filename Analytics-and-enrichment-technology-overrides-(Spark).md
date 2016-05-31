@@ -81,6 +81,8 @@ There's a lot to take in here, this paragraph provides a general outline and the
 
 ## Spark - Built in processing module - Python
 
+Spark has a `pyspark` mode, that allows Python developers to write code that runs in Spark. Note that the performance is significantly worse than running in the JVM.
+
 The following configuration executes the specified Python script inside Spark:
 
 ```
@@ -122,11 +124,22 @@ Where the parameters are as above, except:
 Regardless of how the script is specified, it should have the following format:
 
 ```
-TODO
+import sys
+from pyspark import SparkContext
+from pyspark import SparkConf
+from aleph2_driver import Aleph2Driver
+
+if __name__ == "__main__":
+   sc = SparkContext(appName="JOB_NAME")
+   aleph2 = Aleph2Driver(sc, sys.argv[1])
+   # code, see API below
 ```
 
 Aleph2 provides the following API:
-* TODO
+* `Aleph2Driver(sc, signature)` - builds an Aleph2 driver
+   * `sc` is the Python Spark context 
+   * `signature` is the analytics context signature, 
+* `Aleph2Driver(sc, signature, test_signature)`
 
 ## Spark - Built in processing module - SQL
 
