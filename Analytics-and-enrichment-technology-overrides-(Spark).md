@@ -138,8 +138,23 @@ if __name__ == "__main__":
 Aleph2 provides the following API:
 * `Aleph2Driver(sc, signature)` - builds an Aleph2 driver
    * `sc` is the Python Spark context 
-   * `signature` is the analytics context signature, 
-* `Aleph2Driver(sc, signature, test_signature)`
+   * `signature` is the analytics context signature, which is passed into the python script as `sys.argv[1]`
+* `Aleph2Driver(sc, signature, test_signature)` - builds an Aleph2 driver for a test run of an analytic
+   * (arguments the same as above, except)
+   * `test_signature` is a signature that builds the `TestSpecBean` object that defines test-specific parameters, which is passed into the python script as `sys.argv[2]` (for test jobs only)
+* `getRddInputNames(self)` - returns an array of the input names specified in the `inputs` field of the analytic job
+* `getRddInput(self, sc, name)` - returns the Python version of RDD corresponding to the input `name`
+   * TODO RDD format
+* `getAllRddInputs(self, sc)` - returns the union of all the specified inputs as a Python RDD
+* `emitRdd(self, rdd)` - sends all objects in the input `rdd` to the Aleph2 data store
+* `externalEmitRdd(self, path, rdd)` - sends all objects in the input `rdd` to the specified other bucket (specified by `path`)
+   * Note that the `path` referenced above should be in the bucket's root `external_emit_paths` list of paths/globs
+* `emitObject(self, obj)` - A per-object call that can be put into closures/lambdas and that stores the specified Python dictionary (`obj`) in the Aleph2 data store
+* `externalEmitObject(self, path, obj)` - A per-object call that can be put into closures/lambdas and that sends the 
+specified Python dictionary (`obj`) to the specified other bucket (specified by `path`)
+   * Note that the `path` referenced above should be in the bucket's root `external_emit_paths` list of paths/globs
+
+Note that Python currently has no built-in logging, as well as no logging method in the Python driver (one should be added [here](https://github.com/IKANOW/Aleph2-contrib/blob/master/aleph2_analytic_services_spark/src/main/resources/aleph2_driver.py), an easy change).
 
 ## Spark - Built in processing module - SQL
 
