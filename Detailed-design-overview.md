@@ -11,7 +11,7 @@ The purpose of this page is to link to useful and relevant lower level design do
 
 # Software design documentation
 
-* Internal design documents ([private wiki](https://ikanow.jira.com/wiki/display/INF/V2+detailed+design+diagrams))
+* [Low level design documents](https://github.com/IKANOW/Aleph2/wiki/Even-more-detailed-design-notes)
    * [Early thoughts on harvest/analytics distribution](https://github.com/IKANOW/Aleph2/wiki/(Detailed-Design)-Aleph2:-Distributing-harvest-and-analytics-technologies-across-multiple-nodes)
 
 # Lower level component design
