@@ -1,11 +1,11 @@
 # Top level architecture
 
-![Aleph2 top level architecture](https://ikanow.jira.com/wiki/download/attachments/70352927/IKANOW%20v2%20architecture%20current.png?api=v2)
+![Aleph2 top level architecture](http://ikanow.github.io/Aleph2/design_diagrams/a2_top_level_architecture.png)
 
 # Technology stack
 
-![Aleph2 modular architecture](https://ikanow.jira.com/wiki/download/attachments/70352927/HDP%20modular%20architecture.png?api=v2)
+![Aleph2 modular architecture](http://ikanow.github.io/Aleph2/design_diagrams/a2_HDP_modular_architecture.png)
 
 # Example of extending Aleph2 platform 
 
-![Example of extending Aleph2 platform](https://ikanow.jira.com/wiki/download/attachments/70352927/Ikanow%20v2%20example.png?api=v2)
+![Example of extending Aleph2 platform](http://ikanow.github.io/Aleph2/design_diagrams/a2_Ikanow_v2_example.png)
