@@ -2,6 +2,8 @@
 
 ## Create/delete/activate/suspend buckets
 
+![Harvest and Enrichment Architecture](http://ikanow.github.io/Aleph2/design_diagrams/a2_harvest_data_flow.png)
+
 Message types (see https://github.com/IKANOW/Aleph2/blob/master/aleph2_data_import_manager/src/com/ikanow/aleph2/data_import_manager/harvest/actors/DataBucketHarvestChangeActor.java#L303):
 * Before any of the messages are invoked, IHarvestTechnologyModule.onInit is called, and IHarvestContext.setBucket is called)
 * BucketActionOfferMessage: 
@@ -50,7 +52,11 @@ A few noteworthy things relating to how harvest contexts are created:
 
 Same as above, with slight variation at end to kill tests after some time
 
+![Test Bucket Architecture](http://ikanow.github.io/Aleph2/design_diagrams/a2_test_data_flow.png)
+
 # Data governance threads
+
+![Data Governance Architecture](http://ikanow.github.io/Aleph2/design_diagrams/a2_bucket_deletion_thread.png)
 
 # Analytic engine design
 
@@ -58,6 +64,8 @@ The basic idea is that there are two worker actors:
 * analytics.actors.DataBucketAnalyticsChangeActor, which is very similar to the harvest engine but which in addition relays all its messages (and generates/sends other sync messages) to...
 * analytics.actors.AnalyticsTriggerWorkerActor, which handles when to convert an analytic thread between active and inactive states
    * (AnalyticsTriggerWorkerActor in turn can send messages back to AnalyticsTriggerWorkerActor telling it what to do)
+
+![Data Analytics Architecture](http://ikanow.github.io/Aleph2/design_diagrams/a2_analytic_trigger_design.png)
 
 Message types (see top level method):
 * (Before any of the messages are invoked, IAnalyticsTechnologyModule.onInit is called, and IAnalyticsContext.setBucket is called. Further before any job-specific operation described below, IAnalyticsContext.setJob is called)
