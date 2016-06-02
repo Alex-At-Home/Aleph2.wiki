@@ -127,3 +127,35 @@ call IAnalyticsTechnologyModule.onPeriodicPoll
       * Called when a bucket is being deleted, so all its jobs should be suspended
       * Calls IAnalyticsTechnologyModule.suspendAnalyticJob for each listed job
 * (Note that each IAnalyticsTechnologyModule.startAnalyticJob call needs to call IAnalyticsContext.getAnalyticsContextSignature in order to initialize it)
+
+The AnalyticsTriggerWorkerActor performs all the functionality you'd expect, driven by various messages generated either regularly by AnalyticsTriggerSupervisorActor, or by DataBucketAnalyticsChangeActor when something changes:
+* BucketActionMessage
+   * If DeleteBucketActionMessage:
+       * Deletes all stored triggers for this bucket
+   * Otherwise:
+       * Updates all stored triggers for this bucket
+* AnalyticTriggerMessage
+   * if trigger generated from DataBucketAnalyticsChangeActor  (null != bucket_action_message)
+      * Gets a list of active jobs
+          * For each active job, sends a AnayticsTriggerMessage(check_completion) to a DataBucketAnalyticsChangeActor 
+          * For each inactive bucket:
+             * Retrieves all the triggers, instanciates a trigger checker for AnalyticStateTriggerCheckFactory, runs that trigger and updates in-memory copy of trigger
+             * Runs through the boolean trigger tree (creating it if it's automatic) and decide whether to activate the bucket
+                * (ie send AnayticsTriggerMessage(staring, jobs==null) to a DataBucketAnalyticsChangeActor)
+          * For each inactive job, checks the dependency tree vs completed active jobs for that bucket and starts jobs if necessary
+              * (ie send AnayticsTriggerMessage(starting) to a DataBucketAnalyticsChangeActor)
+          * For active buckets, if there are no currently active jobs, and no recent job triggers, then stop the job 
+              * (ie send AnayticsTriggerMessage(stopping) to a DataBucketAnalyticsChangeActor)
+Updates all the trigger counts/statuses in the underlying store
+    * if trigger generated from AnalyticsTriggerSupervisorActor (null != trigger_action_message)
+       * BucketActionAnalyticJobMessage (type == JobMessageType.starting)
+          * Creates an active record in trigger store for the specified bucket (msg.jobs == null), or the jobs (msg.jobs != null) and the bucket
+       * BucketActionAnalyticJobMessage (type == JobMessageType.stopping)
+          * Removes the active bucket/job records. 
+          * Also checks for whether the completion of each job is an "internal trigger" to another job (ie if another job has the stopping one as its dependency)
+       * BucketActionAnalyticJobMessage (type == JobMessageType.deleting)
+Remove active bucket/job records
+* (Note: there's lots of references in the trigger worker code to "locked_to_host", which was intended to handle different versions of the same job running on different nodes independently (or something!) - in practice the underlying functionality was never enabled so the code paths with lock_to_host != Optional.empty() was never completed/tested and should just be ignored)
+* (Note that all bucket operations are protected by a ZK mutex to allow the supervisor to distribute the trigger processing amongst different nodes. Currently this is disabled (and untested), and the supervisor therefore only sends trigger messages to its own node - to scale significantly, this would need to be finished up (missing: creation/deletion of the ZK mutexes when buckets are created/deleted) and tested; there is currently a very small chance of race conditions if a trigger (on the supervisor node) races with a relay/trigger message from a bucket change actor).
+
+
